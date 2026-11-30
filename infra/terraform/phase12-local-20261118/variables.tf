@@ -140,6 +140,32 @@ variable "enable_runtime_services" {
   type    = bool
   default = false
 }
+
+variable "enable_verification_smoke_task" {
+  type        = bool
+  default     = false
+  description = "Register a separate bounded synthetic loopback verification task; no service, application task role, dataset, model, or AWS client is enabled."
+}
+
+variable "verification_smoke_platform_digest" {
+  type        = string
+  default     = ""
+  description = "Exact Linux/amd64 OCI platform-manifest digest for the reviewed application image."
+  validation {
+    condition     = var.verification_smoke_platform_digest == "" || can(regex("^sha256:[0-9a-f]{64}$", var.verification_smoke_platform_digest))
+    error_message = "verification_smoke_platform_digest must be empty or an exact sha256 platform-manifest digest."
+  }
+}
+
+variable "verification_smoke_config_json" {
+  type        = string
+  default     = ""
+  description = "Exact source-generated synthetic verification fixture JSON; never a production seven-role configuration."
+  validation {
+    condition     = var.verification_smoke_config_json == "" || (length(var.verification_smoke_config_json) <= 32768 && can(jsondecode(var.verification_smoke_config_json)) && try(jsondecode(var.verification_smoke_config_json).scholarchain.production.role == "verification" && jsondecode(var.verification_smoke_config_json).scholarchain.production.bindHost == "127.0.0.1" && jsondecode(var.verification_smoke_config_json).scholarchain.production.allowNonLoopback == false, false))
+    error_message = "verification_smoke_config_json must be empty or bounded strict loopback-only verification config JSON."
+  }
+}
 variable "runtime_embedding_profile" {
   type        = string
   default     = "local-minilm-v1"

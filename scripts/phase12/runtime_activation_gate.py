@@ -84,6 +84,13 @@ def detect_activation(plan_json: Path, stage_descriptor: Path | None = None) -> 
     counts = validate_activation_counts(plan)
     if stage_descriptor is not None:
         descriptor, _ = strict_json(stage_descriptor)
+        if descriptor.get("schema") == "scholarchain.phase12.oneoff-verification-prerequisite-zero-tasks.v1":
+            expected = {role: 0 for role in ROLES}
+            supplied = descriptor.get("desired_role_counts")
+            if (type(supplied) is not dict or set(supplied) != set(ROLES)
+                    or any(type(value) is not int or value != 0 for value in supplied.values()) or counts != expected):
+                raise Refused("oneoff_verification_stage_requires_all_seven_roles_stopped")
+            return "ONEOFF_VERIFICATION_PREREQUISITE_ZERO_TASKS"
         if descriptor.get("schema") in ("scholarchain.phase12.zero-task-prerequisite-stage.v1",
                                          "scholarchain.phase12.zero-task-dashboard-stage.v1"):
             if any(counts.values()):

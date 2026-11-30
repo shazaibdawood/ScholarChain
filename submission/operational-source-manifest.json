@@ -1,0 +1,175 @@
+{
+  "schema": "scholarchain.public-operational-source-delta.v1",
+  "qualifiedApplicationBaseline": {
+    "commit": "463d6a7beeee4b522de26031c022d5bb4d80a67a",
+    "tree": "3d5cd51abef17c50aff03b4e1183b4210dd3cdb5"
+  },
+  "reproducibleSourceFixtureCheckpoint": {
+    "commit": "671d7bbdcf95d8c2e5ca7a6f5d706fcf6c67c56e"
+  },
+  "operationalSourceCheckpoint": {
+    "commit": "004a659532a6818aee981cf7d25b910886c374f9",
+    "tree": "431120b2b80c60596a7abeaed1a7109a2da9b3f0"
+  },
+  "deltaManifestSha256": "d1c6b0cc6b3e2f5340702b6f8c09b486114b53e89a45d03152a4122817744c0b",
+  "deltaArchiveSha256": "91d74266d442f9d1f18de94d08b0040161f75964397bc9ad043c63e67be9c53d",
+  "operationalFiles": [
+    {
+      "path": "infra/terraform/phase12-local-20261118/emr.tf",
+      "mode": "100644",
+      "git_blob": "078c29ceddfa8cd9f1ffefa419787a9e43796a96",
+      "size_bytes": 26183,
+      "sha256": "34fefd2644acbb2ed663b27be495337d8334abb7b47dc57abff37dff61cd463f",
+      "baseline_blob": "8ece1819848534d157ade204d1ff4f689abd50b8",
+      "baseline_mode": "100644"
+    },
+    {
+      "path": "infra/terraform/phase12-local-20261118/runtime.tf",
+      "mode": "100644",
+      "git_blob": "dadfb0a026902c7f0f92b894cccbc41ee8cef5a8",
+      "size_bytes": 78411,
+      "sha256": "ea76659defb65fe7e8f1ecdfae1b6cf5b023b94b0d64e92a346b3a1955298028",
+      "baseline_blob": "b63b09374941ca2a3ae9564185c827bd09ebe502",
+      "baseline_mode": "100644"
+    },
+    {
+      "path": "infra/terraform/phase12-local-20261118/variables.tf",
+      "mode": "100644",
+      "git_blob": "f6a15c1fa09b2b8112bfc242ea9b149e021a967d",
+      "size_bytes": 28880,
+      "sha256": "b8630f8d0dd3e1dc623e81ac25a7b452ed06b10c95c247a3f0692581d3a8791d",
+      "baseline_blob": "d9c1d0f23466ec9fe1275cd562554fc32890f5e5",
+      "baseline_mode": "100644"
+    },
+    {
+      "path": "infra/terraform/phase12-local-20261118/workflow.tf",
+      "mode": "100644",
+      "git_blob": "be2a1d2635c0b7e139ac2ea939cc2b4c2b6a3941",
+      "size_bytes": 12435,
+      "sha256": "611d16a80d7d06ad1a3c695a138bbbb083f2d404d02b7d87c8c933e3f247d578",
+      "baseline_blob": "535d50b4fa81c1888a3e58dba50ffbd4c0f54436",
+      "baseline_mode": "100644"
+    },
+    {
+      "path": "scripts/phase12/approval.py",
+      "mode": "100644",
+      "git_blob": "92e57b19a1f53db666e45c5e2e0b84c4b73c326d",
+      "size_bytes": 154985,
+      "sha256": "f87adae066e0942784a0a14178be3b60d0b9f518b475dff570f0d1f5680a1198",
+      "baseline_blob": "11f4690611293116740eb8b52c3f2e325ec3c16a",
+      "baseline_mode": "100644"
+    },
+    {
+      "path": "scripts/phase12/deploy.sh",
+      "mode": "100644",
+      "git_blob": "6135e6396ff4ff5b81a189aa9bb26387a32919c9",
+      "size_bytes": 21620,
+      "sha256": "cac00bacee8babc9143bad3f68dfff07cd96063778c593716637d8870bb4a9d3",
+      "baseline_blob": "ce3488729fdec2700e61a5e5d3b35ce8b34413d5",
+      "baseline_mode": "100644"
+    },
+    {
+      "path": "scripts/phase12/runtime_activation_gate.py",
+      "mode": "100644",
+      "git_blob": "6033e1f91182d2fabeb69b6a9cf7b69445cdd584",
+      "size_bytes": 11025,
+      "sha256": "2963505d50753bfedd251365b0285dbccff71e5789ca2d75bd68039f666aff99",
+      "baseline_blob": "e6bc5caae81a689448a211de5cbde6071b081854",
+      "baseline_mode": "100644"
+    },
+    {
+      "path": "scripts/phase12/tests/fixtures/plan31-verification-smoke-config.json",
+      "mode": "100644",
+      "git_blob": "0f1993d237fa03fca8f8ac7750a1fe3ff8c6810d",
+      "size_bytes": 6603,
+      "sha256": "0644a0534d0d2fae0ac5af1cbfc1ec4bbe54f368e0fdcad87da41b40bc4fcf04",
+      "baseline_blob": null,
+      "baseline_mode": null
+    },
+    {
+      "path": "scripts/phase12/tests/test_oneoff_verification_prerequisite.py",
+      "mode": "100644",
+      "git_blob": "2ba2599547de882c1534f3394fa2baf8b5ed497a",
+      "size_bytes": 12218,
+      "sha256": "d05ce31c1a58a2c72efe71e386be70e2abcc64af318ad0a118bcc72463cb6222",
+      "baseline_blob": null,
+      "baseline_mode": null
+    },
+    {
+      "path": "scripts/phase12/tests/test_plan29_terminated_scaling_predecessor.py",
+      "mode": "100644",
+      "git_blob": "2aa832b846a78665193e94932c81f8b7bdf21743",
+      "size_bytes": 3619,
+      "sha256": "80871a86ca5cb65659e4d1104c060cfcc28cb0295b107a267874058f3e18f8e8",
+      "baseline_blob": null,
+      "baseline_mode": null
+    },
+    {
+      "path": "scripts/phase12/windows-plan.py",
+      "mode": "100644",
+      "git_blob": "77cfa3d86b0bd193154d25ab1d2d252f5186e872",
+      "size_bytes": 28794,
+      "sha256": "9c4dcdb7c83f0663ad43d053ef9a68328c1ddbd991137956d072a66c25966539",
+      "baseline_blob": "3c89308b7f813a76e2004cf160691f51e3c146b3",
+      "baseline_mode": "100644"
+    },
+    {
+      "path": "scripts/phase13/ecs_verification_smoke.py",
+      "mode": "100644",
+      "git_blob": "3394539fecccd72105d1a6c02d6ab2146855f06b",
+      "size_bytes": 4372,
+      "sha256": "b4d81d05bb5f658a11c06d5d8f8fd66e50abba59496999c09792eb7006abe1e8",
+      "baseline_blob": null,
+      "baseline_mode": null
+    },
+    {
+      "path": "scripts/phase14/ecr_publish.py",
+      "mode": "100644",
+      "git_blob": "ae931bb15484939592743596f0605930973983b6",
+      "size_bytes": 105585,
+      "sha256": "7abfc321b43539e9e4dc8fcb381803b4bc8352c8711906f09fa0792f3d61d4b4",
+      "baseline_blob": null,
+      "baseline_mode": null
+    },
+    {
+      "path": "scripts/phase15/emr_ephemeral_cleanup.py",
+      "mode": "100644",
+      "git_blob": "9bc47a330f17b77a55ff70c7782f059d22f6716f",
+      "size_bytes": 48887,
+      "sha256": "6f861819a762470a1e7610874f134953c7ccec5f7868d871adeb9033682080ff",
+      "baseline_blob": "980af9024459f0d8eb414e3a581435a6eddfd783",
+      "baseline_mode": "100644"
+    }
+  ],
+  "documentaryHelperCopies": [
+    {
+      "path": "submission/operational-tools/plan31_oneoff_verification.v06.proposed.py",
+      "source_basename": "plan31_oneoff_verification.v06.proposed.py",
+      "sha256": "07c7f368229cbc27e31f77e11f3774cfc9f407343d756b3cadd649fcfbb3eeaa",
+      "git_blob": "76a72c13735ffe4c4d05bc5e9ed61722471bd233",
+      "runtime_path": false
+    },
+    {
+      "path": "submission/operational-tools/materialize_plan31_metadata_v04.py",
+      "source_basename": "materialize_plan31_metadata_v04.py",
+      "sha256": "3aed634d1d74ee1bae571170efd2334a25725b80df7d6a5d74caef007842010e",
+      "git_blob": "24a93f036438fd8904940935575a70323538f976",
+      "runtime_path": false
+    }
+  ],
+  "safetyScope": {
+    "reviewedPathsOnly": true,
+    "excluded": [
+      "Git history",
+      "Terraform state/plan private bodies",
+      "AWS credentials/auth context",
+      "raw saved requests",
+      "execution logs and private evidence",
+      "protected chat/session records"
+    ],
+    "credentialPatternFindings": 0,
+    "findingScope": "bounded lexical credential/private-key patterns over the 14 selected source files and two helper copies; not proof of absence"
+  },
+  "executionStatus": "Source/documentation inclusion only. No Terraform, deployment, AWS, ECR publication, verification smoke, or helper execution performed. Plan31 remains awaiting human approval.",
+  "qualificationNote": "The 463 commit remains the qualified application baseline; the 671 checkpoint binds the public source plus selected fixtures and the recorded offline sbt compile. The 004 operational source delta is newer and distinct. This addition does not retest or extend application qualification; submission/source-manifest.json remains the historical 984-file baseline and does not bind these changed operational files."
+}

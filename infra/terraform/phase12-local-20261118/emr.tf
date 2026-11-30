@@ -35,6 +35,10 @@ variable "emr_expected_bootstrap_account_id" {
 }
 
 locals {
+  # Retain EMR prerequisite identity/network resources for existing state, but
+  # never launch compute in the one-off synthetic verification stage.
+  emr_compute_enabled = var.enable_emr && !var.enable_verification_smoke_task
+
   emr_service_policy = jsonencode({ Version = "2012-10-17", Statement = [
     { Sid = "DescribeRegionalProvisioningResources", Effect = "Allow", Action = ["ec2:DescribeAvailabilityZones", "ec2:DescribeInstances", "ec2:DescribeImages", "ec2:DescribeKeyPairs", "ec2:DescribeSubnets", "ec2:DescribeSecurityGroups", "ec2:DescribeRouteTables", "ec2:DescribeVpcAttribute", "ec2:DescribeVpcs", "ec2:DescribeInternetGateways", "ec2:DescribeNatGateways", "ec2:DescribeVpcEndpoints", "ec2:DescribeTags", "ec2:DescribeLaunchTemplates", "ec2:DescribeInstanceTypes", "ec2:DescribeAccountAttributes", "ec2:DescribeNetworkInterfaces", "ec2:DescribeNetworkAcls", "ec2:DescribeInstanceTypeOfferings", "ec2:DescribeCapacityReservations", "ec2:DescribeDhcpOptions", "ec2:DescribePlacementGroups", "ec2:DescribeVolumes", "ec2:DescribeVolumeStatus"], Resource = "*", Condition = { StringEquals = { "aws:RequestedRegion" = var.region } } },
     { Sid = "ReadExactConfiguredNodeIdentity", Effect = "Allow", Action = ["iam:GetRole", "iam:GetInstanceProfile"], Resource = [try(aws_iam_role.emr_ec2[0].arn, ""), try(aws_iam_instance_profile.emr[0].arn, "")] },
@@ -353,7 +357,7 @@ resource "aws_emr_security_configuration" "main" {
 }
 
 resource "aws_emr_cluster" "main" {
-  count         = var.enable_emr ? 1 : 0
+  count         = local.emr_compute_enabled ? 1 : 0
   name          = "${local.name}-hadoop-spark"
   release_label = "emr-7.14.0"
   applications  = ["Hadoop", "Spark"]
@@ -446,7 +450,7 @@ resource "aws_emr_cluster" "main" {
 # Bounded Phase 15 burst capacity for experiments A/B. The cluster remains
 # absent unless enable_emr is explicitly selected in a reviewed plan.
 resource "aws_emr_managed_scaling_policy" "main" {
-  count      = var.enable_emr ? 1 : 0
+  count      = local.emr_compute_enabled ? 1 : 0
   cluster_id = aws_emr_cluster.main[0].id
   compute_limits {
     unit_type                       = "InstanceFleetUnits"

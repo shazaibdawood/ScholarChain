@@ -8,7 +8,8 @@
   "limitations": [
     "This is a filtered source snapshot, not the original complete Git tree.",
     "Historical evidence links may name development-machine paths. Selected safe evidence and final report/video are separate submission additions.",
-    "The 63-file selected overlay restores specific test/replay inputs, but other referenced historical inputs remain omitted; no fresh-clone sbt check or full replay result is asserted."
+    "The 63-file selected overlay restores specific test/replay inputs, but other referenced historical inputs remain omitted; no fresh-clone sbt check or full replay result is asserted.",
+    "The selected operational-source checkpoint (004a659532a6818aee981cf7d25b910886c374f9) is newer and distinct from the qualified application checkpoint (463d6a7beeee4b522de26031c022d5bb4d80a67a) and public source-plus-fixture compile checkpoint (671d7bbdcf95d8c2e5ca7a6f5d706fcf6c67c56e); no new compile/test qualification was performed for the operational delta."
   ],
   "originalFiles": 984,
   "originalSourceArchiveSha256": "6c408941220ae594edcc5b0e112980e4f2be295801ba435be3d181c24106643c",
@@ -47,5 +48,19 @@
     "network": "none",
     "fullFreshCheckClaim": false,
     "evidence": "submission/evidence/public-commit-compile-summary.public-safe.v01.json"
+  },
+  "operationalSourceCheckpointCommit": "004a659532a6818aee981cf7d25b910886c374f9",
+  "operationalSourceCheckpointTree": "431120b2b80c60596a7abeaed1a7109a2da9b3f0",
+  "reproducibleSourceFixtureCheckpointCommit": "671d7bbdcf95d8c2e5ca7a6f5d706fcf6c67c56e",
+  "qualifiedApplicationCheckpointCommit": "463d6a7beeee4b522de26031c022d5bb4d80a67a",
+  "operationalSourceAddition": {
+    "manifest": "submission/operational-source-manifest.json",
+    "readme": "submission/operational-source-readme.md",
+    "fileCount": 14,
+    "helperCopyCount": 2,
+    "sourceCommit": "004a659532a6818aee981cf7d25b910886c374f9",
+    "newQualificationClaim": false,
+    "executionOrAwsEffects": false,
+    "plan31HumanApproval": "pending"
   }
 }

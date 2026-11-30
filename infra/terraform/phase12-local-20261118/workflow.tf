@@ -219,7 +219,7 @@ resource "aws_cloudwatch_metric_alarm" "neptune_memory" {
 }
 
 resource "aws_cloudwatch_metric_alarm" "emr_idle" {
-  count               = var.enable_emr ? 1 : 0
+  count               = local.emr_compute_enabled ? 1 : 0
   alarm_name          = "${local.name}-emr-idle"
   namespace           = "AWS/ElasticMapReduce"
   metric_name         = "IsIdle"
@@ -234,7 +234,7 @@ resource "aws_cloudwatch_metric_alarm" "emr_idle" {
 }
 
 resource "aws_cloudwatch_metric_alarm" "emr_unhealthy" {
-  count               = var.enable_emr ? 1 : 0
+  count               = local.emr_compute_enabled ? 1 : 0
   alarm_name          = "${local.name}-emr-unhealthy-nodes"
   namespace           = "AWS/ElasticMapReduce"
   metric_name         = "YARNUnhealthyNodes"
@@ -262,7 +262,7 @@ resource "aws_cloudwatch_dashboard" "main" {
       { type = "metric", x = 12, y = 42, width = 12, height = 6, properties = { title = "Neptune CPU", metrics = [["AWS/Neptune", "CPUUtilization", "DBInstanceIdentifier", aws_neptune_cluster_instance.main[0].id]], period = 300, stat = "Average", region = var.region } },
       { type = "metric", x = 0, y = 48, width = 12, height = 6, properties = { title = "Neptune freeable memory", metrics = [["AWS/Neptune", "FreeableMemory", "DBInstanceIdentifier", aws_neptune_cluster_instance.main[0].id]], period = 300, stat = "Minimum", region = var.region } }
     ] : [],
-    var.enable_emr ? [
+    local.emr_compute_enabled ? [
       { type = "metric", x = 12, y = 54, width = 12, height = 6, properties = { title = "EMR idle", metrics = [["AWS/ElasticMapReduce", "IsIdle", "JobFlowId", aws_emr_cluster.main[0].id]], period = 300, stat = "Maximum", region = var.region } },
       { type = "metric", x = 0, y = 60, width = 12, height = 6, properties = { title = "EMR unhealthy YARN nodes", metrics = [["AWS/ElasticMapReduce", "YARNUnhealthyNodes", "JobFlowId", aws_emr_cluster.main[0].id]], period = 300, stat = "Maximum", region = var.region } }
     ] : []

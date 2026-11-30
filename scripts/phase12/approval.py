@@ -289,6 +289,20 @@ ZERO_TASK_GRAPH_SEAL_STAGE_SCHEMA = "scholarchain.phase12.zero-task-graph-seal-s
 BUDGET_MONITOR_STAGE_SCHEMA = "scholarchain.phase12.budget-monitor-stage.v1"
 EMR_ONLY_STAGE_SCHEMA = "scholarchain.phase12.emr-only-prerequisite-stage.v1"
 EMR_FIRST_STAGE_SCHEMA = "scholarchain.phase12.emr-first-prerequisite-stage.v1"
+ONEOFF_VERIFICATION_STAGE_SCHEMA = "scholarchain.phase12.oneoff-verification-prerequisite-zero-tasks.v1"
+ONEOFF_VERIFICATION_ROLE_NAMES = ("query", "graph", "vector", "ranking", "synthesis", "verification", "worker")
+ONEOFF_VERIFICATION_IMAGE_LEAF = "sha256:241dd6a18e90ca516de48c209bc40ad31838c264c81ab763480b676be4af580e"
+ONEOFF_VERIFICATION_CONFIG_SHA256 = "0644a0534d0d2fae0ac5af1cbfc1ec4bbe54f368e0fdcad87da41b40bc4fcf04"
+ONEOFF_VERIFICATION_RUNNER_SHA256 = "b4d81d05bb5f658a11c06d5d8f8fd66e50abba59496999c09792eb7006abe1e8"
+ONEOFF_VERIFICATION_TASK_ADDRESS = "aws_ecs_task_definition.verification_smoke[0]"
+ONEOFF_VERIFICATION_SG_ADDRESS = "aws_security_group.verification_smoke[0]"
+ONEOFF_VERIFICATION_EGRESS_ADDRESS = "aws_vpc_security_group_egress_rule.verification_smoke_https[0]"
+ONEOFF_RETIRED_EMR_ID = "j-00092022ONU8QK8SSUTC"
+ONEOFF_VERIFICATION_REQUIRED_CREATES = {
+    ONEOFF_VERIFICATION_TASK_ADDRESS: "aws_ecs_task_definition",
+    ONEOFF_VERIFICATION_SG_ADDRESS: "aws_security_group",
+    ONEOFF_VERIFICATION_EGRESS_ADDRESS: "aws_vpc_security_group_egress_rule",
+}
 EMR_FIRST_ENDPOINT_NAMES = ("ecr.api", "ecr.dkr", "logs", "secretsmanager", "sqs", "s3vectors", "sts")
 EMR_FIRST_STS_ENDPOINT_NAMES = ("sts",)
 EMR_FIRST_ENDPOINT_CHOICES = (EMR_FIRST_STS_ENDPOINT_NAMES, EMR_FIRST_ENDPOINT_NAMES)
@@ -647,6 +661,62 @@ def _verify_emr_alarm_create(row, address, plan, region):
     return True
 
 
+_EMR_TERMINATED_SCALING_CLUSTER_IDS = frozenset(("j-01744796UPYZB8FMVUQ", "j-04900163W308ZP0ECZQ3", "j-000769129I1DLPYCMRC3", "j-01233023RQ4X06H8EFY", "j-00910142TG7SQF5G3P8L", "j-01092102R0OXZJ4LKCLD", "j-05137892LY8QC8OLD1LV", "j-0108668W401KNME2JNJ", "j-00283231PI7EDQUXYF7I", "j-0487797N6MGGJGME4OO", "j-05122561UK36IJVR624V", "j-012304186K75HE9HBRJ", "j-00265591IG0OFTO6KOPZ", "j-01269891GH127TIYYI1T", "j-012651526IJ35B694O2Q", "j-00092022ONU8QK8SSUTC"))
+
+
+def _verify_emr_scaling_policy_cluster_replacement(row, plan, region):
+    """Allow only the exact scaling-policy rebind from the recorded terminated cluster."""
+    if (type(row) is not dict or row.get("address") != "aws_emr_managed_scaling_policy.main[0]"
+            or row.get("type") != "aws_emr_managed_scaling_policy" or row.get("mode") != "managed"):
+        return False
+    change = row.get("change")
+    if type(change) is not dict:
+        return False
+    before, after, unknown = change.get("before"), change.get("after"), change.get("after_unknown")
+    expected_limits = [{
+        "minimum_capacity_units": 1,
+        "maximum_capacity_units": 2,
+        "maximum_ondemand_capacity_units": 2,
+        "maximum_core_capacity_units": 2,
+        "unit_type": "InstanceFleetUnits",
+    }]
+    expected_unknown = {"cluster_id": True, "compute_limits": [{}], "id": True}
+    expected_refs = ["aws_emr_cluster.main[0].id", "aws_emr_cluster.main[0]", "aws_emr_cluster.main"]
+    cluster_rows = [item for item in plan.get("resource_changes", [])
+                    if type(item) is dict and item.get("address") == "aws_emr_cluster.main[0]"]
+    if len(cluster_rows) != 1:
+        return False
+    cluster_change = cluster_rows[0].get("change")
+    if (type(cluster_change) is not dict or cluster_rows[0].get("mode") != "managed"
+            or cluster_rows[0].get("type") != "aws_emr_cluster"
+            or cluster_change.get("actions") != ["create"]
+            or cluster_change.get("before") is not None
+            or type(cluster_change.get("after_unknown")) is not dict
+            or cluster_change["after_unknown"].get("id") is not True):
+        return False
+    return (
+        change.get("actions") == ["delete", "create"]
+        and change.get("replace_paths") == [["cluster_id"]]
+        and row.get("action_reason") == "replace_because_cannot_update"
+        and type(before) is dict and set(before) == {
+            "cluster_id", "compute_limits", "id", "region", "scaling_strategy", "utilization_performance_index"}
+        and type(after) is dict and set(after) == {
+            "compute_limits", "region", "scaling_strategy", "utilization_performance_index"}
+        and before.get("cluster_id") == before.get("id")
+        and before.get("cluster_id") in _EMR_TERMINATED_SCALING_CLUSTER_IDS
+        and before.get("region") == region and after.get("region") == region
+        and _strict_json_equal(before.get("compute_limits"), expected_limits)
+        and _strict_json_equal(after.get("compute_limits"), expected_limits)
+        and before.get("scaling_strategy") is None and after.get("scaling_strategy") is None
+        and before.get("utilization_performance_index") is None
+        and after.get("utilization_performance_index") is None
+        and _strict_json_equal(unknown, expected_unknown)
+        and _configuration_references(plan, "aws_emr_managed_scaling_policy.main", "cluster_id") == expected_refs
+    )
+
+
+
+
 def _verify_emr_s3_egress_create(row, address, plan, region):
     """Allow only primary/core HTTPS egress to the plan's S3 gateway endpoint."""
     group_for_address = {
@@ -988,6 +1058,256 @@ def _verify_zero_task_prerequisite_target(manifest, source_sha, account, region,
         raise Invalid("zero-task descriptor create inventory differs from the bounded saved plan")
     return manifest
 
+
+
+def _oneoff_role_counts(plan):
+    root = plan.get("planned_values", {}).get("root_module")
+    if type(root) is not dict:
+        raise Invalid("one-off stage planned service inventory missing")
+    counts = {}
+    for row in _walk_planned_resources(root):
+        address = row.get("address") if type(row) is dict else None
+        match = re.fullmatch(r'aws_ecs_service\.service\["(query|graph|vector|ranking|synthesis|verification|worker)"\]', address if type(address) is str else "")
+        if not match:
+            continue
+        role = match.group(1)
+        values = row.get("values")
+        count = values.get("desired_count") if type(values) is dict else None
+        if type(count) is not int or role in counts:
+            raise Invalid("one-off stage ECS desired count malformed or duplicated")
+        counts[role] = count
+    # A role absent from planned_values is stopped/disabled. Explicitly project
+    # all seven roles so the descriptor and runtime gate still require zeros.
+    return {role: counts.get(role, 0) for role in ONEOFF_VERIFICATION_ROLE_NAMES}
+
+
+def _verify_oneoff_unknown_shape(value, allowed_identity_fields, label):
+    """Allow only computed identity markers; operational after-values must be known."""
+    if type(value) is not dict:
+        raise Invalid(f"one-off verification {label} unknown-value inventory malformed")
+    def walk(node, path=()):
+        if node is True:
+            if len(path) != 1 or path[0] not in allowed_identity_fields:
+                raise Invalid(f"one-off verification {label} has an unknown operational field")
+            return
+        if node is False or node is None:
+            return
+        if type(node) is dict:
+            for key, child in node.items():
+                if type(key) is not str:
+                    raise Invalid(f"one-off verification {label} unknown-value key malformed")
+                walk(child, path + (key,))
+            return
+        if type(node) is list:
+            for index, child in enumerate(node):
+                walk(child, path + (str(index),))
+            return
+        raise Invalid(f"one-off verification {label} unknown-value shape malformed")
+    walk(value)
+
+
+def _verify_oneoff_dashboard_retirement(row):
+    change = row.get("change") if type(row) is dict else None
+    before = change.get("before") if type(change) is dict else None
+    after = change.get("after") if type(change) is dict else None
+    if (row.get("address") != "aws_cloudwatch_dashboard.main"
+            or row.get("type") != "aws_cloudwatch_dashboard" or row.get("mode") != "managed"
+            or type(before) is not dict or type(after) is not dict
+            or before.get("dashboard_name") != "scholarchain-course"
+            or after.get("dashboard_name") != "scholarchain-course"
+            or change.get("actions") != ["update"] or change.get("replace_paths") not in (None, [])):
+        return False
+    before_known = {k:v for k,v in before.items() if k != "dashboard_body"}
+    after_known = {k:v for k,v in after.items() if k != "dashboard_body"}
+    if not _strict_json_equal(before_known, after_known):
+        return False
+    try:
+        old_body = json.loads(before.get("dashboard_body"))
+        new_body = json.loads(after.get("dashboard_body"))
+    except Exception:
+        return False
+    old_widgets = old_body.get("widgets") if type(old_body) is dict else None
+    new_widgets = new_body.get("widgets") if type(new_body) is dict else None
+    if type(old_widgets) is not list or type(new_widgets) is not list:
+        return False
+    def title(widget):
+        props = widget.get("properties") if type(widget) is dict else None
+        return props.get("title") if type(props) is dict else None
+    removed = [w for w in old_widgets if title(w) in ("EMR idle", "EMR unhealthy YARN nodes")]
+    retained = [w for w in old_widgets if w not in removed]
+    removed_titles = sorted(title(w) for w in removed)
+    return (removed_titles == ["EMR idle", "EMR unhealthy YARN nodes"]
+            and _strict_json_equal(retained, new_widgets)
+            and not any(title(w) in ("EMR idle", "EMR unhealthy YARN nodes") for w in new_widgets))
+
+
+def _verify_oneoff_verification_target(manifest, source_sha, account, region, plan_sha, plan_json_path,
+                                       terraform_configuration_sha256=None):
+    fields = {"schema", "source_sha", "account", "region", "plan_sha256", "plan_json_sha256",
+              "terraform_configuration_sha256", "desired_role_counts", "resource_actions",
+              "task_definition_address", "security_group_address", "https_egress_address",
+              "app_image_leaf_digest", "synthetic_config_sha256", "runner_sha256"}
+    if type(manifest) is not dict or set(manifest) != fields:
+        raise Invalid("one-off verification descriptor schema invalid")
+    if (manifest["schema"] != ONEOFF_VERIFICATION_STAGE_SCHEMA
+            or (manifest["source_sha"], manifest["account"], manifest["region"]) != (source_sha, account, region)
+            or manifest["plan_sha256"] != plan_sha or manifest["plan_json_sha256"] != sha(plan_json_path)
+            or not HEX.fullmatch(str(manifest["terraform_configuration_sha256"]))
+            or manifest["terraform_configuration_sha256"] != terraform_configuration_sha256
+            or manifest["task_definition_address"] != ONEOFF_VERIFICATION_TASK_ADDRESS
+            or manifest["security_group_address"] != ONEOFF_VERIFICATION_SG_ADDRESS
+            or manifest["https_egress_address"] != ONEOFF_VERIFICATION_EGRESS_ADDRESS
+            or manifest["app_image_leaf_digest"] != ONEOFF_VERIFICATION_IMAGE_LEAF
+            or manifest["synthetic_config_sha256"] != ONEOFF_VERIFICATION_CONFIG_SHA256
+            or manifest["runner_sha256"] != ONEOFF_VERIFICATION_RUNNER_SHA256):
+        raise Invalid("one-off verification plan/source/configuration binding mismatch")
+    expected_counts = {role: 0 for role in ONEOFF_VERIFICATION_ROLE_NAMES}
+    if (type(manifest["desired_role_counts"]) is not dict
+            or set(manifest["desired_role_counts"]) != set(ONEOFF_VERIFICATION_ROLE_NAMES)
+            or any(type(value) is not int or value != 0 for value in manifest["desired_role_counts"].values())):
+        raise Invalid("one-off verification stage requires seven explicitly stopped runtime roles")
+    plan = json_limited(plan_json_path, MAX_PLAN_JSON)
+    counts = _oneoff_role_counts(plan)
+    if counts != expected_counts:
+        raise Invalid("one-off verification stage cannot activate a runtime service")
+    root = plan.get("planned_values", {}).get("root_module")
+    planned = list(_walk_planned_resources(root))
+    for row in planned:
+        kind = row.get("type") if type(row) is dict else None
+        if kind in ("aws_emr_cluster", "aws_emr_managed_scaling_policy", "aws_neptune_cluster",
+                    "aws_neptune_cluster_instance", "aws_nat_gateway", "aws_nat_instance"):
+            raise Invalid("one-off verification stage planned values include paid EMR, Neptune, or NAT compute")
+    changes = plan.get("resource_changes")
+    if type(changes) is not list or len(changes) > 10000:
+        raise Invalid("one-off verification resource action inventory invalid")
+    observed = []
+    by_address = {}
+    for row in changes:
+        if type(row) is not dict or type(row.get("change")) is not dict:
+            raise Invalid("one-off verification action row malformed")
+        address = row.get("address"); kind=row.get("type"); actions=row["change"].get("actions")
+        if type(address) is not str or address in by_address or type(actions) is not list:
+            raise Invalid("one-off verification action identity malformed or duplicated")
+        by_address[address]=row
+        if actions in (["no-op"], ["read"]):
+            continue
+        observed.append({"address":address,"actions":actions})
+    observed.sort(key=lambda x:x["address"])
+    if (type(manifest["resource_actions"]) is not list
+            or not _strict_json_equal(manifest["resource_actions"], observed)):
+        raise Invalid("one-off descriptor resource inventory differs from exact saved plan")
+    allowed_optional = {
+        "aws_emr_managed_scaling_policy.main[0]": ("aws_emr_managed_scaling_policy", ["delete"]),
+        "aws_cloudwatch_metric_alarm.emr_idle[0]": ("aws_cloudwatch_metric_alarm", ["delete"]),
+        "aws_cloudwatch_metric_alarm.emr_unhealthy[0]": ("aws_cloudwatch_metric_alarm", ["delete"]),
+        "aws_cloudwatch_dashboard.main": ("aws_cloudwatch_dashboard", ["update"]),
+    }
+    allowed = dict(ONEOFF_VERIFICATION_REQUIRED_CREATES)
+    allowed.update({address:kind for address,(kind,_) in allowed_optional.items()})
+    required = set(ONEOFF_VERIFICATION_REQUIRED_CREATES)
+    if not required.issubset(by_address):
+        raise Invalid("one-off verification stage omits a required task or security create")
+    if set(item["address"] for item in observed) - set(allowed):
+        raise Invalid("one-off verification plan contains an unrelated or destructive action")
+    for address, kind in allowed.items():
+        row=by_address.get(address)
+        if row is None: continue
+        change=row["change"]
+        expected_actions=(allowed_optional[address][1] if address in allowed_optional else ["create"])
+        if row.get("type") != kind or row.get("mode") != "managed" or change.get("actions") != expected_actions:
+            raise Invalid("one-off verification resource action is outside its exact stage")
+        if address in required:
+            if change.get("before") is not None or change.get("replace_paths") not in (None, []):
+                raise Invalid("one-off verification resource must be a non-replacement create")
+    task_row=by_address[ONEOFF_VERIFICATION_TASK_ADDRESS]
+    task_after=task_row["change"].get("after")
+    task_unknown=task_row["change"].get("after_unknown")
+    if type(task_after) is not dict or type(task_unknown) is not dict:
+        raise Invalid("one-off verification task definition is not fully describable")
+    _verify_oneoff_unknown_shape(task_unknown, {"arn", "arn_without_revision", "id", "revision", "tags_all"}, "task definition")
+    try:
+        containers=json.loads(task_after.get("container_definitions", "[]"))
+    except Exception:
+        raise Invalid("one-off verification container definition is invalid") from None
+    expected_runtime_platform = {"operating_system_family":"LINUX","cpu_architecture":"X86_64"}
+    actual_runtime_platform = task_after.get("runtime_platform")
+    runtime_platform_matches = (actual_runtime_platform == expected_runtime_platform
+                                or actual_runtime_platform == [expected_runtime_platform])
+    if (task_after.get("requires_compatibilities") != ["FARGATE"] or task_after.get("network_mode") != "awsvpc"
+            or str(task_after.get("cpu")) != "1024" or str(task_after.get("memory")) != "2048"
+            or not runtime_platform_matches
+            or task_after.get("enable_fault_injection") is not False
+            or task_after.get("task_role_arn") not in (None, "")
+            or task_after.get("execution_role_arn") != f"arn:aws:iam::{account}:role/scholarchain-course-ecs-execution"
+            or task_unknown.get("task_role_arn") is True or type(containers) is not list or len(containers) != 1):
+        raise Invalid("one-off verification task must be the exact one-container no-task-role Fargate task")
+    container=containers[0]
+    env=container.get("environment") if type(container) is dict else None
+    env_map={item.get("name"):item.get("value") for item in env if type(item) is dict} if type(env) is list else {}
+    config=env_map.get("SCHOLARCHAIN_PRODUCTION_CONFIG_JSON")
+    image=container.get("image") if type(container) is dict else None
+    expected_image=f"{account}.dkr.ecr.{region}.amazonaws.com/scholarchain-course/verification@{ONEOFF_VERIFICATION_IMAGE_LEAF}"
+    expected_volume={"name":"verification-smoke-tmp","configure_at_launch":False,"host_path":"",
+        "docker_volume_configuration":[],"efs_volume_configuration":[],
+        "fsx_windows_file_server_volume_configuration":[],"s3files_volume_configuration":[]}
+    expected_mount=[{"sourceVolume":"verification-smoke-tmp","containerPath":"/tmp","readOnly":False}]
+    log=container.get("logConfiguration") if type(container) is dict else None
+    log_options=log.get("options") if type(log) is dict else None
+    if (container.get("name") != "verification-smoke" or image != expected_image
+            or hashlib.sha256(config.encode("utf-8")).hexdigest() != ONEOFF_VERIFICATION_CONFIG_SHA256
+            or type(env) is not list or len(env) != 2 or len(env_map) != 2
+            or set(env_map) != {"SCHOLARCHAIN_SERVICE_ROLE","SCHOLARCHAIN_PRODUCTION_CONFIG_JSON"}
+            or env_map.get("SCHOLARCHAIN_SERVICE_ROLE") != "verification"
+            or container.get("entryPoint") != ["/usr/bin/python3.12","-c"]
+            or type(container.get("command")) is not list or len(container["command"]) != 1
+            or type(container["command"][0]) is not str
+            or hashlib.sha256(container["command"][0].encode("utf-8")).hexdigest() != ONEOFF_VERIFICATION_RUNNER_SHA256):
+        raise Invalid("one-off verification image, config, or runner bytes differ from the reviewed synthetic fixture")
+    if (container.get("essential") is not True or container.get("readonlyRootFilesystem") is not True
+            or container.get("user") != "10001:10001" or container.get("stopTimeout") != 30
+            or container.get("privileged") is True or container.get("linuxParameters") != {"initProcessEnabled":True}
+            or container.get("secrets") not in (None, []) or container.get("portMappings") not in (None, [])
+            or container.get("mountPoints") != expected_mount
+            or task_after.get("volume") != [expected_volume]
+            or type(log_options) is not dict or log_options.get("awslogs-group") != "/scholarchain/course/verification"
+            or log_options.get("awslogs-region") != region
+            or log_options.get("awslogs-stream-prefix") != "plan31-verification-smoke"
+            or log_options.get("mode") != "non-blocking" or log_options.get("max-buffer-size") != "1m"):
+        raise Invalid("one-off verification task filesystem, ports, or bounded log contract mismatch")
+    sg=by_address[ONEOFF_VERIFICATION_SG_ADDRESS]["change"].get("after")
+    _verify_oneoff_unknown_shape(by_address[ONEOFF_VERIFICATION_SG_ADDRESS]["change"].get("after_unknown"),
+                                 {"arn", "id", "name_prefix", "owner_id", "tags_all"}, "security group")
+    if (type(sg) is not dict or sg.get("ingress") not in (None, []) or sg.get("egress") not in (None, [])
+            or sg.get("name") != "scholarchain-course-verification-smoke"):
+        raise Invalid("one-off verification security group must have no ingress and no inline egress")
+    egress=by_address[ONEOFF_VERIFICATION_EGRESS_ADDRESS]["change"].get("after")
+    _verify_oneoff_unknown_shape(by_address[ONEOFF_VERIFICATION_EGRESS_ADDRESS]["change"].get("after_unknown"),
+                                 {"arn", "id", "security_group_id", "security_group_rule_id", "tags_all"}, "HTTPS egress rule")
+    if (type(egress) is not dict or egress.get("ip_protocol") != "tcp"
+            or egress.get("from_port") != 443 or egress.get("to_port") != 443
+            or egress.get("cidr_ipv4") != "0.0.0.0/0"
+            or egress.get("cidr_ipv6") not in (None, "") or egress.get("prefix_list_id") not in (None, "")):
+        raise Invalid("one-off verification security group egress must be only HTTPS IPv4")
+    for address,(kind,actions) in allowed_optional.items():
+        row=by_address.get(address)
+        if row is None or row["change"].get("actions") == ["no-op"]: continue
+        if address == "aws_emr_managed_scaling_policy.main[0]":
+            before=row["change"].get("before")
+            if (type(before) is not dict or before.get("cluster_id") != ONEOFF_RETIRED_EMR_ID
+                    or before.get("id") != ONEOFF_RETIRED_EMR_ID):
+                raise Invalid("only the exact terminated predecessor scaling policy may be removed")
+        elif address == "aws_cloudwatch_metric_alarm.emr_idle[0]" or address == "aws_cloudwatch_metric_alarm.emr_unhealthy[0]":
+            before=row["change"].get("before")
+            expected_name=("scholarchain-course-emr-idle" if address.endswith("emr_idle[0]")
+                           else "scholarchain-course-emr-unhealthy-nodes")
+            expected_metric=("IsIdle" if address.endswith("emr_idle[0]") else "YARNUnhealthyNodes")
+            if (type(before) is not dict or before.get("alarm_name") != expected_name
+                    or before.get("namespace") != "AWS/ElasticMapReduce" or before.get("metric_name") != expected_metric
+                    or before.get("dimensions") != {"JobFlowId": ONEOFF_RETIRED_EMR_ID}):
+                raise Invalid("only the two exact retired EMR alarms may be removed")
+        elif not _verify_oneoff_dashboard_retirement(row):
+            raise Invalid("dashboard change may only retire the two disabled EMR metric widgets")
+    return manifest
 
 
 def verify_budget_monitor_target(manifest, source_sha, account, region, plan_sha, plan_json_path,
@@ -1612,8 +1932,13 @@ def verify_emr_only_target(manifest, source_sha, account, region, plan_sha, plan
             create_allowed = True
         shared_update_allowed = ((address == "aws_kms_key.data" and kind == "aws_kms_key")
                                  or (address == "aws_cloudwatch_dashboard.main" and kind == "aws_cloudwatch_dashboard"))
+        scaling_policy_replacement_allowed = (
+            emr_first and address == "aws_emr_managed_scaling_policy.main[0]"
+            and kind == "aws_emr_managed_scaling_policy" and actions == ["delete", "create"]
+            and _verify_emr_scaling_policy_cluster_replacement(row, plan, region))
         managed_tag_update_allowed = (actions == ["update"] and _emr_managed_tag_update_allowed(row, resources))
-        allowed = (create_allowed or policy_update_allowed or managed_tag_update_allowed
+        allowed = (create_allowed or policy_update_allowed or scaling_policy_replacement_allowed
+                   or managed_tag_update_allowed
                    or (type(actions) is list and actions == ["update"] and shared_update_allowed))
         if not allowed:
             raise Invalid("EMR-only plan includes an unapproved action or unrelated mutation")
@@ -1642,6 +1967,11 @@ def verify_emr_only_target(manifest, source_sha, account, region, plan_sha, plan
 def verify_manifest_target(path, source_sha, account, region, plan_sha=None, plan_json_path=None,
                            terraform_configuration_sha256=None):
     manifest = json_limited(path, MAX)
+    if type(manifest) is dict and manifest.get("schema") == ONEOFF_VERIFICATION_STAGE_SCHEMA:
+        if not plan_sha or not plan_json_path:
+            raise Invalid("one-off verification descriptor requires exact saved-plan bindings")
+        return _verify_oneoff_verification_target(manifest, source_sha, account, region, plan_sha,
+                                                  plan_json_path, terraform_configuration_sha256)
     if type(manifest) is dict and manifest.get("schema") == BUDGET_MONITOR_STAGE_SCHEMA:
         if not plan_sha or not plan_json_path:
             raise Invalid("budget monitor descriptor requires exact saved-plan bindings")

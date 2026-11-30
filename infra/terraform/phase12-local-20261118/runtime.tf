@@ -654,6 +654,104 @@ resource "aws_ecs_task_definition" "service" {
   tags = local.tags
 }
 
+# A single synthetic verification task. It intentionally has no application
+# task role and is registered only when explicitly included in a reviewed plan.
+resource "aws_security_group" "verification_smoke" {
+  count       = var.enable_verification_smoke_task ? 1 : 0
+  name        = "${local.name}-verification-smoke"
+  description = "No-ingress, HTTPS-egress-only group for one synthetic verification task"
+  vpc_id      = aws_vpc.main.id
+  ingress     = []
+  egress      = []
+  tags        = merge(local.tags, { Purpose = "synthetic-verification-smoke" })
+}
+
+resource "aws_vpc_security_group_egress_rule" "verification_smoke_https" {
+  count             = var.enable_verification_smoke_task ? 1 : 0
+  security_group_id = aws_security_group.verification_smoke[0].id
+  ip_protocol       = "tcp"
+  from_port         = 443
+  to_port           = 443
+  cidr_ipv4         = "0.0.0.0/0"
+}
+
+resource "aws_ecs_task_definition" "verification_smoke" {
+  count                    = var.enable_verification_smoke_task ? 1 : 0
+  family                   = "${local.name}-verification-smoke"
+  requires_compatibilities = ["FARGATE"]
+  network_mode             = "awsvpc"
+  cpu                      = "1024"
+  memory                   = "2048"
+  execution_role_arn       = aws_iam_role.execution.arn
+  enable_fault_injection   = false
+  runtime_platform {
+    operating_system_family = "LINUX"
+    cpu_architecture        = "X86_64"
+  }
+  volume {
+    name                = "verification-smoke-tmp"
+    configure_at_launch = false
+  }
+  container_definitions = jsonencode([{
+    name                   = "verification-smoke"
+    image                  = "${aws_ecr_repository.app["verification"].repository_url}@${var.verification_smoke_platform_digest}"
+    essential              = true
+    entryPoint             = ["/usr/bin/python3.12", "-c"]
+    command                = [file("${path.module}/../../../scripts/phase13/ecs_verification_smoke.py")]
+    readonlyRootFilesystem = true
+    user                   = "10001:10001"
+    stopTimeout            = 30
+    mountPoints            = [{ sourceVolume = "verification-smoke-tmp", containerPath = "/tmp", readOnly = false }]
+    environment = [
+      { name = "SCHOLARCHAIN_SERVICE_ROLE", value = "verification" },
+      { name = "SCHOLARCHAIN_PRODUCTION_CONFIG_JSON", value = var.verification_smoke_config_json }
+    ]
+    logConfiguration = {
+      logDriver = "awslogs"
+      options = {
+        "awslogs-group"         = aws_cloudwatch_log_group.app["verification"].name
+        "awslogs-region"        = var.region
+        "awslogs-stream-prefix" = "plan31-verification-smoke"
+        "mode"                  = "non-blocking"
+        "max-buffer-size"       = "1m"
+      }
+    }
+    linuxParameters = { initProcessEnabled = true }
+  }])
+  lifecycle {
+    precondition {
+      condition = var.verification_smoke_platform_digest != "" && var.verification_smoke_config_json != "" && try(
+        jsondecode(var.verification_smoke_config_json).scholarchain.production.role == "verification" &&
+        jsondecode(var.verification_smoke_config_json).scholarchain.production.bindHost == "127.0.0.1" &&
+        jsondecode(var.verification_smoke_config_json).scholarchain.production.allowNonLoopback == false &&
+        jsondecode(var.verification_smoke_config_json).scholarchain.production.runtime.storage.evidenceBucket == "phase13-test-bucket" &&
+        jsondecode(var.verification_smoke_config_json).scholarchain.production.runtime.neptuneEndpoint == "https://synthetic.invalid:8182" &&
+        jsondecode(var.verification_smoke_config_json).scholarchain.production.runtime.queue == null &&
+        jsondecode(var.verification_smoke_config_json).scholarchain.production.runtime.miniLm == null,
+        false
+      )
+      error_message = "The smoke task accepts only the exact synthetic loopback verification fixture and a pinned platform digest."
+    }
+  }
+  tags = merge(local.tags, { Purpose = "synthetic-verification-smoke" })
+}
+
+output "verification_smoke_task_definition_arn" {
+  value = try(aws_ecs_task_definition.verification_smoke[0].arn, null)
+}
+
+output "verification_smoke_security_group_id" {
+  value = try(aws_security_group.verification_smoke[0].id, null)
+}
+
+output "verification_smoke_public_subnet_ids" {
+  value = var.enable_verification_smoke_task ? [for subnet in aws_subnet.public : subnet.id] : []
+}
+
+output "verification_smoke_cluster_arn" {
+  value = try(aws_ecs_cluster.main.arn, null)
+}
+
 resource "aws_ecs_service" "service" {
   depends_on      = [aws_vpc_endpoint.interface, aws_vpc_endpoint.s3, aws_vpc_endpoint.dynamodb]
   for_each        = aws_ecs_task_definition.service

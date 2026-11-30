@@ -22,9 +22,9 @@ import threading
 import time
 
 EXPECTED = {
-    "approval.py": "c6987b561f32a2fdad482c7d9e7fbe7ff3ce43301e4d4207ad327a095bb8ad62",
+    "approval.py": "f87adae066e0942784a0a14178be3b60d0b9f518b475dff570f0d1f5680a1198",
     "receipts.py": "54d398944b9198ad0ec990f4857652fc9d3a65d0642fddd46e13d97c8dded696",
-    "bounded-command.py": "8042f00a18be6851c7148a5ecdf7bc78d711e7ec8952e49dc730496b94b5d6bb",
+    "bounded-command.py": "e17acdab8d4e86d5b1a51f92603b55279e5d7927c0e1f1409df32556f08ef271",
     "windows-runtime-context.py": "e4f483fe4217f426190206d3121870d8a981d52fce14d3e9373a3f8a6063bf19",
     "plan.sh": "3474e3bfafb78491fb874e4967d92185d76bf8e22908dae7b47b3982f5c39f54",
     "common.sh": "cd87fe0f740519f8e5f50fb0f2a10d62aa54e4615f4a3b7e6a1bd766846d352d",

@@ -339,7 +339,7 @@ def build_terraform_argv(mode, terraform, tf_root, plan_path, tfvars_path, state
 
 def _load_pinned_helper(root: Path):
     path = root / "scripts" / "phase12" / "windows-plan.py"
-    expected = "7020f548c1a2910b2c083af14fed6ad72478aa3a8ed15df8f7c137050d6c75c2"
+    expected = "9c4dcdb7c83f0663ad43d053ef9a68328c1ddbd991137956d072a66c25966539"
     if path.is_symlink() or not path.is_file() or sha256_file(path) != expected:
         raise Refused("pinned native plan helper missing or changed")
     spec = importlib.util.spec_from_file_location("cleanup_windows_plan", path)

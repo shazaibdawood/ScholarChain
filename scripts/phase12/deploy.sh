@@ -46,6 +46,7 @@ deploy_candidate() {
     '{"status":"EMR_ONLY_PREREQUISITE"}') printf '%s\n' EMR_ONLY_PREREQUISITE >"$out/runtime-activation-preflight-status.txt" ;;
     '{"status":"BUDGET_MONITOR_ONLY"}') printf '%s\n' BUDGET_MONITOR_ONLY >"$out/runtime-activation-preflight-status.txt" ;;
     '{"status":"GRAPH_SOURCE_POLICY_SEAL"}') printf '%s\n' GRAPH_SOURCE_POLICY_SEAL >"$out/runtime-activation-preflight-status.txt" ;;
+    '{"status":"ONEOFF_VERIFICATION_PREREQUISITE_ZERO_TASKS"}') printf '%s\n' ONEOFF_VERIFICATION_PREREQUISITE_ZERO_TASKS >"$out/runtime-activation-preflight-status.txt" ;;
     '{"status":"ACTIVATION_REQUIRED"}')
       safe_file "$PHASE12_RUNTIME_SECRET_SCOPE" runtime-secret-scope
       safe_file "$PHASE12_RUNTIME_SECRET_RECEIPT" runtime-secret-readback-receipt
@@ -64,7 +65,7 @@ deploy_candidate() {
       printf '%s\n' ACTIVATION_PREFLIGHT_PASSED >"$out/runtime-activation-preflight-status.txt" ;;
     *) die 'Runtime activation detector returned an unexpected status.' ;;
   esac
-  if [[ "$runtime_gate_status" != '{"status":"METADATA_CREATE_ZERO_TASKS"}' && "$runtime_gate_status" != '{"status":"EMR_ONLY_PREREQUISITE"}' && "$runtime_gate_status" != '{"status":"BUDGET_MONITOR_ONLY"}' && "$runtime_gate_status" != '{"status":"GRAPH_SOURCE_POLICY_SEAL"}' ]]; then
+  if [[ "$runtime_gate_status" != '{"status":"METADATA_CREATE_ZERO_TASKS"}' && "$runtime_gate_status" != '{"status":"EMR_ONLY_PREREQUISITE"}' && "$runtime_gate_status" != '{"status":"BUDGET_MONITOR_ONLY"}' && "$runtime_gate_status" != '{"status":"GRAPH_SOURCE_POLICY_SEAL"}' && "$runtime_gate_status" != '{"status":"ONEOFF_VERIFICATION_PREREQUISITE_ZERO_TASKS"}' ]]; then
     python3 "$helper" verify-manifest --manifest "$manifest" --source-sha "$sha" >/dev/null || die 'Deployment image manifest validation failed.'
   fi
   safe_file "$runtime_poststate" runtime-poststate-inventory-check
@@ -92,6 +93,11 @@ deploy_candidate() {
     die "Terraform apply failed or timed out (exit $apply_rc); outcome may be uncertain. Preserve evidence; do not retry mutation."
   fi
   python3 "$runtime_poststate" --mode verify --plan-json "$out/fresh-plan.json" --backend "$backend" --state "$state_path" --output "$out/post-state-metadata.json" --projector "$state_projector" --terraform-root "$TF_ROOT" --max-rows 512 >"$out/post-state-inventory-verification.json" 2>"$out/post-state-inventory-verification.stderr" || die 'Post-apply state lineage, serial, or managed-resource inventory did not match the exact reviewed plan; preserve evidence and do not retry.'
+  if [[ "$runtime_gate_status" == '{"status":"ONEOFF_VERIFICATION_PREREQUISITE_ZERO_TASKS"}' ]]; then
+    printf 'ONEOFF_VERIFICATION_PREREQUISITE_APPLIED_ZERO_TASKS_RUN_TASK_NOT_SUBMITTED\n' >"$out/runtime-stage-result.txt"
+    printf 'One-off verification prerequisite resources verified; no task was submitted or runtime service rolled out. Evidence preserved at %s\n' "$out"
+    return 0
+  fi
   if [[ "$runtime_gate_status" == '{"status":"METADATA_CREATE_ZERO_TASKS"}' ]]; then
     printf 'METADATA_STAGE_COMPLETE_ZERO_TASKS\n' >"$out/runtime-stage-result.txt"
     printf 'Zero-task prerequisite stage verified; exact public outputs remain bound to Terraform state and no runtime task rollout was attempted. Evidence preserved at %s\n' "$out"
