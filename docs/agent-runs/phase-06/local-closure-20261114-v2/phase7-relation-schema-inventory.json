@@ -1,0 +1,4677 @@
+{
+  "pathMapping": "Container /outputs/output maps to each exact hostOutputRoot; provenance locations preserved, not rewritten. This inventory is a local handoff, not a cloud URI/loaded artifact.",
+  "runs": [
+    {
+      "run": "synthetic-full-oracle-r2",
+      "runId": "run-2c8b9ddc-4f96-456d-aa61-2d6644271457",
+      "hostOutputRoot": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\synthetic-full-oracle-r2\\output",
+      "producerManifestSha256": "17f6ffe5bad75c77b24109125c975c6b5c00b334e269d65045de11eb5016ad9c",
+      "sourceSnapshot": "synthetic-phase6-handcheck-v1",
+      "policyVersion": "phase6-fixture-v1",
+      "windowPolicy": "inclusive",
+      "missingYearPolicy": "exclude-temporal-retain-lineage",
+      "windows": [
+        {
+          "label": "inclusive2020-2023",
+          "start": 2020,
+          "end": 2023
+        },
+        {
+          "label": "inclusive2024-2025",
+          "start": 2024,
+          "end": 2025
+        }
+      ],
+      "hashes": {
+        "sourceHash": "9e657c2bf6f93eefa4796ce7470f5206b704d90c8827023afa5c5e82a1fda739",
+        "resolutionHash": "a27601b4f4d71791c644f101fd46b95c53b1c6fb5c3fd747fe1160f2e8cd9b4c",
+        "policyHash": "a27601b4f4d71791c644f101fd46b95c53b1c6fb5c3fd747fe1160f2e8cd9b4c",
+        "codeHash": "f8e3aed6c043878de5e5b4e2029c691c91b33ba2f785507e919362f11730eb6c",
+        "buildHash": "04109bdec5e5f50452a5771bc56458c83a89e0c3df45b163765d557ca7b03602"
+      },
+      "algorithmParameters": {
+        "componentIterations": 20,
+        "communityIterations": 10,
+        "kCoreIterations": 20,
+        "pathMaxHops": 4,
+        "pathMaxFrontierRows": "10000",
+        "requestedPartitions": 2,
+        "edgeEvidence": {
+          "complete": true,
+          "maxEvidencePerEdge": 32,
+          "truncation": false
+        },
+        "labelPropagation": {
+          "method": "strict-improvement-independent-set-LPA",
+          "votes": "unweighted-neighbor-votes",
+          "schedule": "deterministic-maximal-distributed-greedy-independent-set-from-eligible-local-minima",
+          "schedulePasses": "outer-label-propagation-rounds",
+          "tieBreak": "strictly-greater-vote-required; equal-maxima-retain-current-label; community-id-ascending-winner-order",
+          "seed": "output-tag-only; not-random; does-not-affect-scheduling",
+          "validityPolicy": "fail-closed-on-schedule-invalid-or-iteration-exhaustion-before-no-eligible-vertex"
+        },
+        "kCore": {
+          "method": "exact-distributed-peeling"
+        }
+      },
+      "checkpoint": {
+        "strategy": "reliable-checkpoint",
+        "path": "/outputs/checkpoints"
+      },
+      "runtime": {
+        "sparkVersion": "3.5.7",
+        "hadoopVersion": "3.4.2",
+        "javaVersion": "17.0.20.1",
+        "master": "local[2]",
+        "defaultParallelism": 2,
+        "sqlShufflePartitions": "2",
+        "sqlAdaptiveExecutionEnabled": "true",
+        "sqlAdaptiveCoalescePartitionsEnabled": "true",
+        "maxMemoryBytes": "2147483648",
+        "availableProcessors": 2
+      },
+      "convergence": {
+        "components": true,
+        "communities": true,
+        "coreness": true
+      },
+      "relations": [
+        {
+          "relation": "authorship-observations",
+          "count": "16",
+          "observedDataFramePartitions": 2,
+          "location": "/outputs/output/authorship-observations",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "mention_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "native_work_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "work_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "researcher_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "native_researcher_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "author_position",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "year",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "status",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "decision_run_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "decision_policy_version",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "provenance_ref",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "decision_provenance_ref",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "source_record_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-2c8b9ddc-4f96-456d-aa61-2d6644271457",
+            "sourceSnapshot": "synthetic-phase6-handcheck-v1",
+            "policyVersion": "phase6-fixture-v1"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\synthetic-full-oracle-r2\\output\\authorship-observations",
+          "schemaSha256CanonicalJson": "3c4620590e0d13b2132cc2072960a2e8962887d329e2f01f7b18d32562d0b63f",
+          "actualParquetFiles": 2,
+          "hivePartitionColumns": []
+        },
+        {
+          "relation": "authorships",
+          "count": "15",
+          "observedDataFramePartitions": 1,
+          "location": "/outputs/output/authorships",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "work_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "researcher_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-2c8b9ddc-4f96-456d-aa61-2d6644271457",
+            "sourceSnapshot": "synthetic-phase6-handcheck-v1",
+            "policyVersion": "phase6-fixture-v1"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\synthetic-full-oracle-r2\\output\\authorships",
+          "schemaSha256CanonicalJson": "3bd7f24d448f4b664078727993337d511fd6ff73b47c0c6f92050f4b2477672b",
+          "actualParquetFiles": 1,
+          "hivePartitionColumns": []
+        },
+        {
+          "relation": "communities",
+          "count": "10",
+          "observedDataFramePartitions": 4,
+          "location": "/outputs/output/communities",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "community_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "researcher_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "community_size",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "seed",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "iterations",
+                "type": "integer",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "converged",
+                "type": "boolean",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "validity_status",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "schedule_passes",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_label",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_start",
+                "type": "integer",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_end",
+                "type": "integer",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "run_id",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-2c8b9ddc-4f96-456d-aa61-2d6644271457",
+            "sourceSnapshot": "synthetic-phase6-handcheck-v1",
+            "policyVersion": "phase6-fixture-v1"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\synthetic-full-oracle-r2\\output\\communities",
+          "schemaSha256CanonicalJson": "bbfc40117d7f013f8576c9c7c36c2f8b52794d38b9f6519c9b10327b554f0e5a",
+          "actualParquetFiles": 2,
+          "hivePartitionColumns": [
+            "window_label"
+          ]
+        },
+        {
+          "relation": "community-edges",
+          "count": "0",
+          "observedDataFramePartitions": 0,
+          "location": "/outputs/output/community-edges",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "researcher_a",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "researcher_b",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "community_a",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "community_b",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "window_label",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "run_id",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-2c8b9ddc-4f96-456d-aa61-2d6644271457",
+            "sourceSnapshot": "synthetic-phase6-handcheck-v1",
+            "policyVersion": "phase6-fixture-v1"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\synthetic-full-oracle-r2\\output\\community-edges",
+          "schemaSha256CanonicalJson": "aca834cc69d67c7a1a634bf158629f59d4026b551f25265c9ffc4773743fc619",
+          "actualParquetFiles": 1,
+          "hivePartitionColumns": []
+        },
+        {
+          "relation": "components",
+          "count": "10",
+          "observedDataFramePartitions": 4,
+          "location": "/outputs/output/components",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "component_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "researcher_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "component_size",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "converged",
+                "type": "boolean",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "iterations",
+                "type": "integer",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_label",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_start",
+                "type": "integer",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_end",
+                "type": "integer",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "run_id",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-2c8b9ddc-4f96-456d-aa61-2d6644271457",
+            "sourceSnapshot": "synthetic-phase6-handcheck-v1",
+            "policyVersion": "phase6-fixture-v1"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\synthetic-full-oracle-r2\\output\\components",
+          "schemaSha256CanonicalJson": "4c46d483bc9316445478355732694bfc288f1e58725de83ac2244f63629c8759",
+          "actualParquetFiles": 2,
+          "hivePartitionColumns": [
+            "window_label"
+          ]
+        },
+        {
+          "relation": "coreness",
+          "count": "10",
+          "observedDataFramePartitions": 5,
+          "location": "/outputs/output/coreness",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "researcher_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "coreness",
+                "type": "integer",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_label",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_start",
+                "type": "integer",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_end",
+                "type": "integer",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "run_id",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-2c8b9ddc-4f96-456d-aa61-2d6644271457",
+            "sourceSnapshot": "synthetic-phase6-handcheck-v1",
+            "policyVersion": "phase6-fixture-v1"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\synthetic-full-oracle-r2\\output\\coreness",
+          "schemaSha256CanonicalJson": "758dbdbb376e282c18bf2fe2421f9c00f201f6692d567369f331f479d64130f0",
+          "actualParquetFiles": 5,
+          "hivePartitionColumns": []
+        },
+        {
+          "relation": "edge-evidence",
+          "count": "7",
+          "observedDataFramePartitions": 4,
+          "location": "/outputs/output/edge-evidence",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "researcher_a",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "researcher_b",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "work_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "year",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "evidence_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "window_label",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_start",
+                "type": "integer",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_end",
+                "type": "integer",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "run_id",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-2c8b9ddc-4f96-456d-aa61-2d6644271457",
+            "sourceSnapshot": "synthetic-phase6-handcheck-v1",
+            "policyVersion": "phase6-fixture-v1"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\synthetic-full-oracle-r2\\output\\edge-evidence",
+          "schemaSha256CanonicalJson": "e853ac5b56f8cdf004d3b60d6fcaf5cf005f2a014ba380f718731281355ed466",
+          "actualParquetFiles": 4,
+          "hivePartitionColumns": []
+        },
+        {
+          "relation": "edges",
+          "count": "7",
+          "observedDataFramePartitions": 4,
+          "location": "/outputs/output/edges",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "researcher_a",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "researcher_b",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "window_label",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_start",
+                "type": "integer",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_end",
+                "type": "integer",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "run_id",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "joint_publication_count",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "first_year",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "last_year",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "supporting_work_pointer",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-2c8b9ddc-4f96-456d-aa61-2d6644271457",
+            "sourceSnapshot": "synthetic-phase6-handcheck-v1",
+            "policyVersion": "phase6-fixture-v1"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\synthetic-full-oracle-r2\\output\\edges",
+          "schemaSha256CanonicalJson": "1996092854b1659a3e52c60115336a897318c2d94565d85c9eba5685b38189c5",
+          "actualParquetFiles": 4,
+          "hivePartitionColumns": [
+            "window_label"
+          ]
+        },
+        {
+          "relation": "institutions",
+          "count": "0",
+          "observedDataFramePartitions": 0,
+          "location": "/outputs/output/institutions",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "institution_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "name",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "country_code",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "source_record_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-2c8b9ddc-4f96-456d-aa61-2d6644271457",
+            "sourceSnapshot": "synthetic-phase6-handcheck-v1",
+            "policyVersion": "phase6-fixture-v1"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\synthetic-full-oracle-r2\\output\\institutions",
+          "schemaSha256CanonicalJson": "2cbc0522902367ca6e40607b15df4af3d18ad502bc59a202b7d5942e406bb42e",
+          "actualParquetFiles": 1,
+          "hivePartitionColumns": []
+        },
+        {
+          "relation": "load-manifests",
+          "count": "33",
+          "observedDataFramePartitions": 2,
+          "location": "/outputs/output/load-manifests",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "destination",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "relation",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "source_location",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "row_count",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "schema_json",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "run_id",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "source_snapshot",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "policy_version",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "provenance_json",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-2c8b9ddc-4f96-456d-aa61-2d6644271457",
+            "sourceSnapshot": "synthetic-phase6-handcheck-v1",
+            "policyVersion": "phase6-fixture-v1"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\synthetic-full-oracle-r2\\output\\load-manifests",
+          "schemaSha256CanonicalJson": "11887fd49e12402a5145d975fa166d15a782a203cce0b20f32be3f2453abbe1e",
+          "actualParquetFiles": 2,
+          "hivePartitionColumns": []
+        },
+        {
+          "relation": "maximum-team-evidence",
+          "count": "14",
+          "observedDataFramePartitions": 4,
+          "location": "/outputs/output/maximum-team-evidence",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "researcher_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "work_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "team_size",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "maximum_team_size",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "evidence_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "window_label",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_start",
+                "type": "integer",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_end",
+                "type": "integer",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "run_id",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-2c8b9ddc-4f96-456d-aa61-2d6644271457",
+            "sourceSnapshot": "synthetic-phase6-handcheck-v1",
+            "policyVersion": "phase6-fixture-v1"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\synthetic-full-oracle-r2\\output\\maximum-team-evidence",
+          "schemaSha256CanonicalJson": "e2e1c9b03ca7f7d97027404cd4bc8b3cba752a6fcfac36b0d73c95a8df02d983",
+          "actualParquetFiles": 4,
+          "hivePartitionColumns": []
+        },
+        {
+          "relation": "metrics",
+          "count": "10",
+          "observedDataFramePartitions": 4,
+          "location": "/outputs/output/metrics",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "researcher_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "publication_count",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "distinct_coauthor_count",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "total_coauthor_occurrences",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "maximum_coauthors_on_one_paper",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "maximum_team_size",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "maximum_team_work_pointer",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "weighted_degree",
+                "type": "double",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "average_coauthors_per_paper",
+                "type": "double",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "P_r",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "C_r",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "T_r",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "A_r",
+                "type": "double",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "M_r",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "W_r",
+                "type": "double",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_label",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_start",
+                "type": "integer",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_end",
+                "type": "integer",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "run_id",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-2c8b9ddc-4f96-456d-aa61-2d6644271457",
+            "sourceSnapshot": "synthetic-phase6-handcheck-v1",
+            "policyVersion": "phase6-fixture-v1"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\synthetic-full-oracle-r2\\output\\metrics",
+          "schemaSha256CanonicalJson": "c970d1c46c818fca5a51dd6bf5b4c115a9547600fa7ace07e8b2e307c53f0934",
+          "actualParquetFiles": 4,
+          "hivePartitionColumns": [
+            "window_label"
+          ]
+        },
+        {
+          "relation": "nodes",
+          "count": "13",
+          "observedDataFramePartitions": 2,
+          "location": "/outputs/output/nodes",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "node_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "node_type",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "label",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "source_record_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "run_id",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "source_snapshot",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "policy_version",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-2c8b9ddc-4f96-456d-aa61-2d6644271457",
+            "sourceSnapshot": "synthetic-phase6-handcheck-v1",
+            "policyVersion": "phase6-fixture-v1"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\synthetic-full-oracle-r2\\output\\nodes",
+          "schemaSha256CanonicalJson": "43bc30fc43b4a7674dbf79dae478b9ee10c099092b146acd78f9bf2f0a05148f",
+          "actualParquetFiles": 2,
+          "hivePartitionColumns": []
+        },
+        {
+          "relation": "pair-candidates",
+          "count": "7",
+          "observedDataFramePartitions": 1,
+          "location": "/outputs/output/pair-candidates",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "work_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "native_work_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "mention_b",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "mention_a",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "year",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "author_position_a",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "author_position_b",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "source_record_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "source_run_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "researcher_a",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "researcher_b",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "canonical_work_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "native_pair_year",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-2c8b9ddc-4f96-456d-aa61-2d6644271457",
+            "sourceSnapshot": "synthetic-phase6-handcheck-v1",
+            "policyVersion": "phase6-fixture-v1"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\synthetic-full-oracle-r2\\output\\pair-candidates",
+          "schemaSha256CanonicalJson": "9fb7b4aa9f94f8705d5b292601861f4f35cff84bf6bee2c729b33dc14881bfc7",
+          "actualParquetFiles": 1,
+          "hivePartitionColumns": []
+        },
+        {
+          "relation": "participation",
+          "count": "10",
+          "observedDataFramePartitions": 4,
+          "location": "/outputs/output/participation",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "researcher_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "degree",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "participation_coefficient",
+                "type": "double",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "distinct_neighbor_communities",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "cross_community_degree",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_label",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_start",
+                "type": "integer",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_end",
+                "type": "integer",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "run_id",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-2c8b9ddc-4f96-456d-aa61-2d6644271457",
+            "sourceSnapshot": "synthetic-phase6-handcheck-v1",
+            "policyVersion": "phase6-fixture-v1"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\synthetic-full-oracle-r2\\output\\participation",
+          "schemaSha256CanonicalJson": "2d7ee4bc8dea60fd4a7e90c865f4dec2c73eb04b3e05fef5b291eb109732bfaf",
+          "actualParquetFiles": 4,
+          "hivePartitionColumns": []
+        },
+        {
+          "relation": "paths",
+          "count": "8",
+          "observedDataFramePartitions": 10,
+          "location": "/outputs/output/paths",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "source_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "target_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "status",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "hops",
+                "type": "integer",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "path_researchers",
+                "type": {
+                  "type": "array",
+                  "elementType": "string",
+                  "containsNull": true
+                },
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "path_work_ids",
+                "type": {
+                  "type": "array",
+                  "elementType": "string",
+                  "containsNull": true
+                },
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "frontier_rows",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "run_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "window_label",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_start",
+                "type": "integer",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_end",
+                "type": "integer",
+                "nullable": false,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-2c8b9ddc-4f96-456d-aa61-2d6644271457",
+            "sourceSnapshot": "synthetic-phase6-handcheck-v1",
+            "policyVersion": "phase6-fixture-v1"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\synthetic-full-oracle-r2\\output\\paths",
+          "schemaSha256CanonicalJson": "a0cb53b0b874126427c28ba5b8da0cafb555f7cef3dcb0d409d6fa99fb020bf8",
+          "actualParquetFiles": 8,
+          "hivePartitionColumns": []
+        },
+        {
+          "relation": "researchers",
+          "count": "6",
+          "observedDataFramePartitions": 2,
+          "location": "/outputs/output/researchers",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "researcher_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "label",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "native_identity",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "is_profile_only",
+                "type": "boolean",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "status",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "decision_run_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "decision_policy_version",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "decision_provenance_ref",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-2c8b9ddc-4f96-456d-aa61-2d6644271457",
+            "sourceSnapshot": "synthetic-phase6-handcheck-v1",
+            "policyVersion": "phase6-fixture-v1"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\synthetic-full-oracle-r2\\output\\researchers",
+          "schemaSha256CanonicalJson": "825aa462d5767c19cd84ec1b5f05243d620e220aacb5aa32d8577353b76c32b5",
+          "actualParquetFiles": 2,
+          "hivePartitionColumns": []
+        },
+        {
+          "relation": "resolution-decisions",
+          "count": "5",
+          "observedDataFramePartitions": 4,
+          "location": "/outputs/output/resolution-decisions",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "source_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "target_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "features",
+                "type": {
+                  "type": "map",
+                  "keyType": "string",
+                  "valueType": "double",
+                  "valueContainsNull": true
+                },
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "decision",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "confidence",
+                "type": "double",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "reason_codes",
+                "type": {
+                  "type": "array",
+                  "elementType": "string",
+                  "containsNull": true
+                },
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "status",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "decision_run_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "policy_version",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "provenance_ref",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "source_type",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "schema_version",
+                "type": "integer",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "entity_type",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-2c8b9ddc-4f96-456d-aa61-2d6644271457",
+            "sourceSnapshot": "synthetic-phase6-handcheck-v1",
+            "policyVersion": "phase6-fixture-v1"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\synthetic-full-oracle-r2\\output\\resolution-decisions",
+          "schemaSha256CanonicalJson": "dd8200979c34f25c91f6d34c3359b2b87071a900b31acc27807c65f10c716d4a",
+          "actualParquetFiles": 4,
+          "hivePartitionColumns": []
+        },
+        {
+          "relation": "semantic-summaries",
+          "count": "30",
+          "observedDataFramePartitions": 19,
+          "location": "/outputs/output/semantic-summaries",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "entity_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "summary_type",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "summary_text",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "evidence_count",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "evidence_relation",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "evidence_key",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "source_record_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "summary_scope",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_label",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_start",
+                "type": "integer",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "window_end",
+                "type": "integer",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "run_id",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "source_snapshot",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "policy_version",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-2c8b9ddc-4f96-456d-aa61-2d6644271457",
+            "sourceSnapshot": "synthetic-phase6-handcheck-v1",
+            "policyVersion": "phase6-fixture-v1"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\synthetic-full-oracle-r2\\output\\semantic-summaries",
+          "schemaSha256CanonicalJson": "16c5dce062daa374bb431c0ae8763b30769e5708174df1f1f050d44d432ae042",
+          "actualParquetFiles": 16,
+          "hivePartitionColumns": []
+        },
+        {
+          "relation": "source-integrity-violations",
+          "count": "0",
+          "observedDataFramePartitions": 0,
+          "location": "/outputs/output/source-integrity-violations",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "validation_type",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "entity_type",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "reference_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "related_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "reason",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "source_record_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "source",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "run_id",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-2c8b9ddc-4f96-456d-aa61-2d6644271457",
+            "sourceSnapshot": "synthetic-phase6-handcheck-v1",
+            "policyVersion": "phase6-fixture-v1"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\synthetic-full-oracle-r2\\output\\source-integrity-violations",
+          "schemaSha256CanonicalJson": "30f118c3c3ab7d9926f1637adc5dd6dd6f1f106539379a98e0abecd708adbf87",
+          "actualParquetFiles": 1,
+          "hivePartitionColumns": []
+        },
+        {
+          "relation": "source-validation",
+          "count": "5",
+          "observedDataFramePartitions": 4,
+          "location": "/outputs/output/source-validation",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "metric",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "value",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "source",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "run_id",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-2c8b9ddc-4f96-456d-aa61-2d6644271457",
+            "sourceSnapshot": "synthetic-phase6-handcheck-v1",
+            "policyVersion": "phase6-fixture-v1"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\synthetic-full-oracle-r2\\output\\source-validation",
+          "schemaSha256CanonicalJson": "292005d39ee082512c9552b6577fd3834d85124703da6bf817cbbe1a6bdf278c",
+          "actualParquetFiles": 3,
+          "hivePartitionColumns": []
+        },
+        {
+          "relation": "temporal-community-overlap",
+          "count": "2",
+          "observedDataFramePartitions": 2,
+          "location": "/outputs/output/temporal-community-overlap",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "current_community_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "previous_community_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "intersection_count",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "previous_size",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "current_size",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "union_size",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "membership_jaccard",
+                "type": "double",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "previous_window",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "current_window",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-2c8b9ddc-4f96-456d-aa61-2d6644271457",
+            "sourceSnapshot": "synthetic-phase6-handcheck-v1",
+            "policyVersion": "phase6-fixture-v1"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\synthetic-full-oracle-r2\\output\\temporal-community-overlap",
+          "schemaSha256CanonicalJson": "1a37e79e8123472f5bd96251d5199fe27286d13999ea11d2a0ca1fbe96ce2acf",
+          "actualParquetFiles": 1,
+          "hivePartitionColumns": []
+        },
+        {
+          "relation": "temporal-component-overlap",
+          "count": "2",
+          "observedDataFramePartitions": 2,
+          "location": "/outputs/output/temporal-component-overlap",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "current_community_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "previous_community_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "intersection_count",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "previous_size",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "current_size",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "union_size",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "membership_jaccard",
+                "type": "double",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "previous_window",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "current_window",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-2c8b9ddc-4f96-456d-aa61-2d6644271457",
+            "sourceSnapshot": "synthetic-phase6-handcheck-v1",
+            "policyVersion": "phase6-fixture-v1"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\synthetic-full-oracle-r2\\output\\temporal-component-overlap",
+          "schemaSha256CanonicalJson": "1a37e79e8123472f5bd96251d5199fe27286d13999ea11d2a0ca1fbe96ce2acf",
+          "actualParquetFiles": 2,
+          "hivePartitionColumns": []
+        },
+        {
+          "relation": "temporal-metric-deltas",
+          "count": "5",
+          "observedDataFramePartitions": 2,
+          "location": "/outputs/output/temporal-metric-deltas",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "researcher_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "previous_P_r",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "previous_C_r",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "previous_T_r",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "previous_A_r",
+                "type": "double",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "previous_M_r",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "previous_W_r",
+                "type": "double",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "previous_participation_coefficient",
+                "type": "double",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "previous_cross_community_degree",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "previous_distinct_neighbor_communities",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "previous_maximum_team_size",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "current_P_r",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "current_C_r",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "current_T_r",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "current_A_r",
+                "type": "double",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "current_M_r",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "current_W_r",
+                "type": "double",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "current_participation_coefficient",
+                "type": "double",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "current_cross_community_degree",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "current_distinct_neighbor_communities",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "current_maximum_team_size",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "delta_P_r",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "delta_C_r",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "delta_T_r",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "delta_A_r",
+                "type": "double",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "delta_M_r",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "delta_W_r",
+                "type": "double",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "delta_participation_coefficient",
+                "type": "double",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "delta_cross_community_degree",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "delta_distinct_neighbor_communities",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "delta_maximum_team_size",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "previous_window",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "current_window",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-2c8b9ddc-4f96-456d-aa61-2d6644271457",
+            "sourceSnapshot": "synthetic-phase6-handcheck-v1",
+            "policyVersion": "phase6-fixture-v1"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\synthetic-full-oracle-r2\\output\\temporal-metric-deltas",
+          "schemaSha256CanonicalJson": "7954ddbbb63d17c5dfc1f05f02723aa0841bb9bac419b187b05ecdaaf6f00fc9",
+          "actualParquetFiles": 2,
+          "hivePartitionColumns": []
+        },
+        {
+          "relation": "topics",
+          "count": "0",
+          "observedDataFramePartitions": 0,
+          "location": "/outputs/output/topics",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "topic_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "label",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "source_record_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-2c8b9ddc-4f96-456d-aa61-2d6644271457",
+            "sourceSnapshot": "synthetic-phase6-handcheck-v1",
+            "policyVersion": "phase6-fixture-v1"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\synthetic-full-oracle-r2\\output\\topics",
+          "schemaSha256CanonicalJson": "18556cf43d9154fc27b8f515d6da1e59bb88b49c4ba9ccede3f13a474a75ed42",
+          "actualParquetFiles": 1,
+          "hivePartitionColumns": []
+        },
+        {
+          "relation": "venues",
+          "count": "0",
+          "observedDataFramePartitions": 0,
+          "location": "/outputs/output/venues",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "venue_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "name",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "source_record_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-2c8b9ddc-4f96-456d-aa61-2d6644271457",
+            "sourceSnapshot": "synthetic-phase6-handcheck-v1",
+            "policyVersion": "phase6-fixture-v1"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\synthetic-full-oracle-r2\\output\\venues",
+          "schemaSha256CanonicalJson": "1d079044ed1824f9e3ca0db126068f2834c069b2321c5a2c893c621cfbdda6d7",
+          "actualParquetFiles": 1,
+          "hivePartitionColumns": []
+        },
+        {
+          "relation": "work-observations",
+          "count": "8",
+          "observedDataFramePartitions": 1,
+          "location": "/outputs/output/work-observations",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "work_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "native_work_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "title",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "year",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "venue_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "source_record_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "source_run_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "topic_ids",
+                "type": {
+                  "type": "array",
+                  "elementType": "string",
+                  "containsNull": true
+                },
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "institution_ids",
+                "type": {
+                  "type": "array",
+                  "elementType": "string",
+                  "containsNull": true
+                },
+                "nullable": true,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-2c8b9ddc-4f96-456d-aa61-2d6644271457",
+            "sourceSnapshot": "synthetic-phase6-handcheck-v1",
+            "policyVersion": "phase6-fixture-v1"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\synthetic-full-oracle-r2\\output\\work-observations",
+          "schemaSha256CanonicalJson": "851559df5877d15f2f5a07dd5845d585aa809c63e33cb1f37b5d27fb7383479a",
+          "actualParquetFiles": 1,
+          "hivePartitionColumns": []
+        },
+        {
+          "relation": "work-year-conflicts",
+          "count": "0",
+          "observedDataFramePartitions": 0,
+          "location": "/outputs/output/work-year-conflicts",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "work_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "known_year_count",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "conflict_type",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "policy",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-2c8b9ddc-4f96-456d-aa61-2d6644271457",
+            "sourceSnapshot": "synthetic-phase6-handcheck-v1",
+            "policyVersion": "phase6-fixture-v1"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\synthetic-full-oracle-r2\\output\\work-year-conflicts",
+          "schemaSha256CanonicalJson": "e2e2ab5ccfe2263a1cabcf922db33657e3c77fb01800115d90034490a528ae77",
+          "actualParquetFiles": 1,
+          "hivePartitionColumns": []
+        },
+        {
+          "relation": "works",
+          "count": "8",
+          "observedDataFramePartitions": 2,
+          "location": "/outputs/output/works",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "work_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "native_work_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "title",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "year",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "venue_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "source_record_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "topic_ids",
+                "type": {
+                  "type": "array",
+                  "elementType": "string",
+                  "containsNull": true
+                },
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "institution_ids",
+                "type": {
+                  "type": "array",
+                  "elementType": "string",
+                  "containsNull": true
+                },
+                "nullable": true,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-2c8b9ddc-4f96-456d-aa61-2d6644271457",
+            "sourceSnapshot": "synthetic-phase6-handcheck-v1",
+            "policyVersion": "phase6-fixture-v1"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\synthetic-full-oracle-r2\\output\\works",
+          "schemaSha256CanonicalJson": "ef0458bac23f91753e83933c59433e45a247bfc89713b1ad3bba842ea217e7a8",
+          "actualParquetFiles": 2,
+          "hivePartitionColumns": []
+        }
+      ]
+    },
+    {
+      "run": "acquired-connected",
+      "runId": "run-7d0441a3-7834-4b4d-8b4f-9c1afe623473",
+      "hostOutputRoot": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\acquired-connected\\output",
+      "producerManifestSha256": "2358ade1a0c1a5148fd56ca873a8fc2fedc0a3e95f8d78d7e79258b7beda1660",
+      "sourceSnapshot": "bounded-371e65562601f337",
+      "policyVersion": "phase5-provisional-v4",
+      "windowPolicy": "inclusive",
+      "missingYearPolicy": "exclude-temporal-retain-lineage",
+      "windows": [
+        {
+          "label": "inclusive1900-2000",
+          "start": 1900,
+          "end": 2000
+        },
+        {
+          "label": "inclusive2001-2024",
+          "start": 2001,
+          "end": 2024
+        }
+      ],
+      "hashes": {
+        "sourceHash": "b72bd44bd81464dac86940c60a640ead1f0b686b873d2226a60e221d3ac56274",
+        "resolutionHash": "e16c80963c11c7bbf5d350d383bc1bea08f7d8ee8aefda3499682e53caa851b0",
+        "policyHash": "5b8b0c9f2aae0dd7cdf915d7840eb20abc62cba9b845128aabe632862cbc3ed3",
+        "codeHash": "f8e3aed6c043878de5e5b4e2029c691c91b33ba2f785507e919362f11730eb6c",
+        "buildHash": "04109bdec5e5f50452a5771bc56458c83a89e0c3df45b163765d557ca7b03602"
+      },
+      "algorithmParameters": {
+        "componentIterations": 20,
+        "communityIterations": 10,
+        "kCoreIterations": 20,
+        "pathMaxHops": 4,
+        "pathMaxFrontierRows": "10000",
+        "requestedPartitions": 2,
+        "edgeEvidence": {
+          "complete": true,
+          "maxEvidencePerEdge": 32,
+          "truncation": false
+        },
+        "labelPropagation": {
+          "method": "strict-improvement-independent-set-LPA",
+          "votes": "unweighted-neighbor-votes",
+          "schedule": "deterministic-maximal-distributed-greedy-independent-set-from-eligible-local-minima",
+          "schedulePasses": "outer-label-propagation-rounds",
+          "tieBreak": "strictly-greater-vote-required; equal-maxima-retain-current-label; community-id-ascending-winner-order",
+          "seed": "output-tag-only; not-random; does-not-affect-scheduling",
+          "validityPolicy": "fail-closed-on-schedule-invalid-or-iteration-exhaustion-before-no-eligible-vertex"
+        },
+        "kCore": {
+          "method": "exact-distributed-peeling"
+        }
+      },
+      "checkpoint": {
+        "strategy": "reliable-checkpoint",
+        "path": "/outputs/checkpoints"
+      },
+      "runtime": {
+        "sparkVersion": "3.5.7",
+        "hadoopVersion": "3.4.2",
+        "javaVersion": "17.0.20.1",
+        "master": "local[2]",
+        "defaultParallelism": 2,
+        "sqlShufflePartitions": "2",
+        "sqlAdaptiveExecutionEnabled": "true",
+        "sqlAdaptiveCoalescePartitionsEnabled": "true",
+        "maxMemoryBytes": "2147483648",
+        "availableProcessors": 2
+      },
+      "convergence": {
+        "components": true,
+        "communities": true,
+        "coreness": true
+      },
+      "relations": [
+        {
+          "relation": "authorship-observations",
+          "count": "13",
+          "observedDataFramePartitions": 2,
+          "location": "/outputs/output/authorship-observations",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "mention_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "native_work_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "work_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "researcher_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "native_researcher_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "author_position",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "year",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "status",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "decision_run_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "decision_policy_version",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "provenance_ref",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "decision_provenance_ref",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "source_record_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-7d0441a3-7834-4b4d-8b4f-9c1afe623473",
+            "sourceSnapshot": "bounded-371e65562601f337",
+            "policyVersion": "phase5-provisional-v4"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\acquired-connected\\output\\authorship-observations",
+          "schemaSha256CanonicalJson": "3c4620590e0d13b2132cc2072960a2e8962887d329e2f01f7b18d32562d0b63f",
+          "actualParquetFiles": 2,
+          "hivePartitionColumns": []
+        },
+        {
+          "relation": "authorships",
+          "count": "13",
+          "observedDataFramePartitions": 1,
+          "location": "/outputs/output/authorships",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "work_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "researcher_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-7d0441a3-7834-4b4d-8b4f-9c1afe623473",
+            "sourceSnapshot": "bounded-371e65562601f337",
+            "policyVersion": "phase5-provisional-v4"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\acquired-connected\\output\\authorships",
+          "schemaSha256CanonicalJson": "3bd7f24d448f4b664078727993337d511fd6ff73b47c0c6f92050f4b2477672b",
+          "actualParquetFiles": 1,
+          "hivePartitionColumns": []
+        },
+        {
+          "relation": "communities",
+          "count": "28",
+          "observedDataFramePartitions": 4,
+          "location": "/outputs/output/communities",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "community_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "researcher_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "community_size",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "seed",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "iterations",
+                "type": "integer",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "converged",
+                "type": "boolean",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "validity_status",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "schedule_passes",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_label",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_start",
+                "type": "integer",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_end",
+                "type": "integer",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "run_id",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-7d0441a3-7834-4b4d-8b4f-9c1afe623473",
+            "sourceSnapshot": "bounded-371e65562601f337",
+            "policyVersion": "phase5-provisional-v4"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\acquired-connected\\output\\communities",
+          "schemaSha256CanonicalJson": "bbfc40117d7f013f8576c9c7c36c2f8b52794d38b9f6519c9b10327b554f0e5a",
+          "actualParquetFiles": 4,
+          "hivePartitionColumns": [
+            "window_label"
+          ]
+        },
+        {
+          "relation": "community-edges",
+          "count": "0",
+          "observedDataFramePartitions": 0,
+          "location": "/outputs/output/community-edges",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "researcher_a",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "researcher_b",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "community_a",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "community_b",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "window_label",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "run_id",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-7d0441a3-7834-4b4d-8b4f-9c1afe623473",
+            "sourceSnapshot": "bounded-371e65562601f337",
+            "policyVersion": "phase5-provisional-v4"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\acquired-connected\\output\\community-edges",
+          "schemaSha256CanonicalJson": "aca834cc69d67c7a1a634bf158629f59d4026b551f25265c9ffc4773743fc619",
+          "actualParquetFiles": 1,
+          "hivePartitionColumns": []
+        },
+        {
+          "relation": "components",
+          "count": "28",
+          "observedDataFramePartitions": 4,
+          "location": "/outputs/output/components",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "component_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "researcher_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "component_size",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "converged",
+                "type": "boolean",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "iterations",
+                "type": "integer",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_label",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_start",
+                "type": "integer",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_end",
+                "type": "integer",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "run_id",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-7d0441a3-7834-4b4d-8b4f-9c1afe623473",
+            "sourceSnapshot": "bounded-371e65562601f337",
+            "policyVersion": "phase5-provisional-v4"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\acquired-connected\\output\\components",
+          "schemaSha256CanonicalJson": "4c46d483bc9316445478355732694bfc288f1e58725de83ac2244f63629c8759",
+          "actualParquetFiles": 4,
+          "hivePartitionColumns": [
+            "window_label"
+          ]
+        },
+        {
+          "relation": "coreness",
+          "count": "28",
+          "observedDataFramePartitions": 4,
+          "location": "/outputs/output/coreness",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "researcher_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "coreness",
+                "type": "integer",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_label",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_start",
+                "type": "integer",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_end",
+                "type": "integer",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "run_id",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-7d0441a3-7834-4b4d-8b4f-9c1afe623473",
+            "sourceSnapshot": "bounded-371e65562601f337",
+            "policyVersion": "phase5-provisional-v4"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\acquired-connected\\output\\coreness",
+          "schemaSha256CanonicalJson": "758dbdbb376e282c18bf2fe2421f9c00f201f6692d567369f331f479d64130f0",
+          "actualParquetFiles": 4,
+          "hivePartitionColumns": []
+        },
+        {
+          "relation": "edge-evidence",
+          "count": "8",
+          "observedDataFramePartitions": 4,
+          "location": "/outputs/output/edge-evidence",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "researcher_a",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "researcher_b",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "work_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "year",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "evidence_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "window_label",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_start",
+                "type": "integer",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_end",
+                "type": "integer",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "run_id",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-7d0441a3-7834-4b4d-8b4f-9c1afe623473",
+            "sourceSnapshot": "bounded-371e65562601f337",
+            "policyVersion": "phase5-provisional-v4"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\acquired-connected\\output\\edge-evidence",
+          "schemaSha256CanonicalJson": "e853ac5b56f8cdf004d3b60d6fcaf5cf005f2a014ba380f718731281355ed466",
+          "actualParquetFiles": 4,
+          "hivePartitionColumns": []
+        },
+        {
+          "relation": "edges",
+          "count": "8",
+          "observedDataFramePartitions": 4,
+          "location": "/outputs/output/edges",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "researcher_a",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "researcher_b",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "window_label",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_start",
+                "type": "integer",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_end",
+                "type": "integer",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "run_id",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "joint_publication_count",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "first_year",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "last_year",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "supporting_work_pointer",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-7d0441a3-7834-4b4d-8b4f-9c1afe623473",
+            "sourceSnapshot": "bounded-371e65562601f337",
+            "policyVersion": "phase5-provisional-v4"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\acquired-connected\\output\\edges",
+          "schemaSha256CanonicalJson": "1996092854b1659a3e52c60115336a897318c2d94565d85c9eba5685b38189c5",
+          "actualParquetFiles": 3,
+          "hivePartitionColumns": [
+            "window_label"
+          ]
+        },
+        {
+          "relation": "institutions",
+          "count": "5",
+          "observedDataFramePartitions": 2,
+          "location": "/outputs/output/institutions",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "institution_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "name",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "country_code",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "source_record_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-7d0441a3-7834-4b4d-8b4f-9c1afe623473",
+            "sourceSnapshot": "bounded-371e65562601f337",
+            "policyVersion": "phase5-provisional-v4"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\acquired-connected\\output\\institutions",
+          "schemaSha256CanonicalJson": "2cbc0522902367ca6e40607b15df4af3d18ad502bc59a202b7d5942e406bb42e",
+          "actualParquetFiles": 2,
+          "hivePartitionColumns": []
+        },
+        {
+          "relation": "load-manifests",
+          "count": "33",
+          "observedDataFramePartitions": 2,
+          "location": "/outputs/output/load-manifests",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "destination",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "relation",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "source_location",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "row_count",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "schema_json",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "run_id",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "source_snapshot",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "policy_version",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "provenance_json",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-7d0441a3-7834-4b4d-8b4f-9c1afe623473",
+            "sourceSnapshot": "bounded-371e65562601f337",
+            "policyVersion": "phase5-provisional-v4"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\acquired-connected\\output\\load-manifests",
+          "schemaSha256CanonicalJson": "11887fd49e12402a5145d975fa166d15a782a203cce0b20f32be3f2453abbe1e",
+          "actualParquetFiles": 2,
+          "hivePartitionColumns": []
+        },
+        {
+          "relation": "maximum-team-evidence",
+          "count": "13",
+          "observedDataFramePartitions": 4,
+          "location": "/outputs/output/maximum-team-evidence",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "researcher_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "work_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "team_size",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "maximum_team_size",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "evidence_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "window_label",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_start",
+                "type": "integer",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_end",
+                "type": "integer",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "run_id",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-7d0441a3-7834-4b4d-8b4f-9c1afe623473",
+            "sourceSnapshot": "bounded-371e65562601f337",
+            "policyVersion": "phase5-provisional-v4"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\acquired-connected\\output\\maximum-team-evidence",
+          "schemaSha256CanonicalJson": "e2e1c9b03ca7f7d97027404cd4bc8b3cba752a6fcfac36b0d73c95a8df02d983",
+          "actualParquetFiles": 4,
+          "hivePartitionColumns": []
+        },
+        {
+          "relation": "metrics",
+          "count": "28",
+          "observedDataFramePartitions": 4,
+          "location": "/outputs/output/metrics",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "researcher_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "publication_count",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "distinct_coauthor_count",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "total_coauthor_occurrences",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "maximum_coauthors_on_one_paper",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "maximum_team_size",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "maximum_team_work_pointer",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "weighted_degree",
+                "type": "double",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "average_coauthors_per_paper",
+                "type": "double",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "P_r",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "C_r",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "T_r",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "A_r",
+                "type": "double",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "M_r",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "W_r",
+                "type": "double",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_label",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_start",
+                "type": "integer",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_end",
+                "type": "integer",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "run_id",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-7d0441a3-7834-4b4d-8b4f-9c1afe623473",
+            "sourceSnapshot": "bounded-371e65562601f337",
+            "policyVersion": "phase5-provisional-v4"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\acquired-connected\\output\\metrics",
+          "schemaSha256CanonicalJson": "c970d1c46c818fca5a51dd6bf5b4c115a9547600fa7ace07e8b2e307c53f0934",
+          "actualParquetFiles": 4,
+          "hivePartitionColumns": [
+            "window_label"
+          ]
+        },
+        {
+          "relation": "nodes",
+          "count": "49",
+          "observedDataFramePartitions": 2,
+          "location": "/outputs/output/nodes",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "node_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "node_type",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "label",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "source_record_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "run_id",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "source_snapshot",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "policy_version",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-7d0441a3-7834-4b4d-8b4f-9c1afe623473",
+            "sourceSnapshot": "bounded-371e65562601f337",
+            "policyVersion": "phase5-provisional-v4"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\acquired-connected\\output\\nodes",
+          "schemaSha256CanonicalJson": "43bc30fc43b4a7674dbf79dae478b9ee10c099092b146acd78f9bf2f0a05148f",
+          "actualParquetFiles": 2,
+          "hivePartitionColumns": []
+        },
+        {
+          "relation": "pair-candidates",
+          "count": "8",
+          "observedDataFramePartitions": 1,
+          "location": "/outputs/output/pair-candidates",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "work_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "native_work_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "mention_b",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "mention_a",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "year",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "author_position_a",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "author_position_b",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "source_record_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "source_run_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "researcher_a",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "researcher_b",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "canonical_work_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "native_pair_year",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-7d0441a3-7834-4b4d-8b4f-9c1afe623473",
+            "sourceSnapshot": "bounded-371e65562601f337",
+            "policyVersion": "phase5-provisional-v4"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\acquired-connected\\output\\pair-candidates",
+          "schemaSha256CanonicalJson": "9fb7b4aa9f94f8705d5b292601861f4f35cff84bf6bee2c729b33dc14881bfc7",
+          "actualParquetFiles": 1,
+          "hivePartitionColumns": []
+        },
+        {
+          "relation": "participation",
+          "count": "28",
+          "observedDataFramePartitions": 4,
+          "location": "/outputs/output/participation",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "researcher_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "degree",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "participation_coefficient",
+                "type": "double",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "distinct_neighbor_communities",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "cross_community_degree",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_label",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_start",
+                "type": "integer",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_end",
+                "type": "integer",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "run_id",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-7d0441a3-7834-4b4d-8b4f-9c1afe623473",
+            "sourceSnapshot": "bounded-371e65562601f337",
+            "policyVersion": "phase5-provisional-v4"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\acquired-connected\\output\\participation",
+          "schemaSha256CanonicalJson": "2d7ee4bc8dea60fd4a7e90c865f4dec2c73eb04b3e05fef5b291eb109732bfaf",
+          "actualParquetFiles": 4,
+          "hivePartitionColumns": []
+        },
+        {
+          "relation": "paths",
+          "count": "6",
+          "observedDataFramePartitions": 7,
+          "location": "/outputs/output/paths",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "source_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "target_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "status",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "hops",
+                "type": "integer",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "path_researchers",
+                "type": {
+                  "type": "array",
+                  "elementType": "string",
+                  "containsNull": true
+                },
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "path_work_ids",
+                "type": {
+                  "type": "array",
+                  "elementType": "string",
+                  "containsNull": true
+                },
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "frontier_rows",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "run_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "window_label",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_start",
+                "type": "integer",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_end",
+                "type": "integer",
+                "nullable": false,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-7d0441a3-7834-4b4d-8b4f-9c1afe623473",
+            "sourceSnapshot": "bounded-371e65562601f337",
+            "policyVersion": "phase5-provisional-v4"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\acquired-connected\\output\\paths",
+          "schemaSha256CanonicalJson": "a0cb53b0b874126427c28ba5b8da0cafb555f7cef3dcb0d409d6fa99fb020bf8",
+          "actualParquetFiles": 6,
+          "hivePartitionColumns": []
+        },
+        {
+          "relation": "researchers",
+          "count": "14",
+          "observedDataFramePartitions": 2,
+          "location": "/outputs/output/researchers",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "researcher_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "label",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "native_identity",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "is_profile_only",
+                "type": "boolean",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "status",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "decision_run_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "decision_policy_version",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "decision_provenance_ref",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-7d0441a3-7834-4b4d-8b4f-9c1afe623473",
+            "sourceSnapshot": "bounded-371e65562601f337",
+            "policyVersion": "phase5-provisional-v4"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\acquired-connected\\output\\researchers",
+          "schemaSha256CanonicalJson": "825aa462d5767c19cd84ec1b5f05243d620e220aacb5aa32d8577353b76c32b5",
+          "actualParquetFiles": 2,
+          "hivePartitionColumns": []
+        },
+        {
+          "relation": "resolution-decisions",
+          "count": "46",
+          "observedDataFramePartitions": 4,
+          "location": "/outputs/output/resolution-decisions",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "source_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "target_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "features",
+                "type": {
+                  "type": "map",
+                  "keyType": "string",
+                  "valueType": "double",
+                  "valueContainsNull": true
+                },
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "decision",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "confidence",
+                "type": "double",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "reason_codes",
+                "type": {
+                  "type": "array",
+                  "elementType": "string",
+                  "containsNull": true
+                },
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "status",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "decision_run_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "policy_version",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "provenance_ref",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "source_type",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "schema_version",
+                "type": "integer",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "entity_type",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-7d0441a3-7834-4b4d-8b4f-9c1afe623473",
+            "sourceSnapshot": "bounded-371e65562601f337",
+            "policyVersion": "phase5-provisional-v4"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\acquired-connected\\output\\resolution-decisions",
+          "schemaSha256CanonicalJson": "dd8200979c34f25c91f6d34c3359b2b87071a900b31acc27807c65f10c716d4a",
+          "actualParquetFiles": 4,
+          "hivePartitionColumns": []
+        },
+        {
+          "relation": "semantic-summaries",
+          "count": "80",
+          "observedDataFramePartitions": 16,
+          "location": "/outputs/output/semantic-summaries",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "entity_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "summary_type",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "summary_text",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "evidence_count",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "evidence_relation",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "evidence_key",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "source_record_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "summary_scope",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_label",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "window_start",
+                "type": "integer",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "window_end",
+                "type": "integer",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "run_id",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "source_snapshot",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "policy_version",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-7d0441a3-7834-4b4d-8b4f-9c1afe623473",
+            "sourceSnapshot": "bounded-371e65562601f337",
+            "policyVersion": "phase5-provisional-v4"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\acquired-connected\\output\\semantic-summaries",
+          "schemaSha256CanonicalJson": "16c5dce062daa374bb431c0ae8763b30769e5708174df1f1f050d44d432ae042",
+          "actualParquetFiles": 16,
+          "hivePartitionColumns": []
+        },
+        {
+          "relation": "source-integrity-violations",
+          "count": "0",
+          "observedDataFramePartitions": 0,
+          "location": "/outputs/output/source-integrity-violations",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "validation_type",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "entity_type",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "reference_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "related_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "reason",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "source_record_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "source",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "run_id",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-7d0441a3-7834-4b4d-8b4f-9c1afe623473",
+            "sourceSnapshot": "bounded-371e65562601f337",
+            "policyVersion": "phase5-provisional-v4"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\acquired-connected\\output\\source-integrity-violations",
+          "schemaSha256CanonicalJson": "30f118c3c3ab7d9926f1637adc5dd6dd6f1f106539379a98e0abecd708adbf87",
+          "actualParquetFiles": 1,
+          "hivePartitionColumns": []
+        },
+        {
+          "relation": "source-validation",
+          "count": "5",
+          "observedDataFramePartitions": 4,
+          "location": "/outputs/output/source-validation",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "metric",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "value",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "source",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "run_id",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-7d0441a3-7834-4b4d-8b4f-9c1afe623473",
+            "sourceSnapshot": "bounded-371e65562601f337",
+            "policyVersion": "phase5-provisional-v4"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\acquired-connected\\output\\source-validation",
+          "schemaSha256CanonicalJson": "292005d39ee082512c9552b6577fd3834d85124703da6bf817cbbe1a6bdf278c",
+          "actualParquetFiles": 3,
+          "hivePartitionColumns": []
+        },
+        {
+          "relation": "temporal-community-overlap",
+          "count": "14",
+          "observedDataFramePartitions": 2,
+          "location": "/outputs/output/temporal-community-overlap",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "current_community_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "previous_community_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "intersection_count",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "previous_size",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "current_size",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "union_size",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "membership_jaccard",
+                "type": "double",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "previous_window",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "current_window",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-7d0441a3-7834-4b4d-8b4f-9c1afe623473",
+            "sourceSnapshot": "bounded-371e65562601f337",
+            "policyVersion": "phase5-provisional-v4"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\acquired-connected\\output\\temporal-community-overlap",
+          "schemaSha256CanonicalJson": "1a37e79e8123472f5bd96251d5199fe27286d13999ea11d2a0ca1fbe96ce2acf",
+          "actualParquetFiles": 2,
+          "hivePartitionColumns": []
+        },
+        {
+          "relation": "temporal-component-overlap",
+          "count": "14",
+          "observedDataFramePartitions": 2,
+          "location": "/outputs/output/temporal-component-overlap",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "current_community_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "previous_community_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "intersection_count",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "previous_size",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "current_size",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "union_size",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "membership_jaccard",
+                "type": "double",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "previous_window",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "current_window",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-7d0441a3-7834-4b4d-8b4f-9c1afe623473",
+            "sourceSnapshot": "bounded-371e65562601f337",
+            "policyVersion": "phase5-provisional-v4"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\acquired-connected\\output\\temporal-component-overlap",
+          "schemaSha256CanonicalJson": "1a37e79e8123472f5bd96251d5199fe27286d13999ea11d2a0ca1fbe96ce2acf",
+          "actualParquetFiles": 2,
+          "hivePartitionColumns": []
+        },
+        {
+          "relation": "temporal-metric-deltas",
+          "count": "14",
+          "observedDataFramePartitions": 2,
+          "location": "/outputs/output/temporal-metric-deltas",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "researcher_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "previous_P_r",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "previous_C_r",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "previous_T_r",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "previous_A_r",
+                "type": "double",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "previous_M_r",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "previous_W_r",
+                "type": "double",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "previous_participation_coefficient",
+                "type": "double",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "previous_cross_community_degree",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "previous_distinct_neighbor_communities",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "previous_maximum_team_size",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "current_P_r",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "current_C_r",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "current_T_r",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "current_A_r",
+                "type": "double",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "current_M_r",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "current_W_r",
+                "type": "double",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "current_participation_coefficient",
+                "type": "double",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "current_cross_community_degree",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "current_distinct_neighbor_communities",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "current_maximum_team_size",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "delta_P_r",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "delta_C_r",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "delta_T_r",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "delta_A_r",
+                "type": "double",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "delta_M_r",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "delta_W_r",
+                "type": "double",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "delta_participation_coefficient",
+                "type": "double",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "delta_cross_community_degree",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "delta_distinct_neighbor_communities",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "delta_maximum_team_size",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "previous_window",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "current_window",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-7d0441a3-7834-4b4d-8b4f-9c1afe623473",
+            "sourceSnapshot": "bounded-371e65562601f337",
+            "policyVersion": "phase5-provisional-v4"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\acquired-connected\\output\\temporal-metric-deltas",
+          "schemaSha256CanonicalJson": "7954ddbbb63d17c5dfc1f05f02723aa0841bb9bac419b187b05ecdaaf6f00fc9",
+          "actualParquetFiles": 2,
+          "hivePartitionColumns": []
+        },
+        {
+          "relation": "topics",
+          "count": "11",
+          "observedDataFramePartitions": 2,
+          "location": "/outputs/output/topics",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "topic_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "label",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "source_record_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-7d0441a3-7834-4b4d-8b4f-9c1afe623473",
+            "sourceSnapshot": "bounded-371e65562601f337",
+            "policyVersion": "phase5-provisional-v4"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\acquired-connected\\output\\topics",
+          "schemaSha256CanonicalJson": "18556cf43d9154fc27b8f515d6da1e59bb88b49c4ba9ccede3f13a474a75ed42",
+          "actualParquetFiles": 2,
+          "hivePartitionColumns": []
+        },
+        {
+          "relation": "venues",
+          "count": "7",
+          "observedDataFramePartitions": 2,
+          "location": "/outputs/output/venues",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "venue_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "name",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "source_record_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-7d0441a3-7834-4b4d-8b4f-9c1afe623473",
+            "sourceSnapshot": "bounded-371e65562601f337",
+            "policyVersion": "phase5-provisional-v4"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\acquired-connected\\output\\venues",
+          "schemaSha256CanonicalJson": "1d079044ed1824f9e3ca0db126068f2834c069b2321c5a2c893c621cfbdda6d7",
+          "actualParquetFiles": 2,
+          "hivePartitionColumns": []
+        },
+        {
+          "relation": "work-observations",
+          "count": "12",
+          "observedDataFramePartitions": 1,
+          "location": "/outputs/output/work-observations",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "work_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "native_work_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "title",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "year",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "venue_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "source_record_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "source_run_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "topic_ids",
+                "type": {
+                  "type": "array",
+                  "elementType": "string",
+                  "containsNull": true
+                },
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "institution_ids",
+                "type": {
+                  "type": "array",
+                  "elementType": "string",
+                  "containsNull": true
+                },
+                "nullable": true,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-7d0441a3-7834-4b4d-8b4f-9c1afe623473",
+            "sourceSnapshot": "bounded-371e65562601f337",
+            "policyVersion": "phase5-provisional-v4"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\acquired-connected\\output\\work-observations",
+          "schemaSha256CanonicalJson": "851559df5877d15f2f5a07dd5845d585aa809c63e33cb1f37b5d27fb7383479a",
+          "actualParquetFiles": 1,
+          "hivePartitionColumns": []
+        },
+        {
+          "relation": "work-year-conflicts",
+          "count": "0",
+          "observedDataFramePartitions": 0,
+          "location": "/outputs/output/work-year-conflicts",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "work_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "known_year_count",
+                "type": "long",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "conflict_type",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "policy",
+                "type": "string",
+                "nullable": false,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-7d0441a3-7834-4b4d-8b4f-9c1afe623473",
+            "sourceSnapshot": "bounded-371e65562601f337",
+            "policyVersion": "phase5-provisional-v4"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\acquired-connected\\output\\work-year-conflicts",
+          "schemaSha256CanonicalJson": "e2e2ab5ccfe2263a1cabcf922db33657e3c77fb01800115d90034490a528ae77",
+          "actualParquetFiles": 1,
+          "hivePartitionColumns": []
+        },
+        {
+          "relation": "works",
+          "count": "12",
+          "observedDataFramePartitions": 2,
+          "location": "/outputs/output/works",
+          "schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "work_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "native_work_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "title",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "year",
+                "type": "long",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "venue_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "source_record_id",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "topic_ids",
+                "type": {
+                  "type": "array",
+                  "elementType": "string",
+                  "containsNull": true
+                },
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "institution_ids",
+                "type": {
+                  "type": "array",
+                  "elementType": "string",
+                  "containsNull": true
+                },
+                "nullable": true,
+                "metadata": {}
+              }
+            ]
+          },
+          "provenance": {
+            "runId": "run-7d0441a3-7834-4b4d-8b4f-9c1afe623473",
+            "sourceSnapshot": "bounded-371e65562601f337",
+            "policyVersion": "phase5-provisional-v4"
+          },
+          "hostLocation": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\target\\phase6-source25-experiment\\acquired-connected\\output\\works",
+          "schemaSha256CanonicalJson": "ef0458bac23f91753e83933c59433e45a247bfc89713b1ad3bba842ea217e7a8",
+          "actualParquetFiles": 2,
+          "hivePartitionColumns": []
+        }
+      ]
+    }
+  ]
+}

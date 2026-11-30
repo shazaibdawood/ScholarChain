@@ -1,0 +1,932 @@
+{
+  "overall": {
+    "audit_method": "actual PyArrow Parquet reads plus independent SHA-256/byte comparisons against preserved bindings; no pipeline rerun or mutation",
+    "output_hash_file_entries": 462,
+    "output_hash_mismatches": [],
+    "phase7_storage_adapters_present": false,
+    "run_count": 2
+  },
+  "runs": [
+    {
+      "convergence": {
+        "communities": true,
+        "components": true,
+        "coreness": true
+      },
+      "empty_relations": [
+        "community-edges",
+        "institutions",
+        "source-integrity-violations",
+        "topics",
+        "venues",
+        "work-year-conflicts"
+      ],
+      "identifiers_and_references": {
+        "authorship_refs_missing": 0,
+        "community_researcher_refs_missing": 0,
+        "component_researcher_refs_missing": 0,
+        "coreness_researcher_refs_missing": 0,
+        "duplicate_edge_window_count": 0,
+        "edge_evidence_invalid_reference_count": 0,
+        "edge_weight_evidence_count_mismatches": 0,
+        "found_path_evidence_invalid_count": 0,
+        "metric_researcher_refs_missing": 0,
+        "node_duplicate_count": 0,
+        "node_type_counts": {
+          "Researcher": 5,
+          "Work": 8
+        },
+        "participation_researcher_refs_missing": 0,
+        "researcher_nodes_missing": 0,
+        "self_or_noncanonical_or_unknown_edge_count": 0,
+        "work_institution_refs_missing": 0,
+        "work_nodes_missing": 0,
+        "work_topic_refs_missing": 0,
+        "work_venue_refs_missing": 0
+      },
+      "load_manifest": {
+        "destination_counts": {
+          "dynamodb": 7,
+          "neptune": 11,
+          "s3": 14,
+          "s3vectors": 1
+        },
+        "duplicate_destination_relation_pairs": [],
+        "expected_destination_counts": {
+          "dynamodb": 7,
+          "neptune": 11,
+          "s3": 14,
+          "s3vectors": 1
+        },
+        "load_contract_issues": [],
+        "rows": 33,
+        "unresolved_local_source_locations": []
+      },
+      "output_hash_files": 227,
+      "output_hash_mismatch_count": 0,
+      "policy_version": "phase6-fixture-v1",
+      "relations": [
+        {
+          "actual_count": 16,
+          "count_match": true,
+          "empty": false,
+          "manifest_count": 16,
+          "observed_partitions": 2,
+          "parquet_files": 2,
+          "relation": "authorship-observations",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 15,
+          "count_match": true,
+          "empty": false,
+          "manifest_count": 15,
+          "observed_partitions": 1,
+          "parquet_files": 1,
+          "relation": "authorships",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 10,
+          "count_match": true,
+          "empty": false,
+          "manifest_count": 10,
+          "observed_partitions": 4,
+          "parquet_files": 2,
+          "relation": "communities",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 0,
+          "count_match": true,
+          "empty": true,
+          "manifest_count": 0,
+          "observed_partitions": 0,
+          "parquet_files": 1,
+          "relation": "community-edges",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 10,
+          "count_match": true,
+          "empty": false,
+          "manifest_count": 10,
+          "observed_partitions": 4,
+          "parquet_files": 2,
+          "relation": "components",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 10,
+          "count_match": true,
+          "empty": false,
+          "manifest_count": 10,
+          "observed_partitions": 5,
+          "parquet_files": 5,
+          "relation": "coreness",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 7,
+          "count_match": true,
+          "empty": false,
+          "manifest_count": 7,
+          "observed_partitions": 4,
+          "parquet_files": 4,
+          "relation": "edge-evidence",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 7,
+          "count_match": true,
+          "empty": false,
+          "manifest_count": 7,
+          "observed_partitions": 4,
+          "parquet_files": 4,
+          "relation": "edges",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 0,
+          "count_match": true,
+          "empty": true,
+          "manifest_count": 0,
+          "observed_partitions": 0,
+          "parquet_files": 1,
+          "relation": "institutions",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 33,
+          "count_match": true,
+          "empty": false,
+          "manifest_count": 33,
+          "observed_partitions": 2,
+          "parquet_files": 2,
+          "relation": "load-manifests",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 14,
+          "count_match": true,
+          "empty": false,
+          "manifest_count": 14,
+          "observed_partitions": 4,
+          "parquet_files": 4,
+          "relation": "maximum-team-evidence",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 10,
+          "count_match": true,
+          "empty": false,
+          "manifest_count": 10,
+          "observed_partitions": 4,
+          "parquet_files": 4,
+          "relation": "metrics",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 13,
+          "count_match": true,
+          "empty": false,
+          "manifest_count": 13,
+          "observed_partitions": 2,
+          "parquet_files": 2,
+          "relation": "nodes",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 7,
+          "count_match": true,
+          "empty": false,
+          "manifest_count": 7,
+          "observed_partitions": 1,
+          "parquet_files": 1,
+          "relation": "pair-candidates",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 10,
+          "count_match": true,
+          "empty": false,
+          "manifest_count": 10,
+          "observed_partitions": 4,
+          "parquet_files": 4,
+          "relation": "participation",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 8,
+          "count_match": true,
+          "empty": false,
+          "manifest_count": 8,
+          "observed_partitions": 10,
+          "parquet_files": 8,
+          "relation": "paths",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 6,
+          "count_match": true,
+          "empty": false,
+          "manifest_count": 6,
+          "observed_partitions": 2,
+          "parquet_files": 2,
+          "relation": "researchers",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 5,
+          "count_match": true,
+          "empty": false,
+          "manifest_count": 5,
+          "observed_partitions": 4,
+          "parquet_files": 4,
+          "relation": "resolution-decisions",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 30,
+          "count_match": true,
+          "empty": false,
+          "manifest_count": 30,
+          "observed_partitions": 19,
+          "parquet_files": 16,
+          "relation": "semantic-summaries",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 0,
+          "count_match": true,
+          "empty": true,
+          "manifest_count": 0,
+          "observed_partitions": 0,
+          "parquet_files": 1,
+          "relation": "source-integrity-violations",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 5,
+          "count_match": true,
+          "empty": false,
+          "manifest_count": 5,
+          "observed_partitions": 4,
+          "parquet_files": 3,
+          "relation": "source-validation",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 2,
+          "count_match": true,
+          "empty": false,
+          "manifest_count": 2,
+          "observed_partitions": 2,
+          "parquet_files": 1,
+          "relation": "temporal-community-overlap",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 2,
+          "count_match": true,
+          "empty": false,
+          "manifest_count": 2,
+          "observed_partitions": 2,
+          "parquet_files": 2,
+          "relation": "temporal-component-overlap",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 5,
+          "count_match": true,
+          "empty": false,
+          "manifest_count": 5,
+          "observed_partitions": 2,
+          "parquet_files": 2,
+          "relation": "temporal-metric-deltas",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 0,
+          "count_match": true,
+          "empty": true,
+          "manifest_count": 0,
+          "observed_partitions": 0,
+          "parquet_files": 1,
+          "relation": "topics",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 0,
+          "count_match": true,
+          "empty": true,
+          "manifest_count": 0,
+          "observed_partitions": 0,
+          "parquet_files": 1,
+          "relation": "venues",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 8,
+          "count_match": true,
+          "empty": false,
+          "manifest_count": 8,
+          "observed_partitions": 1,
+          "parquet_files": 1,
+          "relation": "work-observations",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 0,
+          "count_match": true,
+          "empty": true,
+          "manifest_count": 0,
+          "observed_partitions": 0,
+          "parquet_files": 1,
+          "relation": "work-year-conflicts",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 8,
+          "count_match": true,
+          "empty": false,
+          "manifest_count": 8,
+          "observed_partitions": 2,
+          "parquet_files": 2,
+          "relation": "works",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        }
+      ],
+      "resolution_status_counts": {
+        "authorship_observations": {
+          "accepted": 5,
+          "conflict": 3,
+          "rejected": 4,
+          "unlinked-fallback": 1,
+          "unresolved": 3
+        },
+        "decisions": {
+          "accepted": 2,
+          "conflict": 1,
+          "rejected": 1,
+          "unresolved": 1
+        },
+        "researchers": {
+          "accepted": 2,
+          "conflict": 1,
+          "rejected": 1,
+          "unlinked-fallback": 1,
+          "unresolved": 1
+        }
+      },
+      "rows_missing_or_cross_run_provenance": {},
+      "run": "synthetic-full-oracle-r2",
+      "run_id": "run-2c8b9ddc-4f96-456d-aa61-2d6644271457",
+      "semantic_summaries": {
+        "contains_long_text_field": true,
+        "fields": [
+          "entity_id",
+          "summary_type",
+          "summary_text",
+          "evidence_count",
+          "evidence_relation",
+          "evidence_key",
+          "source_record_id",
+          "summary_scope",
+          "window_label",
+          "window_start",
+          "window_end",
+          "run_id",
+          "source_snapshot",
+          "policy_version"
+        ],
+        "rows": 30,
+        "s3vectors_mapping_is_input_only": true
+      },
+      "source_integrity_violation_rows": 0,
+      "source_snapshot": "synthetic-phase6-handcheck-v1",
+      "window_row_counts": {
+        "communities": {
+          "inclusive2020-2023": 5,
+          "inclusive2024-2025": 5
+        },
+        "components": {
+          "inclusive2020-2023": 5,
+          "inclusive2024-2025": 5
+        },
+        "edges": {
+          "inclusive2020-2023": 4,
+          "inclusive2024-2025": 3
+        },
+        "metrics": {
+          "inclusive2020-2023": 5,
+          "inclusive2024-2025": 5
+        },
+        "paths": {
+          "inclusive2020-2023": 4,
+          "inclusive2024-2025": 4
+        }
+      },
+      "windows": [
+        {
+          "end": 2023,
+          "label": "inclusive2020-2023",
+          "start": 2020
+        },
+        {
+          "end": 2025,
+          "label": "inclusive2024-2025",
+          "start": 2024
+        }
+      ]
+    },
+    {
+      "convergence": {
+        "communities": true,
+        "components": true,
+        "coreness": true
+      },
+      "empty_relations": [
+        "community-edges",
+        "source-integrity-violations",
+        "work-year-conflicts"
+      ],
+      "identifiers_and_references": {
+        "authorship_refs_missing": 0,
+        "community_researcher_refs_missing": 0,
+        "component_researcher_refs_missing": 0,
+        "coreness_researcher_refs_missing": 0,
+        "duplicate_edge_window_count": 0,
+        "edge_evidence_invalid_reference_count": 0,
+        "edge_weight_evidence_count_mismatches": 0,
+        "found_path_evidence_invalid_count": 0,
+        "metric_researcher_refs_missing": 0,
+        "node_duplicate_count": 0,
+        "node_type_counts": {
+          "Institution": 5,
+          "Researcher": 14,
+          "Topic": 11,
+          "Venue": 7,
+          "Work": 12
+        },
+        "participation_researcher_refs_missing": 0,
+        "researcher_nodes_missing": 0,
+        "self_or_noncanonical_or_unknown_edge_count": 0,
+        "work_institution_refs_missing": 0,
+        "work_nodes_missing": 0,
+        "work_topic_refs_missing": 0,
+        "work_venue_refs_missing": 0
+      },
+      "load_manifest": {
+        "destination_counts": {
+          "dynamodb": 7,
+          "neptune": 11,
+          "s3": 14,
+          "s3vectors": 1
+        },
+        "duplicate_destination_relation_pairs": [],
+        "expected_destination_counts": {
+          "dynamodb": 7,
+          "neptune": 11,
+          "s3": 14,
+          "s3vectors": 1
+        },
+        "load_contract_issues": [],
+        "rows": 33,
+        "unresolved_local_source_locations": []
+      },
+      "output_hash_files": 235,
+      "output_hash_mismatch_count": 0,
+      "policy_version": "phase5-provisional-v4",
+      "relations": [
+        {
+          "actual_count": 13,
+          "count_match": true,
+          "empty": false,
+          "manifest_count": 13,
+          "observed_partitions": 2,
+          "parquet_files": 2,
+          "relation": "authorship-observations",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 13,
+          "count_match": true,
+          "empty": false,
+          "manifest_count": 13,
+          "observed_partitions": 1,
+          "parquet_files": 1,
+          "relation": "authorships",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 28,
+          "count_match": true,
+          "empty": false,
+          "manifest_count": 28,
+          "observed_partitions": 4,
+          "parquet_files": 4,
+          "relation": "communities",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 0,
+          "count_match": true,
+          "empty": true,
+          "manifest_count": 0,
+          "observed_partitions": 0,
+          "parquet_files": 1,
+          "relation": "community-edges",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 28,
+          "count_match": true,
+          "empty": false,
+          "manifest_count": 28,
+          "observed_partitions": 4,
+          "parquet_files": 4,
+          "relation": "components",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 28,
+          "count_match": true,
+          "empty": false,
+          "manifest_count": 28,
+          "observed_partitions": 4,
+          "parquet_files": 4,
+          "relation": "coreness",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 8,
+          "count_match": true,
+          "empty": false,
+          "manifest_count": 8,
+          "observed_partitions": 4,
+          "parquet_files": 4,
+          "relation": "edge-evidence",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 8,
+          "count_match": true,
+          "empty": false,
+          "manifest_count": 8,
+          "observed_partitions": 4,
+          "parquet_files": 3,
+          "relation": "edges",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 5,
+          "count_match": true,
+          "empty": false,
+          "manifest_count": 5,
+          "observed_partitions": 2,
+          "parquet_files": 2,
+          "relation": "institutions",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 33,
+          "count_match": true,
+          "empty": false,
+          "manifest_count": 33,
+          "observed_partitions": 2,
+          "parquet_files": 2,
+          "relation": "load-manifests",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 13,
+          "count_match": true,
+          "empty": false,
+          "manifest_count": 13,
+          "observed_partitions": 4,
+          "parquet_files": 4,
+          "relation": "maximum-team-evidence",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 28,
+          "count_match": true,
+          "empty": false,
+          "manifest_count": 28,
+          "observed_partitions": 4,
+          "parquet_files": 4,
+          "relation": "metrics",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 49,
+          "count_match": true,
+          "empty": false,
+          "manifest_count": 49,
+          "observed_partitions": 2,
+          "parquet_files": 2,
+          "relation": "nodes",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 8,
+          "count_match": true,
+          "empty": false,
+          "manifest_count": 8,
+          "observed_partitions": 1,
+          "parquet_files": 1,
+          "relation": "pair-candidates",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 28,
+          "count_match": true,
+          "empty": false,
+          "manifest_count": 28,
+          "observed_partitions": 4,
+          "parquet_files": 4,
+          "relation": "participation",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 6,
+          "count_match": true,
+          "empty": false,
+          "manifest_count": 6,
+          "observed_partitions": 7,
+          "parquet_files": 6,
+          "relation": "paths",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 14,
+          "count_match": true,
+          "empty": false,
+          "manifest_count": 14,
+          "observed_partitions": 2,
+          "parquet_files": 2,
+          "relation": "researchers",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 46,
+          "count_match": true,
+          "empty": false,
+          "manifest_count": 46,
+          "observed_partitions": 4,
+          "parquet_files": 4,
+          "relation": "resolution-decisions",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 80,
+          "count_match": true,
+          "empty": false,
+          "manifest_count": 80,
+          "observed_partitions": 16,
+          "parquet_files": 16,
+          "relation": "semantic-summaries",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 0,
+          "count_match": true,
+          "empty": true,
+          "manifest_count": 0,
+          "observed_partitions": 0,
+          "parquet_files": 1,
+          "relation": "source-integrity-violations",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 5,
+          "count_match": true,
+          "empty": false,
+          "manifest_count": 5,
+          "observed_partitions": 4,
+          "parquet_files": 3,
+          "relation": "source-validation",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 14,
+          "count_match": true,
+          "empty": false,
+          "manifest_count": 14,
+          "observed_partitions": 2,
+          "parquet_files": 2,
+          "relation": "temporal-community-overlap",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 14,
+          "count_match": true,
+          "empty": false,
+          "manifest_count": 14,
+          "observed_partitions": 2,
+          "parquet_files": 2,
+          "relation": "temporal-component-overlap",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 14,
+          "count_match": true,
+          "empty": false,
+          "manifest_count": 14,
+          "observed_partitions": 2,
+          "parquet_files": 2,
+          "relation": "temporal-metric-deltas",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 11,
+          "count_match": true,
+          "empty": false,
+          "manifest_count": 11,
+          "observed_partitions": 2,
+          "parquet_files": 2,
+          "relation": "topics",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 7,
+          "count_match": true,
+          "empty": false,
+          "manifest_count": 7,
+          "observed_partitions": 2,
+          "parquet_files": 2,
+          "relation": "venues",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 12,
+          "count_match": true,
+          "empty": false,
+          "manifest_count": 12,
+          "observed_partitions": 1,
+          "parquet_files": 1,
+          "relation": "work-observations",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 0,
+          "count_match": true,
+          "empty": true,
+          "manifest_count": 0,
+          "observed_partitions": 0,
+          "parquet_files": 1,
+          "relation": "work-year-conflicts",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        },
+        {
+          "actual_count": 12,
+          "count_match": true,
+          "empty": false,
+          "manifest_count": 12,
+          "observed_partitions": 2,
+          "parquet_files": 2,
+          "relation": "works",
+          "schema_field_issue": null,
+          "schema_fields_match": true
+        }
+      ],
+      "resolution_status_counts": {
+        "authorship_observations": {
+          "conflict": 8,
+          "unlinked-fallback": 1,
+          "unresolved": 4
+        },
+        "decisions": {
+          "conflict": 30,
+          "rejected": 11,
+          "unresolved": 5
+        },
+        "researchers": {
+          "conflict": 9,
+          "unlinked-fallback": 1,
+          "unresolved": 4
+        }
+      },
+      "rows_missing_or_cross_run_provenance": {},
+      "run": "acquired-connected",
+      "run_id": "run-7d0441a3-7834-4b4d-8b4f-9c1afe623473",
+      "semantic_summaries": {
+        "contains_long_text_field": true,
+        "fields": [
+          "entity_id",
+          "summary_type",
+          "summary_text",
+          "evidence_count",
+          "evidence_relation",
+          "evidence_key",
+          "source_record_id",
+          "summary_scope",
+          "window_label",
+          "window_start",
+          "window_end",
+          "run_id",
+          "source_snapshot",
+          "policy_version"
+        ],
+        "rows": 80,
+        "s3vectors_mapping_is_input_only": true
+      },
+      "source_integrity_violation_rows": 0,
+      "source_snapshot": "bounded-371e65562601f337",
+      "window_row_counts": {
+        "communities": {
+          "inclusive1900-2000": 14,
+          "inclusive2001-2024": 14
+        },
+        "components": {
+          "inclusive1900-2000": 14,
+          "inclusive2001-2024": 14
+        },
+        "edges": {
+          "inclusive1900-2000": 6,
+          "inclusive2001-2024": 2
+        },
+        "metrics": {
+          "inclusive1900-2000": 14,
+          "inclusive2001-2024": 14
+        },
+        "paths": {
+          "inclusive1900-2000": 3,
+          "inclusive2001-2024": 3
+        }
+      },
+      "windows": [
+        {
+          "end": 2000,
+          "label": "inclusive1900-2000",
+          "start": 1900
+        },
+        {
+          "end": 2024,
+          "label": "inclusive2001-2024",
+          "start": 2001
+        }
+      ]
+    }
+  ],
+  "tool": "PyArrow",
+  "version": "26.0.0"
+}

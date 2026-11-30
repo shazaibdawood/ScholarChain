@@ -1,0 +1,359 @@
+{
+  "baseCommit": "3f6a1bd512d61f9e48f3d08169ec995aa538e958",
+  "branch": "codex/phase6-emr-repair-prep",
+  "commitMessage": "Prepare repaired Phase 6 EMR execution",
+  "changedPathCountIncludingManifest": 35,
+  "files": [
+    {
+      "path": "docs/agent-runs/phase-06/emr-repair-20261113/bootstrap-publication-proposal.json",
+      "change": "add",
+      "owner": "orchestrator",
+      "bytes": 1326,
+      "sha256": "db02ef4ad4ca2b5617046688333e9902202fcee403752c61a02f0b2f07085f3a",
+      "gitObjectId": "b7908bce1b7f127cbebd7cf0585b41be6e24f6e9",
+      "mode": "100644",
+      "baseSha256": null
+    },
+    {
+      "path": "docs/agent-runs/phase-06/emr-repair-20261113/clean-isolated-procedure.md",
+      "change": "add",
+      "owner": "orchestrator",
+      "bytes": 2490,
+      "sha256": "99c07d63b244ddd17753b81aa55c35d9499be432a72abb4aad6ed66807d584d3",
+      "gitObjectId": "f14fcd9a38ef930e2c9f3fd7029a41aa6ca8aceb",
+      "mode": "100644",
+      "baseSha256": null
+    },
+    {
+      "path": "docs/agent-runs/phase-06/emr-repair-20261113/control-incidents.json",
+      "change": "add",
+      "owner": "orchestrator",
+      "bytes": 2566,
+      "sha256": "5d6b0f077b685056b633af568dce5c8cb4d932a334eb723a5c17d0bd33239924",
+      "gitObjectId": "4be1aa61388c27d89e5c32dede59d72f720ea988",
+      "mode": "100644",
+      "baseSha256": null
+    },
+    {
+      "path": "docs/agent-runs/phase-06/emr-repair-20261113/dependency-closure.json",
+      "change": "add",
+      "owner": "orchestrator",
+      "bytes": 5168,
+      "sha256": "f2436bcfe559a8e610a187336e6427efd11ffa9af6e8232a3b39a1d0508d54eb",
+      "gitObjectId": "02fe8f0062f9b550c170d4a7fbdd0aeb6cc8c815",
+      "mode": "100644",
+      "baseSha256": null
+    },
+    {
+      "path": "docs/agent-runs/phase-06/emr-repair-20261113/encryption-recipe.json",
+      "change": "add",
+      "owner": "orchestrator",
+      "bytes": 460,
+      "sha256": "3986035b0ba251f55142ad25e4e47e5bda2a1924ccda629cc0242d4f5a3872fb",
+      "gitObjectId": "809e513b8562d254d868281ea55d64343bcdf000",
+      "mode": "100644",
+      "baseSha256": null
+    },
+    {
+      "path": "docs/agent-runs/phase-06/emr-repair-20261113/execution-source-binding.json",
+      "change": "add",
+      "owner": "orchestrator",
+      "bytes": 5783,
+      "sha256": "4d7866d63ac5cee8c4951a4e172263de37e0e28874889c28878225776c812acc",
+      "gitObjectId": "67bf30bc57bcdbab5855686583dadf2ce6fcca2a",
+      "mode": "100644",
+      "baseSha256": null
+    },
+    {
+      "path": "docs/agent-runs/phase-06/emr-repair-20261113/focused-verification.json",
+      "change": "add",
+      "owner": "orchestrator",
+      "bytes": 3262,
+      "sha256": "ad445cf28c5ca9d2347d1ae2458a9d730efafb9f41083dd2109d000b0a95ff33",
+      "gitObjectId": "863f5dfc3b6b760ab3ffac608d7ae0de00c22cd2",
+      "mode": "100644",
+      "baseSha256": null
+    },
+    {
+      "path": "docs/agent-runs/phase-06/emr-repair-20261113/freeze-policy-after.json",
+      "change": "add",
+      "owner": "orchestrator",
+      "bytes": 1346,
+      "sha256": "79196b2cf4a795d10b13d18e0eb69d9ac752cf4700549b9a087ae7225c417a1d",
+      "gitObjectId": "0d6ff17f46ab922a5d46ba27cb7a6e36617d8717",
+      "mode": "100644",
+      "baseSha256": null
+    },
+    {
+      "path": "docs/agent-runs/phase-06/emr-repair-20261113/freeze-policy-before.json",
+      "change": "add",
+      "owner": "orchestrator",
+      "bytes": 933,
+      "sha256": "dd5314ddc99eb43277a4deb627a005c57da497d2d734d5addbb3d08354fff693",
+      "gitObjectId": "047d086a4dafa11c9cd2529858bdd2924c6eaccb",
+      "mode": "100644",
+      "baseSha256": null
+    },
+    {
+      "path": "docs/agent-runs/phase-06/emr-repair-20261113/REPAIR-OPERATIONS.md",
+      "change": "add",
+      "owner": "orchestrator",
+      "bytes": 10455,
+      "sha256": "10091d6b2296399671e6efcb054897f47327acd543121b0f5e49b7117d597c9d",
+      "gitObjectId": "01642042ecd508a072bd4bb77b82f4c7468b00e7",
+      "mode": "100644",
+      "baseSha256": null
+    },
+    {
+      "path": "docs/agent-runs/phase-06/emr-repair-20261113/requirement-to-evidence-checklist.json",
+      "change": "add",
+      "owner": "orchestrator",
+      "bytes": 9822,
+      "sha256": "52c950a1f8f32ccee6a80c84c5021256be439abac7036cbc9e8665efb47be12e",
+      "gitObjectId": "f334bda70a062de46502ea0e4ab85dc0f3c6c670",
+      "mode": "100644",
+      "baseSha256": null
+    },
+    {
+      "path": "docs/agent-runs/phase-06/emr-repair-20261113/run-proposal.json",
+      "change": "add",
+      "owner": "orchestrator",
+      "bytes": 7201,
+      "sha256": "8f2cf60fed27fabe323ce016baa2272243cc2e868807441e445657fb054251e1",
+      "gitObjectId": "6ba6f81f6ace75028e21d963e8a4da5193bba6c1",
+      "mode": "100644",
+      "baseSha256": null
+    },
+    {
+      "path": "infra/terraform/phase6-ohio-candidate-20261112/main.tf",
+      "change": "modify",
+      "owner": "infra-engineer",
+      "bytes": 20539,
+      "sha256": "cc74aed064fad5415ba5cab72e06bcc579e3d36d2475a0454f74689931a25372",
+      "gitObjectId": "74ee2e0116b51a7f91d3366b303ad82ce4a56263",
+      "mode": "100644",
+      "baseSha256": "a884400cb1c28a3515801008a0aa477def25de1f9ce62608d6a22bd6711a8b63"
+    },
+    {
+      "path": "infra/terraform/phase6-ohio-candidate-20261112/outputs.tf",
+      "change": "modify",
+      "owner": "infra-engineer",
+      "bytes": 1061,
+      "sha256": "2d7042372af40a4ca965ee3a0faa2f07594665052b6610b1e5709b6ac4701ffa",
+      "gitObjectId": "29a7889e1eb5bc329c78fd9d632c1cc2a3739cc1",
+      "mode": "100644",
+      "baseSha256": "1fe4f267a653b6e90e07c2a73e65c522dad4fad67f430a25b8a16e8278386c64"
+    },
+    {
+      "path": "infra/terraform/phase6-ohio-candidate-20261112/variables.tf",
+      "change": "modify",
+      "owner": "infra-engineer",
+      "bytes": 14106,
+      "sha256": "5bf770928e9ef5ea22732d1b843f094334c79a756b5a8979c750c31d5756b5f0",
+      "gitObjectId": "f72bed52016d9c8c8aa81a6dbb5c15713ca7b431",
+      "mode": "100644",
+      "baseSha256": "933d4690a4bc31a791cb37e53c8dc1017cde7bd57cbd794af1a0363914144fe1"
+    },
+    {
+      "path": "scripts/phase6/emr/ohio-candidate-20261112/bootstrap_publication_complete.sh",
+      "change": "modify",
+      "owner": "infra-engineer",
+      "bytes": 15207,
+      "sha256": "6fb9f16ee568d37e9cccd4c89036f0064236f077df8f879a72dbcfbc1e515da2",
+      "gitObjectId": "f20cc0df5a7ced99a3a39ff07a0c1ac6097a8382",
+      "mode": "100755",
+      "baseSha256": "893c5e7a561c97053f2f54ca071bbafb9f3f900bbc0107917efa93693d9f1c57"
+    },
+    {
+      "path": "scripts/phase6/emr/ohio-candidate-20261112/bootstrap_repair_publication.py",
+      "change": "add",
+      "owner": "infra-engineer",
+      "bytes": 40069,
+      "sha256": "637a8d1d8cb9ae844bd025c428e2bb520e15d3f51e2be6b2d01daca80a3ace5a",
+      "gitObjectId": "d0555efe7381cf8af0a1f003ec1614082c7b11e9",
+      "mode": "100644",
+      "baseSha256": null
+    },
+    {
+      "path": "scripts/phase6/emr/ohio-candidate-20261112/bound_watchdog.py",
+      "change": "modify",
+      "owner": "infra-engineer",
+      "bytes": 20360,
+      "sha256": "78aab57371e1f84647eaca30d37e61bad710e47e115288b52791d07870c67461",
+      "gitObjectId": "8ef7b5d0b301d308f8ad9943b94c75fcbccf8125",
+      "mode": "100644",
+      "baseSha256": "c767c4d15d9eac7d271ced36a4dff562ce4a2555c835f0daa922370ddb0f6836"
+    },
+    {
+      "path": "scripts/phase6/emr/ohio-candidate-20261112/failure_evidence.py",
+      "change": "add",
+      "owner": "infra-engineer",
+      "bytes": 29555,
+      "sha256": "a3bd0dd7d34246a8a2ea3159a4815394f3eb5ac610269303faff9eedfcd36ac8",
+      "gitObjectId": "c3be55adb226cb91ebd5e6b7f9279bb748e4b083",
+      "mode": "100644",
+      "baseSha256": null
+    },
+    {
+      "path": "scripts/phase6/emr/ohio-candidate-20261112/launch_supervisor.py",
+      "change": "modify",
+      "owner": "infra-engineer",
+      "bytes": 60450,
+      "sha256": "cbbaf189ef9a585396a5666cd09fee4edb8baad6f269fb207da4ae0eb87a49eb",
+      "gitObjectId": "acaf8bbc02867cf21bed02876f7941792f642e19",
+      "mode": "100644",
+      "baseSha256": "4c162598eaaeec16d2c39b296ebf2f6a880bcd16cb5e9b8af5aa2dafa359f1e6"
+    },
+    {
+      "path": "scripts/phase6/emr/ohio-candidate-20261112/readback_exported_evidence.py",
+      "change": "modify",
+      "owner": "infra-engineer",
+      "bytes": 44776,
+      "sha256": "c4f03b13a44826c11bf2741f7ce37b5669e3ba3c7b1396ce3eebe0c4a5be0960",
+      "gitObjectId": "026be9f346fd19de3b2652e8891ad9c1936ba5d0",
+      "mode": "100644",
+      "baseSha256": "fa345a912b980f24c7f6abeccbf68062209afd8a9a33dbcc2c09f50c95544ffb"
+    },
+    {
+      "path": "scripts/phase6/emr/ohio-candidate-20261112/test_bootstrap_permissions.sh",
+      "change": "add",
+      "owner": "infra-engineer",
+      "bytes": 11135,
+      "sha256": "504e0f4826cbdda9fee8154be5f11087fa09efe723985bddf150b17c769051fa",
+      "gitObjectId": "0e7b46ee3539fde6a814809020ab208d33e596d1",
+      "mode": "100755",
+      "baseSha256": null
+    },
+    {
+      "path": "scripts/phase6/emr/ohio-candidate-20261112/test_bootstrap_repair_publication.py",
+      "change": "add",
+      "owner": "infra-engineer",
+      "bytes": 19080,
+      "sha256": "50c6d6a92d888c1f413aadbbb85b5ac5a5ed00f4f913cae540b1e7af50447f84",
+      "gitObjectId": "00aeb0521bfcb9bb1a6a68a705e0eefd40215789",
+      "mode": "100644",
+      "baseSha256": null
+    },
+    {
+      "path": "scripts/phase6/emr/ohio-candidate-20261112/test_failure_evidence.py",
+      "change": "add",
+      "owner": "infra-engineer",
+      "bytes": 5779,
+      "sha256": "4e76b5a533b2cfbc30ee235eeae45f8b0755d0975cd0f0ee0e0c7dd85318a174",
+      "gitObjectId": "d7f2854beeb4c37d64b2e3d85fe3f79546355bad",
+      "mode": "100644",
+      "baseSha256": null
+    },
+    {
+      "path": "scripts/phase6/emr/ohio-candidate-20261112/test_live_ebs_probe.py",
+      "change": "add",
+      "owner": "infra-engineer",
+      "bytes": 8609,
+      "sha256": "68ebae97bc56b52ea575f11cecbfa52911e3bc309d3ce1e34d1bc421948d108d",
+      "gitObjectId": "c315b07d53b22fc4c82cabbf18d54cae91e161bd",
+      "mode": "100644",
+      "baseSha256": null
+    },
+    {
+      "path": "scripts/phase6/emr/ohio-candidate-20261112/test_repair_publication_bridge.py",
+      "change": "add",
+      "owner": "infra-engineer",
+      "bytes": 13568,
+      "sha256": "d4d4c3065b3ba02d451bd984f50988fce2fc093bc6a1f3a847c55aa30c5312c5",
+      "gitObjectId": "783a91afcdbb8a5972612be59a312979bbea3f95",
+      "mode": "100644",
+      "baseSha256": null
+    },
+    {
+      "path": "scripts/phase6/emr/ohio-candidate-20261112/test_verify_ebs_encryption.py",
+      "change": "add",
+      "owner": "infra-engineer",
+      "bytes": 7584,
+      "sha256": "7f9e4f7cb74d02f6d4b62bf2c6c8363608c4592e12cc198c6547d5f515390a51",
+      "gitObjectId": "45f262e44f09d930a3afd3f90af26c043af9e131",
+      "mode": "100644",
+      "baseSha256": null
+    },
+    {
+      "path": "scripts/phase6/emr/ohio-candidate-20261112/validate_local_launch_binding.py",
+      "change": "modify",
+      "owner": "infra-engineer",
+      "bytes": 16816,
+      "sha256": "59d7d3bb9155b1d900ffded5fe6da57dfcece0bb8b59abf67ce7ed84f96181fa",
+      "gitObjectId": "0c5f9dbac42130f00f234ccb2f4592edd9c799f7",
+      "mode": "100644",
+      "baseSha256": "ccf2c363eee13683b5a49b695935634f489caa5363d8373edb1f1dd32f17c021"
+    },
+    {
+      "path": "scripts/phase6/emr/ohio-candidate-20261112/verify_ebs_encryption.py",
+      "change": "add",
+      "owner": "infra-engineer",
+      "bytes": 7743,
+      "sha256": "875a84ecaba8eb21e30600c12974f9fb3e8f9dad0e6a7dff6f60fd2bfb216312",
+      "gitObjectId": "390b6ec45944639a230c179727d3dd67c63067c0",
+      "mode": "100644",
+      "baseSha256": null
+    },
+    {
+      "path": "scripts/phase6/emr/watchdog.py",
+      "change": "modify",
+      "owner": "infra-engineer",
+      "bytes": 8854,
+      "sha256": "afac9c1abd217b6deebee1569f39c5e96e2a6de962a99845ad13eab1d444d97f",
+      "gitObjectId": "679f8bba4d4654a44e8994c87d71a5c7c66bbdd0",
+      "mode": "100644",
+      "baseSha256": "91efe1004f5abb19a0d6ac6d027a0b54dad73407c69ba23ec7ac1aab64997f94"
+    },
+    {
+      "path": "tests/phase6/emr-repair-20261113/test_repair_adversarial.py",
+      "change": "add",
+      "owner": "test-engineer",
+      "bytes": 23661,
+      "sha256": "2f28f1725a6ddb259b6e2bb9f4632f5ffe14c8e2d0e7b9a9f164d263d905fafa",
+      "gitObjectId": "e521f7d856a7340e4a940d336c673269c0193c63",
+      "mode": "100644",
+      "baseSha256": null
+    },
+    {
+      "path": "tests/phase6/emr-repair-20261113/test_repair_producer_consumer_contract.py",
+      "change": "add",
+      "owner": "test-engineer",
+      "bytes": 8634,
+      "sha256": "895d496c5aae205a5246047b71e63263b1b95f162272161822897bb0d68f39b6",
+      "gitObjectId": "f803a78aaadb84f5728ec88e2142a6618af36560",
+      "mode": "100644",
+      "baseSha256": null
+    },
+    {
+      "path": "tests/phase6/emr-repair-20261113/test_repair_publication_adversarial.py",
+      "change": "add",
+      "owner": "test-engineer",
+      "bytes": 8116,
+      "sha256": "69058f14b165648029d6de71b66b6d032ad595473eaafd674a48fbda7d32e9c1",
+      "gitObjectId": "981279ac690200703b683f3c29b60b519ec9bd89",
+      "mode": "100644",
+      "baseSha256": null
+    },
+    {
+      "path": "tests/phase6/emr-repair-20261113/test_repair_readback_adversarial.py",
+      "change": "add",
+      "owner": "test-engineer",
+      "bytes": 5769,
+      "sha256": "2c3b34006b31eed23b8c4b4f1ce2d068c0c4984c7260346352e09bf1c7e4fe34",
+      "gitObjectId": "74421438d634aab9d38a1acbff508fb68be94e1c",
+      "mode": "100644",
+      "baseSha256": null
+    }
+  ],
+  "exclusions": [
+    "credentials/auth/session/conversation stores",
+    "Terraformstate/savedplans/providercaches",
+    "target wholesale, JARs/compiledbinaries/runtime distributions",
+    "unchanged historical evidence archives and originalunrelatedwork",
+    "initial intermediate scripts/.../encryption-report.json superseded by final focused-verification summary; original remains external",
+    "public restricted-review output remains externally manifest-bound to avoidrecursive source-review hash"
+  ],
+  "humanApproved": false,
+  "phase6Accepted": false,
+  "note": "Unsigned preparatory scope only; no staging or commit. Approval applies exact rawbytes/modes, not text normalization."
+}

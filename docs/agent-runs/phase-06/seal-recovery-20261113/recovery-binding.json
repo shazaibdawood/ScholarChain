@@ -1,0 +1,604 @@
+{
+  "approvedPackage": {
+    "freezePolicySha256": "dd5314ddc99eb43277a4deb627a005c57da497d2d734d5addbb3d08354fff693",
+    "objectIndexSha256": "d5f8819f61502b957e592c846b523e8bc2ab285b38a0ab53a1f0ede571359ad5",
+    "proposalSha256": "4407d06a415e5adc3892f87727d20c1a7dacff19d3f02742069318b2b915c9d3"
+  },
+  "canonicalPreviews": {
+    "w3": {
+      "bytes": 17924,
+      "sha256": "425d7954504a6c2c4e57464e4b0e323cca4b9078a9802fa34d6bae3257b38e65"
+    },
+    "w4": {
+      "bytes": 2138,
+      "sha256": "bf3774269e9a338ec426c0fe8ab895acfd1efad59343b1189ef3890a0a38641d"
+    }
+  },
+  "cli": {
+    "exePath": "C:\\Users\\shaza\\AppData\\Local\\Programs\\Amazon\\AWSCLIV2\\aws.exe",
+    "exeSha256": "a7396ba231e73fa9f3126486154301d15a1128780bc8cf27a7823658279a5b8d",
+    "modelPath": "C:\\Users\\shaza\\AppData\\Local\\Programs\\Amazon\\AWSCLIV2\\awscli\\botocore\\data\\s3\\2006-03-01\\service-2.json",
+    "modelSha256": "84c3a4e6ac1c80ed49cb1ddf1f548ea7f51d8a41acbfa0f198b9ba0028d784e8",
+    "observedVersion": "2.38.5",
+    "putObjectIfMatch": {
+      "locationName": "If-Match",
+      "modeled": true
+    },
+    "versionEvidence": "reused prior version observation tied to unchanged executable hash; no AWS process invoked in preparation",
+    "versionEvidenceSha256": "b24696788b95785c324ecc689936330d23594987a7de075a1de5254986196050"
+  },
+  "concurrency": {
+    "conditionIsETagNotVersionIdCAS": true,
+    "conditionalHeader": "If-Match",
+    "deleteMarkersAllowed": false,
+    "exclusiveOperatorWindowRequired": true,
+    "expectedFinalVersionCount": 51,
+    "expectedInitialVersionCount": 48,
+    "keyCount": 48,
+    "maximumListPages": 4,
+    "maximumListedVersions": 64,
+    "privilegedActorBypassDisclosed": true,
+    "sameETagABAGuard": "complete bounded version ledger and current VersionId comparison before/after each PUT and around final freeze; detect and stop, not atomic prevention"
+  },
+  "executionAuthorization": {
+    "automaticRetryAllowed": false,
+    "deleteOrCleanupAllowed": false,
+    "freezeOnlyAfterFullCommittedClosureVerifierPass": true,
+    "humanApproved": false,
+    "newAuthorizationRequiredForConditionalVersionCreation": true,
+    "putCount": 3,
+    "repeatW1W2Allowed": false
+  },
+  "identity": {
+    "account": "001531385091",
+    "bucket": "scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001",
+    "profile": "scholarchain-readiness",
+    "region": "us-east-2",
+    "runId": "p6s25-ohio-1112",
+    "runtimePrefix": "s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/runtime/"
+  },
+  "initialLedger": {
+    "expectedObjectCount": 48,
+    "objects": [
+      {
+        "bytes": 1592,
+        "key": "runs/p6s25-ohio-1112/input/schema_version=1/kind=author-mention/part-r-00000.gz",
+        "role": "input-file",
+        "sha256": "1181c9e8949317a79c71e00f16a45750d21b4104c59d83c2b88319a7662623e8",
+        "versionId": "xkIfXq4Gt7vSEgEbIY3dxBvB8I.s8OQ1",
+        "wave": "W1"
+      },
+      {
+        "bytes": 1118,
+        "key": "runs/p6s25-ohio-1112/input/schema_version=1/kind=author-mention/part-r-00001.gz",
+        "role": "input-file",
+        "sha256": "595423d3f0010662ca709e6ce49c68c303c2073dc01d782d17a02d822b9d1e70",
+        "versionId": "a8Ff7LH8VDUJGX8fg0Z1klgVItXihzuA",
+        "wave": "W1"
+      },
+      {
+        "bytes": 780,
+        "key": "runs/p6s25-ohio-1112/input/schema_version=1/kind=author-paper/part-r-00000.gz",
+        "role": "input-file",
+        "sha256": "f829f2063f1fd3269791febcfd25b925293946540ba7d8bffcb99365cd79ed46",
+        "versionId": "nsPN7IxB9UK79VIEmxmd1I8vxpRhOSyo",
+        "wave": "W1"
+      },
+      {
+        "bytes": 1068,
+        "key": "runs/p6s25-ohio-1112/input/schema_version=1/kind=author-paper/part-r-00001.gz",
+        "role": "input-file",
+        "sha256": "35854b019369f2a62d067eb107499e5df47d3c1993e2823e75a874851b6193fc",
+        "versionId": "4csqWY7Ch9giFaMhIPqFOmKy.Y.0YJf4",
+        "wave": "W1"
+      },
+      {
+        "bytes": 2707,
+        "key": "runs/p6s25-ohio-1112/input/schema_version=1/kind=block-report/part-r-00000.gz",
+        "role": "input-file",
+        "sha256": "51b885ad630f494b8edfddd031567497a3a8e0095b586b994b6ea671a1e3e37f",
+        "versionId": "bQMfT3gTYhtaOJhALLv29ZNFhU4lKUHj",
+        "wave": "W1"
+      },
+      {
+        "bytes": 2508,
+        "key": "runs/p6s25-ohio-1112/input/schema_version=1/kind=block-report/part-r-00001.gz",
+        "role": "input-file",
+        "sha256": "d4885ccfec62da10f83671ab8cba6b1731629d7a5f882bc59a85065ebf368020",
+        "versionId": "W5lHa6_dC4o8YkSYiHE8c9P3TqtzLydz",
+        "wave": "W1"
+      },
+      {
+        "bytes": 1807,
+        "key": "runs/p6s25-ohio-1112/input/schema_version=1/kind=exact-index/part-r-00000.gz",
+        "role": "input-file",
+        "sha256": "b5a4b4468a2344d757f7e94ea377e3bc89709976597e9ef64ee6d7585fb9fcea",
+        "versionId": "Wrb_0KXNSp5TP3EgWo8X5Cmz50sq6iHs",
+        "wave": "W1"
+      },
+      {
+        "bytes": 1696,
+        "key": "runs/p6s25-ohio-1112/input/schema_version=1/kind=exact-index/part-r-00001.gz",
+        "role": "input-file",
+        "sha256": "3c557fe18b8dbbdf3d1fab8622f7a47c5ce124c34e31fc32c0c80d755ba1133b",
+        "versionId": "bWll5XqUV2oY0g4cr5aHniSH2VIYtquf",
+        "wave": "W1"
+      },
+      {
+        "bytes": 660,
+        "key": "runs/p6s25-ohio-1112/input/schema_version=1/kind=institution/part-r-00000.gz",
+        "role": "input-file",
+        "sha256": "16913e3c0241542d9e924e09bb6005cbcf66ac2b567bbde26cdb38eba592079f",
+        "versionId": "Eo975Cw2fPOoLDd5NNAja.izObzKVfDK",
+        "wave": "W1"
+      },
+      {
+        "bytes": 765,
+        "key": "runs/p6s25-ohio-1112/input/schema_version=1/kind=institution/part-r-00001.gz",
+        "role": "input-file",
+        "sha256": "9af6c4079bac1c0b4abc523bc5ed8099730b98c52608b3f1dceb50e395a80813",
+        "versionId": "LAh6svyLxlbVnbI._0HsnLT4cbubfUkC",
+        "wave": "W1"
+      },
+      {
+        "bytes": 3994,
+        "key": "runs/p6s25-ohio-1112/input/schema_version=1/kind=match-candidate/part-r-00000.gz",
+        "role": "input-file",
+        "sha256": "ab18307f389156fc3f69dea8d8b8a8fb2c65364e881b4ef020b6932c8f21d49e",
+        "versionId": "pczBkk7N64nzYkHkOZGKywd9__14SsGe",
+        "wave": "W1"
+      },
+      {
+        "bytes": 2729,
+        "key": "runs/p6s25-ohio-1112/input/schema_version=1/kind=match-candidate/part-r-00001.gz",
+        "role": "input-file",
+        "sha256": "d8e72aa285b00b4c59ed6928bc612b6802cade8c68aeedb0556209115d21e1bb",
+        "versionId": "CPcXjOINGV6t11S1CW2rzZNc3ElIkffw",
+        "wave": "W1"
+      },
+      {
+        "bytes": 1228,
+        "key": "runs/p6s25-ohio-1112/input/schema_version=1/kind=metadata/part-r-00000.gz",
+        "role": "input-file",
+        "sha256": "10ddfdf364f6bcc5531b04d05f0c5017e8a92bcb095099d9e3338dbd41e4415e",
+        "versionId": "mGo4by5geR.fSyZa_ZdKedjpGC5IIru5",
+        "wave": "W1"
+      },
+      {
+        "bytes": 1079,
+        "key": "runs/p6s25-ohio-1112/input/schema_version=1/kind=metadata/part-r-00001.gz",
+        "role": "input-file",
+        "sha256": "a8ecd7a24d314ec38c2ecf5efe6e07585de056fc9ba6530e3fa1e70eb140fde6",
+        "versionId": "3zQsLnL3l2mLDfNdGMzDsw0Utyu8nJNv",
+        "wave": "W1"
+      },
+      {
+        "bytes": 679,
+        "key": "runs/p6s25-ohio-1112/input/schema_version=1/kind=pair-candidate/part-r-00000.gz",
+        "role": "input-file",
+        "sha256": "ae319f2f1694223ea95e57a8d5e00366f041f9c446fb69d6d67fead68c260b46",
+        "versionId": "Nz5nnTSoFftECkAOZFvRUyOnUvPSq0mJ",
+        "wave": "W1"
+      },
+      {
+        "bytes": 725,
+        "key": "runs/p6s25-ohio-1112/input/schema_version=1/kind=pair-candidate/part-r-00001.gz",
+        "role": "input-file",
+        "sha256": "8e1569853d867eba1c3ffb48dda3b29b2c8a23980449bd9d71786567b0809f2b",
+        "versionId": "Ubg03uCS4r5TcMZHNcFrB4m3BXnUAtJ9",
+        "wave": "W1"
+      },
+      {
+        "bytes": 458,
+        "key": "runs/p6s25-ohio-1112/input/schema_version=1/kind=profile/part-r-00001.gz",
+        "role": "input-file",
+        "sha256": "55548a9943dd213f845cadee2b567b37442423c5712009e71b3e36abbb22d202",
+        "versionId": "MHSsY426SQ0xW5ZaucwiuuH5qn6ky_dF",
+        "wave": "W1"
+      },
+      {
+        "bytes": 1083,
+        "key": "runs/p6s25-ohio-1112/input/schema_version=1/kind=team/part-r-00000.gz",
+        "role": "input-file",
+        "sha256": "09439e827cb9cd1a7e17da745ab77c1e1ea2639c2e0579322956db35c6f176b2",
+        "versionId": "soQcGyJnpgE_fog1VHsHzyrUegnjZWjx",
+        "wave": "W1"
+      },
+      {
+        "bytes": 904,
+        "key": "runs/p6s25-ohio-1112/input/schema_version=1/kind=team/part-r-00001.gz",
+        "role": "input-file",
+        "sha256": "501b0242af6687ad9fa03734b45433f9e5134844ca280cdacc01ccf6157658ae",
+        "versionId": "rmsbvqShunzVaICNsHPjCGPYYLNUEFit",
+        "wave": "W1"
+      },
+      {
+        "bytes": 713,
+        "key": "runs/p6s25-ohio-1112/input/schema_version=1/kind=topic/part-r-00000.gz",
+        "role": "input-file",
+        "sha256": "8e04ac0e9aa5ed5389157734b6642a1b61e39118cc09ea70427d655d204be8d6",
+        "versionId": "3nt_BHhe7Lfn9dBciNJS_.GfnUSD1XbG",
+        "wave": "W1"
+      },
+      {
+        "bytes": 1158,
+        "key": "runs/p6s25-ohio-1112/input/schema_version=1/kind=topic/part-r-00001.gz",
+        "role": "input-file",
+        "sha256": "e82bb484bdc1f376df7d2d56e9a65af1e2706c2cb2dce72c7c44a807b9e79c33",
+        "versionId": "IPWW6k0uoijaHVyzFMWRIIdQ5O7AmbOU",
+        "wave": "W1"
+      },
+      {
+        "bytes": 3456,
+        "key": "runs/p6s25-ohio-1112/input/schema_version=1/kind=work/part-r-00000.gz",
+        "role": "input-file",
+        "sha256": "459ae8ee70873e4bd75aa08e3cc45d7ea0739574e7fbb677e96398a3bce27911",
+        "versionId": "ta6xn3j.3vaoiJ34P9COzKqR0.CAEOZG",
+        "wave": "W1"
+      },
+      {
+        "bytes": 2069,
+        "key": "runs/p6s25-ohio-1112/input/schema_version=1/kind=work/part-r-00001.gz",
+        "role": "input-file",
+        "sha256": "553a536b3b6828118362cdc52fc6ce486af298717dff1ae58c2fb49a3e743799",
+        "versionId": "UBEyqH2LsO3acqz5leIUOPXiHhypwFt8",
+        "wave": "W1"
+      },
+      {
+        "bytes": 289563,
+        "key": "runs/p6s25-ohio-1112/input/runtime-config/source-decisions.json",
+        "role": "resolver-manifest",
+        "sha256": "e16c80963c11c7bbf5d350d383bc1bea08f7d8ee8aefda3499682e53caa851b0",
+        "versionId": "Ev3w0wYXIUfrDyHGuDOz04F7pMRmo_jz",
+        "wave": "W1"
+      },
+      {
+        "bytes": 384,
+        "key": "runs/p6s25-ohio-1112/input/runtime-config/phase5-policy.conf",
+        "role": "policy-manifest",
+        "sha256": "5b8b0c9f2aae0dd7cdf915d7840eb20abc62cba9b845128aabe632862cbc3ed3",
+        "versionId": "AQwwQArApxJre8MwoNqdW_v1ddjm0D8C",
+        "wave": "W1"
+      },
+      {
+        "bytes": 4702,
+        "key": "runs/p6s25-ohio-1112/input/source-manifest.json",
+        "role": "source-manifest",
+        "sha256": "0e22419a61c66b4974bf6fdf6651dcef8a1fe05a048dba91b7ac6fa4f89e5a16",
+        "versionId": "_KUXM0bnL_wV2Qk06yaZ8YvT68dDGgZ4",
+        "wave": "W1"
+      },
+      {
+        "bytes": 4319,
+        "key": "runs/p6s25-ohio-1112/input/phase6-config-hdfs.json",
+        "role": "config",
+        "sha256": "5ad6be65eeaf00749fa1c1cd5938c4c64c74931c9827653acfa8e78468a9dffc",
+        "versionId": "syHxthNpqU64mth3WgsSXJnoo3Ry2l_w",
+        "wave": "W1"
+      },
+      {
+        "bytes": 6504,
+        "key": "runs/p6s25-ohio-1112/input/input-manifest.json",
+        "role": "input-manifest",
+        "sha256": "1ee0f774943d6b063d4ad214d78d69c059f9ee8985e420acc823b552646d1172",
+        "versionId": ".v7rXfunRrxsOAAl02Tcd_fqnpfS43.5",
+        "wave": "W1"
+      },
+      {
+        "bytes": 9938589,
+        "key": "runs/p6s25-ohio-1112/runtime/source25-bundle.jar",
+        "role": "application-bundle",
+        "sha256": "05f683b7c60abb1d4a65355b659afd3a9a763186b53eb871fd7b7ba354562595",
+        "versionId": "0u.5SgR0pxsAng00l_yL.y3SZhWpF4F4",
+        "wave": "W2"
+      },
+      {
+        "bytes": 27003,
+        "key": "runs/p6s25-ohio-1112/runtime/source-hash-inventory-after.json",
+        "role": "build-manifest",
+        "sha256": "04109bdec5e5f50452a5771bc56458c83a89e0c3df45b163765d557ca7b03602",
+        "versionId": "ZsI2yW8OxQ49xwkQQ7XmJxuuTrSMy6jU",
+        "wave": "W2"
+      },
+      {
+        "bytes": 216881427,
+        "key": "runs/p6s25-ohio-1112/runtime/custom-spark-3.5.7-scala2.13-yarn.tgz",
+        "role": "runtime-artifact",
+        "sha256": "825b578c63e7feb57a31f78232d9e23a7663e4d2fd31de60b6fd6bc3cc5c728b",
+        "versionId": "S8QFH2_3089a68zgBPuApyEmllQwH7sf",
+        "wave": "W2"
+      },
+      {
+        "bytes": 231989229,
+        "key": "runs/p6s25-ohio-1112/runtime/spark-yarn-jars-3.5.7-scala2.13.zip",
+        "role": "runtime-artifact",
+        "sha256": "42b6c92f8b181d36b127ccb2112867ff8841a057000e834344636f1035e4ed27",
+        "versionId": "X4R9DGnqziRW7Opu0XKz8T96z2neN4mi",
+        "wave": "W2"
+      },
+      {
+        "bytes": 193252603,
+        "key": "runs/p6s25-ohio-1112/runtime/jdk/OpenJDK17U-jdk_x64_linux_hotspot_17.0.20.1_1.tar.gz",
+        "role": "runtime-artifact",
+        "sha256": "3808d1d15e3ec6bd5b84057fb5d84c33d8a1536a258146bcea2e603fc726e08e",
+        "versionId": "SZFTMrAezO0mRdpNYjh9lgf0r09jcB.0",
+        "wave": "W2"
+      },
+      {
+        "bytes": 20348,
+        "key": "runs/p6s25-ohio-1112/runtime/code/scala/edu/uic/scholarchain/spark/Phase6Algorithms.scala",
+        "role": "code-file",
+        "sha256": "9ef80175e341ff594a850f7c750c1b169fe93a23ee22cf22c6700fbc7dae6dc8",
+        "versionId": "iQGKoBL.KUecOw8Rqx7ahce7JTAdFKgz",
+        "wave": "W2"
+      },
+      {
+        "bytes": 1546,
+        "key": "runs/p6s25-ohio-1112/runtime/code/scala/edu/uic/scholarchain/spark/Phase6Integrity.scala",
+        "role": "code-file",
+        "sha256": "9c065f67c9a65ce7b22acb1357bc31f161ef5d1ec0dd06898da3a0377c33937f",
+        "versionId": "gJf_7aTDFi5GpLdN6lPviAUd1EXJYuLk",
+        "wave": "W2"
+      },
+      {
+        "bytes": 21338,
+        "key": "runs/p6s25-ohio-1112/runtime/code/scala/edu/uic/scholarchain/spark/Phase6IO.scala",
+        "role": "code-file",
+        "sha256": "f8ba379507b1a0319028396627d4abc5f263ec0cc04e4458cc5379fdf9cd0c7d",
+        "versionId": "L7_LpWx776rbtOu.l5NfgipX3FGCYkvU",
+        "wave": "W2"
+      },
+      {
+        "bytes": 41917,
+        "key": "runs/p6s25-ohio-1112/runtime/code/scala/edu/uic/scholarchain/spark/Phase6Main.scala",
+        "role": "code-file",
+        "sha256": "6a2d71bd5934bcb2c8c9cc98a89edf9bb3ecea3d2019781313bb1c8de6830e04",
+        "versionId": "4buFyMf4t.Ymv7g5hD6I1zWuc5J9en0D",
+        "wave": "W2"
+      },
+      {
+        "bytes": 4684,
+        "key": "runs/p6s25-ohio-1112/runtime/code/scala/edu/uic/scholarchain/spark/Phase6Model.scala",
+        "role": "code-file",
+        "sha256": "e3953db016ae3a6a56bea88d2576e510213b42249fcdd181896a16c955d7d440",
+        "versionId": "H1gKCu1nryxPgZG.McslAMH.jbTbAyjw",
+        "wave": "W2"
+      },
+      {
+        "bytes": 24122,
+        "key": "runs/p6s25-ohio-1112/runtime/code/scala/edu/uic/scholarchain/spark/Phase6Queries.scala",
+        "role": "code-file",
+        "sha256": "4f954783b744e2f9aff2820c0c647efe90c1c2ecef3ab3ac663424b332c579be",
+        "versionId": "f7VUUfFiX3g9xrvA2qCUiIBys80tuJ2M",
+        "wave": "W2"
+      },
+      {
+        "bytes": 25307,
+        "key": "runs/p6s25-ohio-1112/runtime/code-root.zip",
+        "role": "runtime-artifact",
+        "sha256": "ee86751422de7a153dd9479da5cedbeb19d9fec7ad562954ec20379be84b0cb8",
+        "versionId": "xq.573XfZIWK4ZCG1jVVYA1alEEfdEzn",
+        "wave": "W2"
+      },
+      {
+        "bytes": 1141,
+        "key": "runs/p6s25-ohio-1112/runtime/code-manifest.json",
+        "role": "code-manifest",
+        "sha256": "fb0aba14fbe81371cf7fe17432e011b83d67d1d770cea934b685d4655318db99",
+        "versionId": "1FEaIGzpFHEk01l4Dpqu.H_Kc6mlNcH1",
+        "wave": "W2"
+      },
+      {
+        "bytes": 15169,
+        "key": "runs/p6s25-ohio-1112/runtime/bootstrap_publication_complete.sh",
+        "role": "bootstrap",
+        "sha256": "893c5e7a561c97053f2f54ca071bbafb9f3f900bbc0107917efa93693d9f1c57",
+        "versionId": "LQZMwuDkvlSc6bv3rMDS3wIur2_5nZGW",
+        "wave": "W2"
+      },
+      {
+        "bytes": 8184,
+        "key": "runs/p6s25-ohio-1112/runtime/stage_hdfs_bundle.py",
+        "role": "hdfs-stage-tool",
+        "sha256": "016ccb89a0b25d610af96683a8e60adca5c6bfa65aa651690c4383ba880ec64d",
+        "versionId": "Zbm2iPi7nwQ5TAdtUjdkj70TY.zoG1e3",
+        "wave": "W2"
+      },
+      {
+        "bytes": 11478,
+        "key": "runs/p6s25-ohio-1112/runtime/export_hdfs_evidence.py",
+        "role": "hdfs-evidence-exporter",
+        "sha256": "e2f1eb8a3af820c85ddc1bf95da7451cea9e8450cdef79b026aad91a23669ee2",
+        "versionId": "OnFcWd7EQqoi8OyfCHXVHGvjzJTgV8ey",
+        "wave": "W2"
+      },
+      {
+        "bytes": 6348,
+        "key": "runs/p6s25-ohio-1112/runtime/submit_yarn_ohio_source25_with_evidence.sh",
+        "role": "hdfs-submit-wrapper",
+        "sha256": "632f8f0303e7344ee1bb4056c23a0d02932fbd02c83ea374a08702cbd58d78c2",
+        "versionId": "KGH6UkZ2XIeyZ_x6q5EUQp1WS7_EO1mP",
+        "wave": "W2"
+      },
+      {
+        "bytes": 18228,
+        "key": "runs/p6s25-ohio-1112/runtime/phase6-stage-manifest.json",
+        "role": "hdfs-stage-manifest",
+        "sha256": "1db35820bc0fd3d7d0a38f530bf0ea0b4df3a81547776c44faa001d161d1a0f3",
+        "versionId": "2.Jyl2ghRj.BGU2WS7WfcwbA4_HPe7tz",
+        "wave": "W3"
+      },
+      {
+        "bytes": 2182,
+        "key": "runs/p6s25-ohio-1112/runtime/runtime-closure-manifest.json",
+        "role": "runtime-closure-manifest",
+        "sha256": "80b95e33cd8230236552216e85f24a763e8cf12a427be7355c69167051f31962",
+        "versionId": "RNddEoyE3tfbf12yIkTfcuW_xcquVb5F",
+        "wave": "W4"
+      },
+      {
+        "bytes": 5321,
+        "key": "runs/p6s25-ohio-1112/runtime/phase6-deployment-manifest.json",
+        "role": "sealed-deployment-manifest",
+        "sha256": "588d582d61e5544fb401e1ccac351a6c1ed6c5132a4f93740749e84701a3b887",
+        "versionId": "z3UJkPMtUtXwz0eNQzxXE5HuchrAUAZh",
+        "wave": "W5"
+      }
+    ],
+    "staticObjectCount": 45
+  },
+  "inputFiles": {
+    "badW3Receipt": {
+      "bytes": 991,
+      "path": "C:\\Users\\shaza\\AppData\\Local\\Temp\\s6p3-publication-retry-20261113\\w3-receipt.json",
+      "sha256": "a6a4d1a383929d6bb88cc27252aa1525eba2d83108ba4fe251841ebfd2503f37"
+    },
+    "badW4Receipt": {
+      "bytes": 1003,
+      "path": "C:\\Users\\shaza\\AppData\\Local\\Temp\\s6p3-publication-retry-20261113\\w4-receipt.json",
+      "sha256": "232bd7f8e6f624604a214e7ce3fb088dd395bb7f2302050c7c908f3af4f1d724"
+    },
+    "badW5Receipt": {
+      "bytes": 1011,
+      "path": "C:\\Users\\shaza\\AppData\\Local\\Temp\\s6p3-publication-retry-20261113\\w5-receipt.json",
+      "sha256": "ae86d7610cb586ecd689ff533f9d65b03345dc37bff4db8cd6035b4e4c902ce9"
+    },
+    "completeInitialReceipt": {
+      "bytes": 21713,
+      "path": "C:\\Users\\shaza\\AppData\\Local\\Temp\\s6p3-publication-retry-20261113\\complete-publication-receipt.json",
+      "sha256": "bd07c11923bbefc9d12d9ad5851c11bbb1ad570dbf832f93fcd8450bacf2c0e7"
+    },
+    "freezePolicy": {
+      "bytes": 933,
+      "path": "C:\\Users\\shaza\\AppData\\Local\\ScholarChainReviewer-Phase6-20261112\\commit-publication-proposal-20261113\\publication\\freeze-policy.json",
+      "sha256": "dd5314ddc99eb43277a4deb627a005c57da497d2d734d5addbb3d08354fff693"
+    },
+    "inputBindings": {
+      "bytes": 17847,
+      "path": "C:\\Users\\shaza\\AppData\\Local\\Temp\\s6p2-clean-20261113\\experiments\\phase6\\ohio-candidate-20261112\\input-bindings-clean.json",
+      "sha256": "507820b25818f1dd4d63330147536cd3b612dd1d4f6d11ec15a4884fd4c85ad3"
+    },
+    "objectIndex": {
+      "bytes": 64300,
+      "path": "C:\\Users\\shaza\\AppData\\Local\\ScholarChainReviewer-Phase6-20261112\\commit-publication-proposal-20261113\\publication\\objects-local.json",
+      "sha256": "d5f8819f61502b957e592c846b523e8bc2ab285b38a0ab53a1f0ede571359ad5"
+    },
+    "oldW3Payload": {
+      "bytes": 18228,
+      "path": "C:\\s6p3\\experiments\\phase6\\ohio-candidate-20261112\\phase6-stage-manifest.json",
+      "sha256": "1db35820bc0fd3d7d0a38f530bf0ea0b4df3a81547776c44faa001d161d1a0f3"
+    },
+    "oldW4Payload": {
+      "bytes": 2182,
+      "path": "C:\\s6p3\\experiments\\phase6\\ohio-candidate-20261112\\runtime-closure-manifest.json",
+      "sha256": "80b95e33cd8230236552216e85f24a763e8cf12a427be7355c69167051f31962"
+    },
+    "oldW5Payload": {
+      "bytes": 5321,
+      "path": "C:\\s6p3\\experiments\\phase6\\ohio-candidate-20261112\\phase6-deployment-manifest.json",
+      "sha256": "588d582d61e5544fb401e1ccac351a6c1ed6c5132a4f93740749e84701a3b887"
+    },
+    "originalProposal": {
+      "bytes": 39398,
+      "path": "C:\\Users\\shaza\\AppData\\Local\\ScholarChainReviewer-Phase6-20261112\\commit-publication-proposal-20261113\\publication\\publication-proposal.json",
+      "sha256": "4407d06a415e5adc3892f87727d20c1a7dacff19d3f02742069318b2b915c9d3"
+    },
+    "stageBuilder": {
+      "bytes": 7547,
+      "path": "C:\\Users\\shaza\\AppData\\Local\\Temp\\s6p2-clean-20261113\\scripts\\phase6\\emr\\ohio-candidate-20261112\\build_ohio_hdfs_stage_manifest.py",
+      "sha256": "469c30e7460e2c08cabcdab847b6a8b78c8c5158704974270bfee5e88bbd043c"
+    },
+    "stagingPlan": {
+      "bytes": 31217,
+      "path": "C:\\Users\\shaza\\AppData\\Local\\Temp\\s6p2-clean-20261113\\experiments\\phase6\\ohio-candidate-20261112\\staging-plan.json",
+      "sha256": "18db47c70350a889b8733f1965240da3d9a3b5b0c39906e79fc1848e240c9465"
+    },
+    "toolchainBindings": {
+      "bytes": 2630,
+      "path": "C:\\Users\\shaza\\AppData\\Local\\Temp\\s6p2-clean-20261113\\docs\\agent-runs\\phase-06\\commit-publication-prep-20261112\\toolchain-bindings.json",
+      "sha256": "b24696788b95785c324ecc689936330d23594987a7de075a1de5254986196050"
+    },
+    "w1Receipt": {
+      "bytes": 25691,
+      "path": "C:\\Users\\shaza\\AppData\\Local\\Temp\\s6p3-publication-retry-20261113\\w1-receipt.json",
+      "sha256": "488dff5d5f7cce23a89ed280a9b3dc1cb0cc5ee635a1d32906f38b2c36bbbc8f"
+    },
+    "w2Receipt": {
+      "bytes": 14622,
+      "path": "C:\\Users\\shaza\\AppData\\Local\\Temp\\s6p3-publication-retry-20261113\\w2-receipt.json",
+      "sha256": "1c381b0234335f158ea9b12ad70106a34647847d4d3bf40855ebee0dfba13f1d"
+    }
+  },
+  "receiptContract": {
+    "actualReturnedVersionIdsOnly": true,
+    "maxBytes": 1048576,
+    "newVersionIdMustDifferFromBoundBadVersion": true,
+    "noExtraFields": true,
+    "readbackStatus": "PASS",
+    "requiredObjectFields": [
+      "key",
+      "sha256",
+      "bytes",
+      "versionId",
+      "readbackSha256",
+      "readbackBytes",
+      "readbackStatus"
+    ],
+    "requiredStatuses": [
+      "COMPLETE_FULL_BYTE_READBACK"
+    ]
+  },
+  "recipeInputs": {
+    "inputBindingsSha256": "507820b25818f1dd4d63330147536cd3b612dd1d4f6d11ec15a4884fd4c85ad3",
+    "stageBuilderSha256": "469c30e7460e2c08cabcdab847b6a8b78c8c5158704974270bfee5e88bbd043c",
+    "stagingPlanSha256": "18db47c70350a889b8733f1965240da3d9a3b5b0c39906e79fc1848e240c9465",
+    "w4RecipeSha256": "a0c883efb25611f220cdbcfaa2e393afc1596b7a083c27bf4872848e3fecea04",
+    "w5RecipeSha256": "1aff0ff8c362b4eddeca136cd7d8c0df72c0e38d3001ea6735c166f5403b11ac"
+  },
+  "schemaVersion": 1,
+  "source": {
+    "cleanStatus": "verified-clean-including-ignored",
+    "closureReceiptSha256": "e97cc2b03354898e5ca2f1170cfa64758c5b339433a2cb5c25e0a3379e7a5878",
+    "commit": "e1f201b1115178983deac5f299bb116246d12948",
+    "executionFromUncommittedPatchAllowed": false,
+    "futureRecoveryCommitRequired": true,
+    "parent": "2ace57535f179de128d4235fa33234dd072ceff9",
+    "toolchainBindingsSha256": "b24696788b95785c324ecc689936330d23594987a7de075a1de5254986196050"
+  },
+  "status": "REVIEW_ONLY",
+  "supersededTargets": [
+    {
+      "bytes": 18228,
+      "key": "runs/p6s25-ohio-1112/runtime/phase6-stage-manifest.json",
+      "maxBytes": 1048576,
+      "recipe": "Generate W3 only with the local approved scripts/phase6/emr/ohio-candidate-20261112/build_ohio_hdfs_stage_manifest.py (SHA-256 469c30e7460e2c08cabcdab847b6a8b78c8c5158704974270bfee5e88bbd043c), using exact staging-plan.json SHA-256 18db47c70350a889b8733f1965240da3d9a3b5b0c39906e79fc1848e240c9465 and input-bindings-clean.json SHA-256 507820b25818f1dd4d63330147536cd3b612dd1d4f6d11ec15a4884fd4c85ad3, with actual W1/W2 receipt objects. The generator is local only. Output UTF-8 JSON indent 2 plus LF, max 1 MiB, with exactly top-level fields schemaVersion:int 1, mode:string ohio-source25-exact-version-hdfs-stage, account:string 001531385091, region:string us-east-2, bucket:string scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001, runId:string p6s25-ohio-1112, runtimePrefix:string s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/runtime/ (inserted deterministically after the builder returns), hdfsRoot:string hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112, maxTotalBytes:int 2147483648, objects:list (31 records), requiredRoles: the exact builder list [input-manifest,input-file,source-manifest,resolution-manifest,policy-manifest,build-manifest,code-file,yarn-archive,config-file], and immutabilityRequirement:string all staged source keys must have complete byte-readback and effective freeze before cluster launch. Each object has exactly role:str, uri:str, versionId:str (the exact static object receipt ID), destination:str, relativePath:str, sha256:lower hex SHA-256, bytes:int. The staged selection contains 23 graph input files, runtime config/support manifests, build manifest, YARN archive, and code-root ZIP; builder checks every local byte/hash against its plan and each exact receipt ID. Hash only after generation; publish fixed key runs/p6s25-ohio-1112/runtime/phase6-stage-manifest.json as W3. Published stage executable is scripts/phase6/emr/ohio-candidate-20261112/stage_hdfs_bundle.py SHA-256 016ccb89a0b25d610af96683a8e60adca5c6bfa65aa651690c4383ba880ec64d; never publish the local builder under this role.",
+      "recipeSha256": "50fbc6e614ab512c2347ee8a081a38892603a3e7e0eba3d6dcfe82c5840791c3",
+      "role": "hdfs-stage-manifest",
+      "sha256": "1db35820bc0fd3d7d0a38f530bf0ea0b4df3a81547776c44faa001d161d1a0f3",
+      "versionId": "2.Jyl2ghRj.BGU2WS7WfcwbA4_HPe7tz",
+      "wave": "W3"
+    },
+    {
+      "bytes": 2182,
+      "key": "runs/p6s25-ohio-1112/runtime/runtime-closure-manifest.json",
+      "maxBytes": 1048576,
+      "recipe": "Generate W4 after W1/W2 actual version receipts. Emit canonical UTF-8 JSON with sort_keys=true, indent=2, final LF, exactly top-level field artifacts:list of four records in this order, no other top-level keys. Every record uses exact source path, run URI, bytes and SHA-256 from its static receipt and includes that exact actual nonempty versionId. Common field types: path:str; uri:canonical exact S3 URI; bytes:int; sha256:lowercase 64-hex; versionId:str; kind:str. Kind-specific exact fields: (1) path target/phase6-runtime/custom-spark-3.5.7-yarn-layout-sanitized-20261020T5/custom-spark-3.5.7-scala2.13-yarn.tgz, 216881427 bytes, sha256 825b578c63e7feb57a31f78232d9e23a7663e4d2fd31de60b6fd6bc3cc5c728b, kind=archive, extractTo=spark, stripComponents=1; (2) path target/phase6-runtime/custom-spark-3.5.7-yarn-layout-rootzip-20261020T/spark-yarn-jars-3.5.7-scala2.13.zip, 231989229 bytes, sha256 42b6c92f8b181d36b127ccb2112867ff8841a057000e834344636f1035e4ed27, kind=yarnArchive, format=zip, jarRoot=true, jarCount=159, hdfsFileName=spark-yarn-archive.zip; (3) path target/phase6-runtime/custom-spark-3.5.7-yarn-layout-sanitized-20261020T5/jdk/OpenJDK17U-jdk_x64_linux_hotspot_17.0.20.1_1.tar.gz, 193252603 bytes, sha256 3808d1d15e3ec6bd5b84057fb5d84c33d8a1536a258146bcea2e603fc726e08e, kind=archive, extractTo=jdk, stripComponents=1; (4) path experiments/phase6/ohio-candidate-20261112/runtime-code-root.zip, 25307 bytes, sha256 ee86751422de7a153dd9479da5cedbeb19d9fec7ad562954ec20379be84b0cb8, kind=file, with extraction/archive metadata absent. URI for each is exactly its path under s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/runtime/. versionId values are receipt-derived at execution, never guessed in the proposal. This exact per-kind schema matches the four-artifact sealed fixture and offline-tested bootstrap parser. Reject missing/extra fields, artifact/path/order/hash/bytes/kind/metadata drift. Fixed W4 key runs/p6s25-ohio-1112/runtime/runtime-closure-manifest.json; hash after generation; cap 1 MiB.",
+      "recipeSha256": "a0c883efb25611f220cdbcfaa2e393afc1596b7a083c27bf4872848e3fecea04",
+      "role": "runtime-closure-manifest",
+      "sha256": "80b95e33cd8230236552216e85f24a763e8cf12a427be7355c69167051f31962",
+      "versionId": "RNddEoyE3tfbf12yIkTfcuW_xcquVb5F",
+      "wave": "W4"
+    },
+    {
+      "bytes": 5321,
+      "key": "runs/p6s25-ohio-1112/runtime/phase6-deployment-manifest.json",
+      "maxBytes": 1048576,
+      "recipe": "Generate W5 only after W3/W4 exact VersionId/hash receipts. Emit canonical UTF-8 JSON sort_keys=true, indent=2, final LF, <=1 MiB, with exactly the following top-level fields and no extras: sealedDeploymentManifest:boolean true; account:str 001531385091; profile:str scholarchain-readiness; region:str us-east-2; bucket:str scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001; runId:str p6s25-ohio-1112; runtimePrefix:str s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/runtime/; artifacts:list exactly the same four full kind-specific records as W4 including actual versionId values; bundleSha256/configSha256/inputManifestSha256/resolutionSha256/policySha256/buildManifestSha256/sourceManifestSha256: exact static-role SHA-256 values; codeRoot:{path:str runtime/code,hashAlgorithm:str sha256-relative-path-nul-content,sha256:str 5bf64bdccb048f6aa15603051111111eb2825afcc3309b537f9d6d814e28e07a,fileCount:int 6,totalBytes:int 113955}; codeRootSha256:same verifier directory attestation hash; phase6MainCodeRootSha256:str f8e3aed6c043878de5e5b4e2029c691c91b33ba2f785507e919362f11730eb6c (distinct Phase6IO hash); runtimeClosureManifestSha256: exact W4 generated-byte hash; jdkRelease:str 17.0.20.1+1; jdkSha256:str exact pinned JDK hash; customSparkArchiveSha256:str exact pinned Spark tgz hash; yarnArchiveSha256:str exact pinned YARN ZIP hash; phase6OperationalPackage: exactly stageManifest, stageTool, evidenceExporter, submitWrapper, each record exactly uri:str, sha256:lowercase 64-hex, versionId:str actual and nonempty. stageManifest binds W3 key/hash/VersionId; stageTool binds static stage_hdfs_bundle.py key/hash/VersionId; evidenceExporter binds static export_hdfs_evidence.py key/hash/VersionId; submitWrapper binds static submit_yarn_ohio_source25_with_evidence.sh key/hash/VersionId. No fake/placeholder IDs, unlisted fields, or self-hash. URI/sha/version triples must match exact W3/W1-W2 receipts. This field set and type metadata matches the successful synthetic sealed fixture and passes the existing verifier/bootstrap-parser contracts. Hash only after generation and publish fixed W5 key runs/p6s25-ohio-1112/runtime/phase6-deployment-manifest.json.",
+      "recipeSha256": "1aff0ff8c362b4eddeca136cd7d8c0df72c0e38d3001ea6735c166f5403b11ac",
+      "role": "sealed-deployment-manifest",
+      "sha256": "588d582d61e5544fb401e1ccac351a6c1ed6c5132a4f93740749e84701a3b887",
+      "versionId": "z3UJkPMtUtXwz0eNQzxXE5HuchrAUAZh",
+      "wave": "W5"
+    }
+  ]
+}

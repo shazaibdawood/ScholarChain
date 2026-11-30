@@ -1,0 +1,42 @@
+{
+  "baseCommit": "e1f201b1115178983deac5f299bb116246d12948",
+  "freezeReadbackRequired": {
+    "policySha256": "dd5314ddc99eb43277a4deb627a005c57da497d2d734d5addbb3d08354fff693",
+    "status": "PASS"
+  },
+  "git": {
+    "path": "C:\\Program Files\\Git\\cmd\\git.exe",
+    "sha256": "7b7971dd13f0c3a284e538601f2f9770b3a87dfaccb5fb52d68141c67ed22364"
+  },
+  "helpers": [
+    {
+      "bytes": 27163,
+      "path": "scripts/phase6/emr/ohio-candidate-20261112/publication_controls.py",
+      "sha256": "9ce48d8e91c1230f82aaa4088bf913ec62259eb95bd520c5428a2a11bb48c5c0"
+    },
+    {
+      "bytes": 25344,
+      "path": "scripts/phase6/emr/ohio-candidate-20261112/verify_publication.py",
+      "sha256": "922066be292bfa6be1e69960623490d8b9b20c1e8fc4c8f3b2c45874f2d15f56"
+    },
+    {
+      "bytes": 5769,
+      "path": "scripts/phase6/emr/ohio-candidate-20261112/assemble_publication_receipt.py",
+      "sha256": "951052279676d52968321675d5fb087ed567d9d1613356435b9ba38cdd7c7d13"
+    }
+  ],
+  "installResultRequired": {
+    "freezeInstallRequested": true
+  },
+  "publicationReadbackRequired": {
+    "objects": 48,
+    "status": "PASS"
+  },
+  "python": {
+    "args": [
+      "-B"
+    ],
+    "path": "C:\\Program Files\\Python314\\python.exe",
+    "sha256": "03168c01b7b7491423350e82c26fee71f35b43694d1319d3c668bda6903a0c38"
+  }
+}

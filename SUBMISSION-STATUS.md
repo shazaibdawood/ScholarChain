@@ -17,7 +17,7 @@ Plan31 is designated the final execution attempt. At this source checkpoint, its
 
 The source files are exported from the qualified revision above. The exact original file/blob/mode/hash bindings are in `submission/source-manifest.json`; documentation additions are disclosed in `submission/SOURCE-PROVENANCE.json`.
 
-Private execution histories and report directories are omitted from this initial checkpoint. Some historical replay commands therefore require evidence not present here. A fresh-clone build/check has not yet been claimed for this filtered export. Source code, build configuration, test code, fixtures, dataset manifests/schemas, experiments, and infrastructure source are retained.
+Private execution histories and report directories remain omitted except for the 63 explicitly selected fixture/control files listed in `submission/fixture-overlay-manifest.json`. These exact Git blobs are included at their original paths to satisfy identified test inputs. Other historical replay commands still require omitted evidence. A fresh-clone build/check has not been run or claimed for this filtered export. Source code, build configuration, test code, fixtures, dataset manifests/schemas, experiments, and infrastructure source are retained.
 
 Use JDK 17 and the sbt version pinned in `project/build.properties`. The project's local build/check commands are `sbt compile` and `sbt check`; consult `build.sbt`, the existing documentation, and any recorded dependency limitations before reproduction. Cloud deployment commands require separate account configuration and reviewed authorization; do not supply cloud credentials merely to inspect this repository.
 
