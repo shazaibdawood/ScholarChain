@@ -1,10 +1,15 @@
 {
-  "schema": "scholarchain.captioned-video.v1",
+  "schema": "scholarchain.captioned-video.v2",
   "path": "demo/ScholarChain-demo-captioned.mp4",
-  "sha256": "7fff42db630e0513de2e4bf2544a981b022d33977af49aeb6692a5c631c4df4e",
-  "bytes": 3793293,
-  "durationSeconds": 284.17391304347825,
+  "sha256": "fdd4c0a24d3c1dc268d1161eb3cb47bdeb3602247a064119fffa636b47c66c30",
+  "bytes": 4202554,
+  "durationSeconds": 315.47826086956525,
   "audio": "silent track; no human narration supplied",
-  "origin": "Actual screen recordings of local labeled evidence viewer; holds extended for captions",
-  "fullDecode": "PASS; ffmpeg decoded entire output without errors"
+  "origin": "Actual screen recordings of clearly labeled local evidence cards, with caption-length scene holds",
+  "fullDecode": "PASS: entire output decoded without error",
+  "updates": [
+    "AWS synthetic health/auth actual success, not integrated query",
+    "10K actual local vectors and portable search proof, not AWS ingestion",
+    "estimated cost context, not final gross invoice"
+  ]
 }

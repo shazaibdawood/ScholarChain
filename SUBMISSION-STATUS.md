@@ -6,7 +6,7 @@
 - Actual AWS Plan30: nine Hadoop jobs succeeded; Spark was not submitted.
 - Actual AWS Plan31: all seven app images published and read back; Terraform apply succeeded (3 added, 1 changed, 3 destroyed); 204 post-state resources verified. The first runtime attempt refused before ECS calls. The corrected unused task subsequently ran once: health/readiness200, unauthorized metrics401/authorized200, exit0, and terminalSTOPPED. The controller rejected valid DEPROVISIONING after app completion; its failure remains preserved. This is a synthetic health/auth smoke test, not the integrated application.
 - Reproducible code-and-fixture checkpoint `671d7bb` passed fresh-clone offline compile. Historical local qualification has a separately identified source revision.
-- A captioned silent backup video is published at `demo/ScholarChain-demo-captioned.mp4`; the student's recorded narration remains pending. No further AWS execution is planned after the final Plan31 attempt.
+- A captioned silent backup video is published at `demo/ScholarChain-demo-captioned.mp4`; the student's recorded narration remains pending. Any further actual AWS query demonstration remains conditional on a reviewed plan, time and the unchanged gross cost ceiling.
 - Actual gross billing remains unknown; $25 gross ceiling, controls, and existing retention terms remain unchanged. No cleanup completion is claimed.
 
 See [final report](reports/final-report.md) and [evidence map](reports/FINAL-EVIDENCE-MAP.md).
@@ -16,4 +16,5 @@ See [final report](reports/final-report.md) and [evidence map](reports/FINAL-EVI
 - [AWS health/auth task proof](submission/evidence/aws-synthetic-health.public-safe.v01.json) and [estimated cost observation](submission/evidence/cost-observation.public-safe.v01.json).
 - [Real bounded scholarly cohorts and independent graph-reference calculation](demo/data/README.md).
 - [Proven local generation-model setup](demo/LOCAL-MODEL-SETUP.md).
+- [Actual 10,000-vector MiniLM corpus, portable download and search proof](demo/vectors-10k/README.md). This is local metadata-text retrieval, not S3 Vectors ingestion or human-rated quality evidence.
 - The real integrated local query and two-executor Spark run are in progress; no success is asserted until terminal evidence is available.
