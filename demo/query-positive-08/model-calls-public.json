@@ -1,0 +1,59 @@
+{
+  "description": "Allowlisted model invocation metadata and opaque hashes; raw prompts and raw provider response bodies are not included.",
+  "calls": [
+    {
+      "stage": "query-planner",
+      "provider": "ollama-local",
+      "requestedModelId": "llama3.2:1b",
+      "servedModelId": "llama3.2:1b",
+      "httpStatus": 200,
+      "elapsedMillis": "25636",
+      "tokenUsage": {
+        "inputTokens": 330,
+        "outputTokens": 76
+      },
+      "traceSha256": "d93fe598739d681061307ecd078860b4f56dd3552501204ac49a5244344bd66f",
+      "responseSha256": "cef725921a8e2a349136bd7b7162a69d2764b03f6ae3ac1bb65931330d849517",
+      "responseBytes": 2476
+    },
+    {
+      "stage": "answer-synthesis",
+      "provider": "ollama-local",
+      "requestedModelId": "llama3.2:1b",
+      "servedModelId": "llama3.2:1b",
+      "httpStatus": 200,
+      "elapsedMillis": "30230",
+      "tokenUsage": {
+        "inputTokens": 862,
+        "outputTokens": 25
+      },
+      "traceSha256": "d533cf0c590bcdae0b32cd72088592665b0e78639765c8875a43624468c089ee",
+      "responseSha256": "d2c166813b8a427c8a2636a5987d7f6b569bc72b6d47cf25a33272d243329e48",
+      "responseBytes": 4345
+    }
+  ],
+  "synthesisWireToEvidenceAliases": [
+    {
+      "wireEvidenceId": "e0",
+      "canonicalEvidenceId": "evidence:ae3943a680059e7bf8395f15650fb6feef2d7f1c3a7cbd5ec9555be515c764e6"
+    },
+    {
+      "wireEvidenceId": "e1",
+      "canonicalEvidenceId": "evidence:09a854ffac4fb8bce37b1a0c478d8c0382430b42d274ecb44ae9bd1edb58408a"
+    },
+    {
+      "wireEvidenceId": "e2",
+      "canonicalEvidenceId": "evidence:2240627660b7416560f572b955fbfc99d1b169914a50d9caf05cade0e4b84352"
+    },
+    {
+      "wireEvidenceId": "e3",
+      "canonicalEvidenceId": "evidence:dacfb9c046453ffa2138b38c1d9c46d7df0d151d78dab28df58de83170861faa"
+    }
+  ],
+  "selectedEvidenceIds": [
+    "evidence:ae3943a680059e7bf8395f15650fb6feef2d7f1c3a7cbd5ec9555be515c764e6",
+    "evidence:09a854ffac4fb8bce37b1a0c478d8c0382430b42d274ecb44ae9bd1edb58408a",
+    "evidence:2240627660b7416560f572b955fbfc99d1b169914a50d9caf05cade0e4b84352",
+    "evidence:dacfb9c046453ffa2138b38c1d9c46d7df0d151d78dab28df58de83170861faa"
+  ]
+}

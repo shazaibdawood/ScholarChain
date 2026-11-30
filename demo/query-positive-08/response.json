@@ -1,0 +1,587 @@
+{
+  "schema": "scholarchain.local-real-query-result.v1",
+  "queryId": "query:local:fe428d2e9ff1871fbc6b921cc4807bcab35c0cc5315be6f04f510559425e1c95",
+  "evidenceUrl": "/v1/queries/query:local:fe428d2e9ff1871fbc6b921cc4807bcab35c0cc5315be6f04f510559425e1c95/evidence",
+  "runId": "run-5ab9ef83-ac96-4527-9913-9860ebd909b2",
+  "sourceSnapshot": "crossref-acquired-24-20261130",
+  "sourceHash": "2d5b8f9488d57c67ae3d5bbe72777ccc9c30cdbc4e5aea16f3bf6b8befcb39bc",
+  "identityResolutionHash": "ad84051f73c379eebd9df452133b5c89c3c98cb1d513a227cdc3ea0562b00e01",
+  "policyVersion": "local-exact-name-cohort-v1",
+  "fixtureSha256": null,
+  "source": {
+    "kind": "bounded-real-crossref-doi-cohort",
+    "dataset": "Crossref acquired DOI records",
+    "recordCount": 24,
+    "papersPath": "file:///data/data/papers.json",
+    "papersSha256": "2d5b8f9488d57c67ae3d5bbe72777ccc9c30cdbc4e5aea16f3bf6b8befcb39bc",
+    "worksPath": "file:///data/data/works.jsonl",
+    "worksSha256": "e5ecf66aa47d9e129eaed938bf25fe35da6d79b66c1dd47bc19d9c358a0d86bc",
+    "worksUse": "retained provenance input; not consumed by LocalCohortReadAdapter",
+    "semanticIndexSha256": "e6e9240aac76affb7b41bb559c7b6819a2f29a0907cb07e75d58fcb79ee19f16",
+    "semanticTextRoot": "file:///data/embeddings/",
+    "semanticTextDescription": "paper route contains title/author/year/DOI text; not abstracts; other four routes are empty",
+    "identityLimitation": "exact normalized author-name keys; homonyms are not resolved; subset is not a global collaboration graph",
+    "graphResultLimit": 3,
+    "semanticRouteLimit": 6
+  },
+  "modelTraces": [
+    {
+      "path": "model-calls/3b47c400-8ee4-41ca-b0fb-c6144f4933f1-query-planner/trace.json",
+      "sha256": "d93fe598739d681061307ecd078860b4f56dd3552501204ac49a5244344bd66f",
+      "bytes": 7508
+    },
+    {
+      "path": "model-calls/822f07d5-6bfe-46d9-95c4-a0cbfbd4dbca-answer-synthesis/trace.json",
+      "sha256": "d533cf0c590bcdae0b32cd72088592665b0e78639765c8875a43624468c089ee",
+      "bytes": 12690
+    }
+  ],
+  "outcome": {
+    "disposition": "Answered",
+    "response": {
+      "queryId": "query:local:fe428d2e9ff1871fbc6b921cc4807bcab35c0cc5315be6f04f510559425e1c95",
+      "summary": "Using configured window 1951-2021. Researcher researcher:scholarchain:local-name-v1:0435bf1ca425429e60780cd6d2c403807028c16eeb8bb4e5832db521a3179db6 has 25.0 DistinctCoauthorCount during 1951-2021 (definition local-exact-name-cohort-v1:DistinctCoauthorCount, run run-5ab9ef83-ac96-4527-9913-9860ebd909b2). This is collaboration breadth: the number of distinct coauthors. Researcher researcher:scholarchain:local-name-v1:08ca66a10f2e42a4e18822e7eefb29ebca588af2ea2bc40f61a470b23e215aac has 25.0 DistinctCoauthorCount during 1951-2021 (definition local-exact-name-cohort-v1:DistinctCoauthorCount, run run-5ab9ef83-ac96-4527-9913-9860ebd909b2). This is collaboration breadth: the number of distinct coauthors. Researcher researcher:scholarchain:local-name-v1:0c541956d2b12727b768ba2d386618b3a88aa82e42b4d936cd5ab27b48b67197 has 25.0 DistinctCoauthorCount during 1951-2021 (definition local-exact-name-cohort-v1:DistinctCoauthorCount, run run-5ab9ef83-ac96-4527-9913-9860ebd909b2). This is collaboration breadth: the number of distinct coauthors. Untrusted descriptive context from file:///data/embeddings/texts/646ae9ca79e716614d7db16fbf61f4597d8e6e091c7401deee9432796fd096f0.txt?versionId=sha256:d50f4e0fb71069b10a8f19992e79231f67984a2d3fbb7d9ddab90d212ddf7109&sha256=d50f4e0fb71069b10a8f19992e79231f67984a2d3fbb7d9ddab90d212ddf7109: \"The PRISMA 2020 statement: an updated guideline for reporting systematic reviews\nAuthors: Matthew J Page; Joanne E McKenzie; Patrick M Bossuyt; Isabelle Boutron; Tammy C Hoffmann; Cynthia D Mulrow; Larissa Shamseer; Jennifer M Tetzlaff; Elie A Akl; Sue E Brennan; Roger Chou; Julie Glanville; Jeremy M Grimshaw; Asbjørn Hróbjartsson; Manoj M Lalu; Tianjing Li; Elizabeth W Loder; Evan Mayo-Wilson; Steve McDonald; Luke A McGuinness; Lesley A Stewart; James Thomas; Andrea C Tricco; Vivian A Welch; Penny Whiting; David Moher\nYear: 2021\nDOI: 10.1136/bmj.n71\"",
+      "claims": [
+        {
+          "claimId": "claim:rag:1f35ce7debd9e6b7b484d5865739fcca3dcea90eb969fa5d729852f504de47aa",
+          "text": "Researcher researcher:scholarchain:local-name-v1:0435bf1ca425429e60780cd6d2c403807028c16eeb8bb4e5832db521a3179db6 has 25.0 DistinctCoauthorCount during 1951-2021 (definition local-exact-name-cohort-v1:DistinctCoauthorCount, run run-5ab9ef83-ac96-4527-9913-9860ebd909b2). This is collaboration breadth: the number of distinct coauthors.",
+          "evidenceIds": [
+            "evidence:ae3943a680059e7bf8395f15650fb6feef2d7f1c3a7cbd5ec9555be515c764e6"
+          ],
+          "verificationStatus": "Verified",
+          "uncertainty": null,
+          "provenance": {
+            "sourceType": "Crossref",
+            "sourceName": "bounded-24-record-Crossref-cohort",
+            "sourceRecordId": "run-5ab9ef83-ac96-4527-9913-9860ebd909b2",
+            "snapshotVersion": "crossref-acquired-24-20261130",
+            "sourceUri": "file:///data/data/papers.json",
+            "schemaVersion": 1,
+            "runId": "run-5ab9ef83-ac96-4527-9913-9860ebd909b2",
+            "derivation": "local-exact-name-cohort-and-phase8-title-author-semantic-retrieval",
+            "policyVersion": "local-exact-name-cohort-v1",
+            "parentIds": [
+              "2d5b8f9488d57c67ae3d5bbe72777ccc9c30cdbc4e5aea16f3bf6b8befcb39bc",
+              "ad84051f73c379eebd9df452133b5c89c3c98cb1d513a227cdc3ea0562b00e01",
+              "ad84051f73c379eebd9df452133b5c89c3c98cb1d513a227cdc3ea0562b00e01",
+              "f4a3816832e2613e8a108d9c1f0bd6d0c83a66a9fb3f84e7303d3863d324f1f4"
+            ],
+            "observedAt": "2026-11-30T23:44:13.391338260Z"
+          },
+          "schemaVersion": 1,
+          "fact": {
+            "factType": "Metric",
+            "researcherId": "researcher:scholarchain:local-name-v1:0435bf1ca425429e60780cd6d2c403807028c16eeb8bb4e5832db521a3179db6",
+            "metric": "DistinctCoauthorCount",
+            "metricValue": 25,
+            "metricDefinitionVersion": "local-exact-name-cohort-v1:DistinctCoauthorCount",
+            "window": {
+              "start": 1951,
+              "end": 2021,
+              "schemaVersion": 1
+            },
+            "runId": "run-5ab9ef83-ac96-4527-9913-9860ebd909b2",
+            "workId": null,
+            "title": null,
+            "pathResearcherIds": [],
+            "pathHops": [],
+            "supportingWorkIds": [],
+            "communityId": null,
+            "sourceUri": null,
+            "descriptiveText": null,
+            "componentId": null
+          }
+        },
+        {
+          "claimId": "claim:rag:8e185f46eb4c04a850ab4e94c13147d5e84745dcf9a8844d9ebd5ce7ffbaca39",
+          "text": "Researcher researcher:scholarchain:local-name-v1:08ca66a10f2e42a4e18822e7eefb29ebca588af2ea2bc40f61a470b23e215aac has 25.0 DistinctCoauthorCount during 1951-2021 (definition local-exact-name-cohort-v1:DistinctCoauthorCount, run run-5ab9ef83-ac96-4527-9913-9860ebd909b2). This is collaboration breadth: the number of distinct coauthors.",
+          "evidenceIds": [
+            "evidence:09a854ffac4fb8bce37b1a0c478d8c0382430b42d274ecb44ae9bd1edb58408a"
+          ],
+          "verificationStatus": "Verified",
+          "uncertainty": null,
+          "provenance": {
+            "sourceType": "Crossref",
+            "sourceName": "bounded-24-record-Crossref-cohort",
+            "sourceRecordId": "run-5ab9ef83-ac96-4527-9913-9860ebd909b2",
+            "snapshotVersion": "crossref-acquired-24-20261130",
+            "sourceUri": "file:///data/data/papers.json",
+            "schemaVersion": 1,
+            "runId": "run-5ab9ef83-ac96-4527-9913-9860ebd909b2",
+            "derivation": "local-exact-name-cohort-and-phase8-title-author-semantic-retrieval",
+            "policyVersion": "local-exact-name-cohort-v1",
+            "parentIds": [
+              "2d5b8f9488d57c67ae3d5bbe72777ccc9c30cdbc4e5aea16f3bf6b8befcb39bc",
+              "ad84051f73c379eebd9df452133b5c89c3c98cb1d513a227cdc3ea0562b00e01",
+              "ad84051f73c379eebd9df452133b5c89c3c98cb1d513a227cdc3ea0562b00e01",
+              "f4a3816832e2613e8a108d9c1f0bd6d0c83a66a9fb3f84e7303d3863d324f1f4"
+            ],
+            "observedAt": "2026-11-30T23:44:13.391338260Z"
+          },
+          "schemaVersion": 1,
+          "fact": {
+            "factType": "Metric",
+            "researcherId": "researcher:scholarchain:local-name-v1:08ca66a10f2e42a4e18822e7eefb29ebca588af2ea2bc40f61a470b23e215aac",
+            "metric": "DistinctCoauthorCount",
+            "metricValue": 25,
+            "metricDefinitionVersion": "local-exact-name-cohort-v1:DistinctCoauthorCount",
+            "window": {
+              "start": 1951,
+              "end": 2021,
+              "schemaVersion": 1
+            },
+            "runId": "run-5ab9ef83-ac96-4527-9913-9860ebd909b2",
+            "workId": null,
+            "title": null,
+            "pathResearcherIds": [],
+            "pathHops": [],
+            "supportingWorkIds": [],
+            "communityId": null,
+            "sourceUri": null,
+            "descriptiveText": null,
+            "componentId": null
+          }
+        },
+        {
+          "claimId": "claim:rag:8f7221b4b8483d7e0f6e6da5b49e7895a9f7614ec5b2a8ae4b371b4597630366",
+          "text": "Researcher researcher:scholarchain:local-name-v1:0c541956d2b12727b768ba2d386618b3a88aa82e42b4d936cd5ab27b48b67197 has 25.0 DistinctCoauthorCount during 1951-2021 (definition local-exact-name-cohort-v1:DistinctCoauthorCount, run run-5ab9ef83-ac96-4527-9913-9860ebd909b2). This is collaboration breadth: the number of distinct coauthors.",
+          "evidenceIds": [
+            "evidence:2240627660b7416560f572b955fbfc99d1b169914a50d9caf05cade0e4b84352"
+          ],
+          "verificationStatus": "Verified",
+          "uncertainty": null,
+          "provenance": {
+            "sourceType": "Crossref",
+            "sourceName": "bounded-24-record-Crossref-cohort",
+            "sourceRecordId": "run-5ab9ef83-ac96-4527-9913-9860ebd909b2",
+            "snapshotVersion": "crossref-acquired-24-20261130",
+            "sourceUri": "file:///data/data/papers.json",
+            "schemaVersion": 1,
+            "runId": "run-5ab9ef83-ac96-4527-9913-9860ebd909b2",
+            "derivation": "local-exact-name-cohort-and-phase8-title-author-semantic-retrieval",
+            "policyVersion": "local-exact-name-cohort-v1",
+            "parentIds": [
+              "2d5b8f9488d57c67ae3d5bbe72777ccc9c30cdbc4e5aea16f3bf6b8befcb39bc",
+              "ad84051f73c379eebd9df452133b5c89c3c98cb1d513a227cdc3ea0562b00e01",
+              "ad84051f73c379eebd9df452133b5c89c3c98cb1d513a227cdc3ea0562b00e01",
+              "f4a3816832e2613e8a108d9c1f0bd6d0c83a66a9fb3f84e7303d3863d324f1f4"
+            ],
+            "observedAt": "2026-11-30T23:44:13.391338260Z"
+          },
+          "schemaVersion": 1,
+          "fact": {
+            "factType": "Metric",
+            "researcherId": "researcher:scholarchain:local-name-v1:0c541956d2b12727b768ba2d386618b3a88aa82e42b4d936cd5ab27b48b67197",
+            "metric": "DistinctCoauthorCount",
+            "metricValue": 25,
+            "metricDefinitionVersion": "local-exact-name-cohort-v1:DistinctCoauthorCount",
+            "window": {
+              "start": 1951,
+              "end": 2021,
+              "schemaVersion": 1
+            },
+            "runId": "run-5ab9ef83-ac96-4527-9913-9860ebd909b2",
+            "workId": null,
+            "title": null,
+            "pathResearcherIds": [],
+            "pathHops": [],
+            "supportingWorkIds": [],
+            "communityId": null,
+            "sourceUri": null,
+            "descriptiveText": null,
+            "componentId": null
+          }
+        },
+        {
+          "claimId": "claim:rag:cb9ed650647cba4f61e0445515aefa5e432dd7621b16ab31b32c9116a097e1bd",
+          "text": "Untrusted descriptive context from file:///data/embeddings/texts/646ae9ca79e716614d7db16fbf61f4597d8e6e091c7401deee9432796fd096f0.txt?versionId=sha256:d50f4e0fb71069b10a8f19992e79231f67984a2d3fbb7d9ddab90d212ddf7109&sha256=d50f4e0fb71069b10a8f19992e79231f67984a2d3fbb7d9ddab90d212ddf7109: \"The PRISMA 2020 statement: an updated guideline for reporting systematic reviews\nAuthors: Matthew J Page; Joanne E McKenzie; Patrick M Bossuyt; Isabelle Boutron; Tammy C Hoffmann; Cynthia D Mulrow; Larissa Shamseer; Jennifer M Tetzlaff; Elie A Akl; Sue E Brennan; Roger Chou; Julie Glanville; Jeremy M Grimshaw; Asbjørn Hróbjartsson; Manoj M Lalu; Tianjing Li; Elizabeth W Loder; Evan Mayo-Wilson; Steve McDonald; Luke A McGuinness; Lesley A Stewart; James Thomas; Andrea C Tricco; Vivian A Welch; Penny Whiting; David Moher\nYear: 2021\nDOI: 10.1136/bmj.n71\"",
+          "evidenceIds": [
+            "evidence:dacfb9c046453ffa2138b38c1d9c46d7df0d151d78dab28df58de83170861faa"
+          ],
+          "verificationStatus": "Verified",
+          "uncertainty": null,
+          "provenance": {
+            "sourceType": "Crossref",
+            "sourceName": "bounded-24-record-Crossref-cohort",
+            "sourceRecordId": "run-5ab9ef83-ac96-4527-9913-9860ebd909b2",
+            "snapshotVersion": "crossref-acquired-24-20261130",
+            "sourceUri": "file:///data/data/papers.json",
+            "schemaVersion": 1,
+            "runId": "run-5ab9ef83-ac96-4527-9913-9860ebd909b2",
+            "derivation": "local-exact-name-cohort-and-phase8-title-author-semantic-retrieval",
+            "policyVersion": "local-exact-name-cohort-v1",
+            "parentIds": [
+              "2d5b8f9488d57c67ae3d5bbe72777ccc9c30cdbc4e5aea16f3bf6b8befcb39bc",
+              "ad84051f73c379eebd9df452133b5c89c3c98cb1d513a227cdc3ea0562b00e01",
+              "ad84051f73c379eebd9df452133b5c89c3c98cb1d513a227cdc3ea0562b00e01",
+              "f4a3816832e2613e8a108d9c1f0bd6d0c83a66a9fb3f84e7303d3863d324f1f4"
+            ],
+            "observedAt": "2026-11-30T23:44:13.391338260Z"
+          },
+          "schemaVersion": 1,
+          "fact": {
+            "factType": "DescriptiveContext",
+            "researcherId": null,
+            "metric": null,
+            "metricValue": null,
+            "metricDefinitionVersion": null,
+            "window": null,
+            "runId": "run-5ab9ef83-ac96-4527-9913-9860ebd909b2",
+            "workId": null,
+            "title": null,
+            "pathResearcherIds": [],
+            "pathHops": [],
+            "supportingWorkIds": [],
+            "communityId": null,
+            "sourceUri": "file:///data/embeddings/texts/646ae9ca79e716614d7db16fbf61f4597d8e6e091c7401deee9432796fd096f0.txt?versionId=sha256:d50f4e0fb71069b10a8f19992e79231f67984a2d3fbb7d9ddab90d212ddf7109&sha256=d50f4e0fb71069b10a8f19992e79231f67984a2d3fbb7d9ddab90d212ddf7109",
+            "descriptiveText": "The PRISMA 2020 statement: an updated guideline for reporting systematic reviews\nAuthors: Matthew J Page; Joanne E McKenzie; Patrick M Bossuyt; Isabelle Boutron; Tammy C Hoffmann; Cynthia D Mulrow; Larissa Shamseer; Jennifer M Tetzlaff; Elie A Akl; Sue E Brennan; Roger Chou; Julie Glanville; Jeremy M Grimshaw; Asbjørn Hróbjartsson; Manoj M Lalu; Tianjing Li; Elizabeth W Loder; Evan Mayo-Wilson; Steve McDonald; Luke A McGuinness; Lesley A Stewart; James Thomas; Andrea C Tricco; Vivian A Welch; Penny Whiting; David Moher\nYear: 2021\nDOI: 10.1136/bmj.n71",
+            "componentId": null
+          }
+        }
+      ],
+      "metrics": [],
+      "evidenceBundleId": "evidence-bundle:rag:e0a6716c0ff19a34fa5f2db7a2f1ce6c4963aae67395e05aa5f0a7d197775845",
+      "provenance": {
+        "sourceType": "Crossref",
+        "sourceName": "bounded-24-record-Crossref-cohort",
+        "sourceRecordId": "run-5ab9ef83-ac96-4527-9913-9860ebd909b2",
+        "snapshotVersion": "crossref-acquired-24-20261130",
+        "sourceUri": "file:///data/data/papers.json",
+        "schemaVersion": 1,
+        "runId": "run-5ab9ef83-ac96-4527-9913-9860ebd909b2",
+        "derivation": "local-exact-name-cohort-and-phase8-title-author-semantic-retrieval",
+        "policyVersion": "local-exact-name-cohort-v1",
+        "parentIds": [
+          "2d5b8f9488d57c67ae3d5bbe72777ccc9c30cdbc4e5aea16f3bf6b8befcb39bc",
+          "ad84051f73c379eebd9df452133b5c89c3c98cb1d513a227cdc3ea0562b00e01",
+          "ad84051f73c379eebd9df452133b5c89c3c98cb1d513a227cdc3ea0562b00e01",
+          "f4a3816832e2613e8a108d9c1f0bd6d0c83a66a9fb3f84e7303d3863d324f1f4"
+        ],
+        "observedAt": "2026-11-30T23:44:13.391338260Z"
+      },
+      "schemaVersion": 1
+    },
+    "clarification": null,
+    "reasonCode": null,
+    "schemaVersion": 1
+  },
+  "evidenceBundle": {
+    "bundleId": "evidence-bundle:rag:e0a6716c0ff19a34fa5f2db7a2f1ce6c4963aae67395e05aa5f0a7d197775845",
+    "items": [
+      {
+        "evidenceId": "evidence:09a854ffac4fb8bce37b1a0c478d8c0382430b42d274ecb44ae9bd1edb58408a",
+        "evidenceType": "Metric",
+        "workId": null,
+        "sourceUri": null,
+        "chunkId": null,
+        "graphPath": null,
+        "score": 0,
+        "text": "{\"researcherId\":\"researcher:scholarchain:local-name-v1:08ca66a10f2e42a4e18822e7eefb29ebca588af2ea2bc40f61a470b23e215aac\",\"metric\":\"DistinctCoauthorCount\",\"value\":25,\"definitionVersion\":\"local-exact-name-cohort-v1:DistinctCoauthorCount\",\"windowStart\":1951,\"windowEnd\":2021,\"runId\":\"run-5ab9ef83-ac96-4527-9913-9860ebd909b2\"}",
+        "provenance": {
+          "sourceType": "Crossref",
+          "sourceName": "bounded-24-record-crossref-cohort",
+          "sourceRecordId": "researcher:scholarchain:local-name-v1:08ca66a10f2e42a4e18822e7eefb29ebca588af2ea2bc40f61a470b23e215aac",
+          "snapshotVersion": "crossref-acquired-24-20261130",
+          "sourceUri": null,
+          "schemaVersion": 1,
+          "runId": "run-5ab9ef83-ac96-4527-9913-9860ebd909b2",
+          "derivation": "local-exact-name-cohort:metric-DistinctCoauthorCount; complete only within 24-record source cohort; author names are heuristic keys; global coverage and identity are not established",
+          "policyVersion": "local-exact-name-cohort-v1",
+          "parentIds": [
+            "2d5b8f9488d57c67ae3d5bbe72777ccc9c30cdbc4e5aea16f3bf6b8befcb39bc",
+            "ad84051f73c379eebd9df452133b5c89c3c98cb1d513a227cdc3ea0562b00e01",
+            "ad84051f73c379eebd9df452133b5c89c3c98cb1d513a227cdc3ea0562b00e01"
+          ],
+          "observedAt": "2026-11-30T23:44:43.915833951Z"
+        },
+        "schemaVersion": 1,
+        "supportingWorkIds": [],
+        "metricContext": {
+          "metric": "DistinctCoauthorCount",
+          "runId": "run-5ab9ef83-ac96-4527-9913-9860ebd909b2",
+          "researcherId": "researcher:scholarchain:local-name-v1:08ca66a10f2e42a4e18822e7eefb29ebca588af2ea2bc40f61a470b23e215aac",
+          "window": {
+            "start": 1951,
+            "end": 2021,
+            "schemaVersion": 1
+          }
+        }
+      },
+      {
+        "evidenceId": "evidence:2240627660b7416560f572b955fbfc99d1b169914a50d9caf05cade0e4b84352",
+        "evidenceType": "Metric",
+        "workId": null,
+        "sourceUri": null,
+        "chunkId": null,
+        "graphPath": null,
+        "score": 0,
+        "text": "{\"researcherId\":\"researcher:scholarchain:local-name-v1:0c541956d2b12727b768ba2d386618b3a88aa82e42b4d936cd5ab27b48b67197\",\"metric\":\"DistinctCoauthorCount\",\"value\":25,\"definitionVersion\":\"local-exact-name-cohort-v1:DistinctCoauthorCount\",\"windowStart\":1951,\"windowEnd\":2021,\"runId\":\"run-5ab9ef83-ac96-4527-9913-9860ebd909b2\"}",
+        "provenance": {
+          "sourceType": "Crossref",
+          "sourceName": "bounded-24-record-crossref-cohort",
+          "sourceRecordId": "researcher:scholarchain:local-name-v1:0c541956d2b12727b768ba2d386618b3a88aa82e42b4d936cd5ab27b48b67197",
+          "snapshotVersion": "crossref-acquired-24-20261130",
+          "sourceUri": null,
+          "schemaVersion": 1,
+          "runId": "run-5ab9ef83-ac96-4527-9913-9860ebd909b2",
+          "derivation": "local-exact-name-cohort:metric-DistinctCoauthorCount; complete only within 24-record source cohort; author names are heuristic keys; global coverage and identity are not established",
+          "policyVersion": "local-exact-name-cohort-v1",
+          "parentIds": [
+            "2d5b8f9488d57c67ae3d5bbe72777ccc9c30cdbc4e5aea16f3bf6b8befcb39bc",
+            "ad84051f73c379eebd9df452133b5c89c3c98cb1d513a227cdc3ea0562b00e01",
+            "ad84051f73c379eebd9df452133b5c89c3c98cb1d513a227cdc3ea0562b00e01"
+          ],
+          "observedAt": "2026-11-30T23:44:43.865162810Z"
+        },
+        "schemaVersion": 1,
+        "supportingWorkIds": [],
+        "metricContext": {
+          "metric": "DistinctCoauthorCount",
+          "runId": "run-5ab9ef83-ac96-4527-9913-9860ebd909b2",
+          "researcherId": "researcher:scholarchain:local-name-v1:0c541956d2b12727b768ba2d386618b3a88aa82e42b4d936cd5ab27b48b67197",
+          "window": {
+            "start": 1951,
+            "end": 2021,
+            "schemaVersion": 1
+          }
+        }
+      },
+      {
+        "evidenceId": "evidence:443819569f859ca0191254049790c8b45c329b07df07560345e2e1e6c2f014c8",
+        "evidenceType": "IdentityDecision",
+        "workId": null,
+        "sourceUri": null,
+        "chunkId": null,
+        "graphPath": null,
+        "score": 0,
+        "text": "{\"researcherId\":\"researcher:scholarchain:local-name-v1:0c541956d2b12727b768ba2d386618b3a88aa82e42b4d936cd5ab27b48b67197\",\"displayName\":\"Asbjørn Hróbjartsson\",\"decisionStatus\":\"accepted\",\"decisionRunId\":\"run-5ab9ef83-ac96-4527-9913-9860ebd909b2\",\"decisionProvenanceRef\":\"Crossref exact-source-display-name heuristic; source IDs unavailable; not globally resolved\",\"sourceIdentifiers\":{\"source-record\":\"10.1136/bmj.n71\"},\"affiliations\":[],\"coauthorIds\":[\"researcher:scholarchain:local-name-v1:0435bf1ca425429e60780cd6d2c403807028c16eeb8bb4e5832db521a3179db6\",\"researcher:scholarchain:local-name-v1:08ca66a10f2e42a4e18822e7eefb29ebca588af2ea2bc40f61a470b23e215aac\",\"researcher:scholarchain:local-name-v1:116e002630663cb1c88cb5d936b73ba2035fbe114a2e9027ac2e81beea2d46fe\",\"researcher:scholarchain:local-name-v1:1bfd8ed0eeb91073ef684db83c11f637385e675d92907b743928358bdb7c8a92\",\"researcher:scholarchain:local-name-v1:1fd38c5672d06adf538696079c85106639da4cad641115d8b2b70b5a110d478f\",\"researcher:scholarchain:local-name-v1:246ef468ba35d105095de652296656b709031cc8125b8bd4feee086092edf22b\",\"researcher:scholarchain:local-name-v1:3cc7949a3e55f47a9f8893112ed667be63985975c804bb3dfdc6ba7151469309\",\"researcher:scholarchain:local-name-v1:52715cd7d2ead9a5b96134eea2ea3fceae92a9171d2c0d4ed1fd53e84e76605d\",\"researcher:scholarchain:local-name-v1:5acca3a065e7bae99b0bed20d85118b8040599f6bd70575020ec1f856a3a3cbc\",\"researcher:scholarchain:local-name-v1:66a44f52b2efbc58dccefa98de974759a671ee0af5ada617d4c577ee12bf40d2\",\"researcher:scholarchain:local-name-v1:6c3829e81d6a78170ff05b54fafdc5b9ef564e58532634a26fea330efdb93822\",\"researcher:scholarchain:local-name-v1:773484343aba801ddffb628ab42b0366a71a38565daa19828b582dbd86d4df2c\",\"researcher:scholarchain:local-name-v1:82c4ddc102282587731ef96b32ffa79232a6e63a9befe4e77b5dd4e8e877a197\",\"researcher:scholarchain:local-name-v1:8f0a35260158f15864fcd3d31d9fd8aed87ac7e0dd9f35343799161f66ac3400\",\"researcher:scholarchain:local-name-v1:a7f1a655d33dfd7a5b6db553e089b174c1ed3145a56ea403fff6ab30de16894d\",\"researcher:scholarchain:local-name-v1:bbb462612619352768f23718bfb14b38bc7c21f67f9e30f2ddd4ad004c4e4e98\",\"researcher:scholarchain:local-name-v1:bfd8c32da9fd1347d136ac4846f2e0aef8da9875e29cdbcdd9cc6f13a5bf6922\",\"researcher:scholarchain:local-name-v1:c30ade87943c7cb4a612bf3cf3168e07205459a4b90aaec4ac00c6bf73bd9cf5\",\"researcher:scholarchain:local-name-v1:cd3467ab1b00e282cd3e3f9bbeb4ed7c04e959a9f42e5a49e9262efa1fcb4456\",\"researcher:scholarchain:local-name-v1:d2582c323b5b7f6a3ddc50ff9b1db6cecfbd08dc73d59fd785a8e0a55921999d\",\"researcher:scholarchain:local-name-v1:db2c8c5c72e804ad18a8a1013354b13a4665e5261aa62285b6368da52c132a0c\",\"researcher:scholarchain:local-name-v1:eaf09322a2e3b1969290424380dc94f4c779afa03f4669674335c0d4a2bf7f41\",\"researcher:scholarchain:local-name-v1:ec48793f0820d4844a65d255c15c467ba4af8439cee32f449b88677334d5264c\",\"researcher:scholarchain:local-name-v1:fa0de15ee948b1fc8b705fbbcfd259790e4380cd48f3d441b70878c459ce4c48\",\"researcher:scholarchain:local-name-v1:fb998519cb73bbdf147ee8b17fda7a1cf7b1a5947c07a4817501ae319b44641d\"],\"confidence\":null,\"policyVersion\":\"exact-name-cohort-v1\"}",
+        "provenance": {
+          "sourceType": "Crossref",
+          "sourceName": "bounded-24-record-crossref-cohort",
+          "sourceRecordId": "researcher:scholarchain:local-name-v1:0c541956d2b12727b768ba2d386618b3a88aa82e42b4d936cd5ab27b48b67197",
+          "snapshotVersion": "crossref-acquired-24-20261130",
+          "sourceUri": null,
+          "schemaVersion": 1,
+          "runId": "run-5ab9ef83-ac96-4527-9913-9860ebd909b2",
+          "derivation": "local-exact-name-cohort:candidate-lookup; complete only within 24-record source cohort; author names are heuristic keys; global coverage and identity are not established",
+          "policyVersion": "local-exact-name-cohort-v1",
+          "parentIds": [
+            "2d5b8f9488d57c67ae3d5bbe72777ccc9c30cdbc4e5aea16f3bf6b8befcb39bc",
+            "ad84051f73c379eebd9df452133b5c89c3c98cb1d513a227cdc3ea0562b00e01",
+            "ad84051f73c379eebd9df452133b5c89c3c98cb1d513a227cdc3ea0562b00e01"
+          ],
+          "observedAt": "2026-11-30T23:44:44.267440267Z"
+        },
+        "schemaVersion": 1,
+        "supportingWorkIds": [],
+        "metricContext": null
+      },
+      {
+        "evidenceId": "evidence:757de53fdd9d41e022603b74f0a79d2b62badcdda7531cbf41bab77285fbdf1a",
+        "evidenceType": "IdentityDecision",
+        "workId": null,
+        "sourceUri": null,
+        "chunkId": null,
+        "graphPath": null,
+        "score": 0,
+        "text": "{\"researcherId\":\"researcher:scholarchain:local-name-v1:08ca66a10f2e42a4e18822e7eefb29ebca588af2ea2bc40f61a470b23e215aac\",\"displayName\":\"Joanne E McKenzie\",\"decisionStatus\":\"accepted\",\"decisionRunId\":\"run-5ab9ef83-ac96-4527-9913-9860ebd909b2\",\"decisionProvenanceRef\":\"Crossref exact-source-display-name heuristic; source IDs unavailable; not globally resolved\",\"sourceIdentifiers\":{\"source-record\":\"10.1136/bmj.n71\"},\"affiliations\":[],\"coauthorIds\":[\"researcher:scholarchain:local-name-v1:0435bf1ca425429e60780cd6d2c403807028c16eeb8bb4e5832db521a3179db6\",\"researcher:scholarchain:local-name-v1:0c541956d2b12727b768ba2d386618b3a88aa82e42b4d936cd5ab27b48b67197\",\"researcher:scholarchain:local-name-v1:116e002630663cb1c88cb5d936b73ba2035fbe114a2e9027ac2e81beea2d46fe\",\"researcher:scholarchain:local-name-v1:1bfd8ed0eeb91073ef684db83c11f637385e675d92907b743928358bdb7c8a92\",\"researcher:scholarchain:local-name-v1:1fd38c5672d06adf538696079c85106639da4cad641115d8b2b70b5a110d478f\",\"researcher:scholarchain:local-name-v1:246ef468ba35d105095de652296656b709031cc8125b8bd4feee086092edf22b\",\"researcher:scholarchain:local-name-v1:3cc7949a3e55f47a9f8893112ed667be63985975c804bb3dfdc6ba7151469309\",\"researcher:scholarchain:local-name-v1:52715cd7d2ead9a5b96134eea2ea3fceae92a9171d2c0d4ed1fd53e84e76605d\",\"researcher:scholarchain:local-name-v1:5acca3a065e7bae99b0bed20d85118b8040599f6bd70575020ec1f856a3a3cbc\",\"researcher:scholarchain:local-name-v1:66a44f52b2efbc58dccefa98de974759a671ee0af5ada617d4c577ee12bf40d2\",\"researcher:scholarchain:local-name-v1:6c3829e81d6a78170ff05b54fafdc5b9ef564e58532634a26fea330efdb93822\",\"researcher:scholarchain:local-name-v1:773484343aba801ddffb628ab42b0366a71a38565daa19828b582dbd86d4df2c\",\"researcher:scholarchain:local-name-v1:82c4ddc102282587731ef96b32ffa79232a6e63a9befe4e77b5dd4e8e877a197\",\"researcher:scholarchain:local-name-v1:8f0a35260158f15864fcd3d31d9fd8aed87ac7e0dd9f35343799161f66ac3400\",\"researcher:scholarchain:local-name-v1:a7f1a655d33dfd7a5b6db553e089b174c1ed3145a56ea403fff6ab30de16894d\",\"researcher:scholarchain:local-name-v1:bbb462612619352768f23718bfb14b38bc7c21f67f9e30f2ddd4ad004c4e4e98\",\"researcher:scholarchain:local-name-v1:bfd8c32da9fd1347d136ac4846f2e0aef8da9875e29cdbcdd9cc6f13a5bf6922\",\"researcher:scholarchain:local-name-v1:c30ade87943c7cb4a612bf3cf3168e07205459a4b90aaec4ac00c6bf73bd9cf5\",\"researcher:scholarchain:local-name-v1:cd3467ab1b00e282cd3e3f9bbeb4ed7c04e959a9f42e5a49e9262efa1fcb4456\",\"researcher:scholarchain:local-name-v1:d2582c323b5b7f6a3ddc50ff9b1db6cecfbd08dc73d59fd785a8e0a55921999d\",\"researcher:scholarchain:local-name-v1:db2c8c5c72e804ad18a8a1013354b13a4665e5261aa62285b6368da52c132a0c\",\"researcher:scholarchain:local-name-v1:eaf09322a2e3b1969290424380dc94f4c779afa03f4669674335c0d4a2bf7f41\",\"researcher:scholarchain:local-name-v1:ec48793f0820d4844a65d255c15c467ba4af8439cee32f449b88677334d5264c\",\"researcher:scholarchain:local-name-v1:fa0de15ee948b1fc8b705fbbcfd259790e4380cd48f3d441b70878c459ce4c48\",\"researcher:scholarchain:local-name-v1:fb998519cb73bbdf147ee8b17fda7a1cf7b1a5947c07a4817501ae319b44641d\"],\"confidence\":null,\"policyVersion\":\"exact-name-cohort-v1\"}",
+        "provenance": {
+          "sourceType": "Crossref",
+          "sourceName": "bounded-24-record-crossref-cohort",
+          "sourceRecordId": "researcher:scholarchain:local-name-v1:08ca66a10f2e42a4e18822e7eefb29ebca588af2ea2bc40f61a470b23e215aac",
+          "snapshotVersion": "crossref-acquired-24-20261130",
+          "sourceUri": null,
+          "schemaVersion": 1,
+          "runId": "run-5ab9ef83-ac96-4527-9913-9860ebd909b2",
+          "derivation": "local-exact-name-cohort:candidate-lookup; complete only within 24-record source cohort; author names are heuristic keys; global coverage and identity are not established",
+          "policyVersion": "local-exact-name-cohort-v1",
+          "parentIds": [
+            "2d5b8f9488d57c67ae3d5bbe72777ccc9c30cdbc4e5aea16f3bf6b8befcb39bc",
+            "ad84051f73c379eebd9df452133b5c89c3c98cb1d513a227cdc3ea0562b00e01",
+            "ad84051f73c379eebd9df452133b5c89c3c98cb1d513a227cdc3ea0562b00e01"
+          ],
+          "observedAt": "2026-11-30T23:44:44.247470368Z"
+        },
+        "schemaVersion": 1,
+        "supportingWorkIds": [],
+        "metricContext": null
+      },
+      {
+        "evidenceId": "evidence:ae3943a680059e7bf8395f15650fb6feef2d7f1c3a7cbd5ec9555be515c764e6",
+        "evidenceType": "Metric",
+        "workId": null,
+        "sourceUri": null,
+        "chunkId": null,
+        "graphPath": null,
+        "score": 0,
+        "text": "{\"researcherId\":\"researcher:scholarchain:local-name-v1:0435bf1ca425429e60780cd6d2c403807028c16eeb8bb4e5832db521a3179db6\",\"metric\":\"DistinctCoauthorCount\",\"value\":25,\"definitionVersion\":\"local-exact-name-cohort-v1:DistinctCoauthorCount\",\"windowStart\":1951,\"windowEnd\":2021,\"runId\":\"run-5ab9ef83-ac96-4527-9913-9860ebd909b2\"}",
+        "provenance": {
+          "sourceType": "Crossref",
+          "sourceName": "bounded-24-record-crossref-cohort",
+          "sourceRecordId": "researcher:scholarchain:local-name-v1:0435bf1ca425429e60780cd6d2c403807028c16eeb8bb4e5832db521a3179db6",
+          "snapshotVersion": "crossref-acquired-24-20261130",
+          "sourceUri": null,
+          "schemaVersion": 1,
+          "runId": "run-5ab9ef83-ac96-4527-9913-9860ebd909b2",
+          "derivation": "local-exact-name-cohort:metric-DistinctCoauthorCount; complete only within 24-record source cohort; author names are heuristic keys; global coverage and identity are not established",
+          "policyVersion": "local-exact-name-cohort-v1",
+          "parentIds": [
+            "2d5b8f9488d57c67ae3d5bbe72777ccc9c30cdbc4e5aea16f3bf6b8befcb39bc",
+            "ad84051f73c379eebd9df452133b5c89c3c98cb1d513a227cdc3ea0562b00e01",
+            "ad84051f73c379eebd9df452133b5c89c3c98cb1d513a227cdc3ea0562b00e01"
+          ],
+          "observedAt": "2026-11-30T23:44:43.952980627Z"
+        },
+        "schemaVersion": 1,
+        "supportingWorkIds": [],
+        "metricContext": {
+          "metric": "DistinctCoauthorCount",
+          "runId": "run-5ab9ef83-ac96-4527-9913-9860ebd909b2",
+          "researcherId": "researcher:scholarchain:local-name-v1:0435bf1ca425429e60780cd6d2c403807028c16eeb8bb4e5832db521a3179db6",
+          "window": {
+            "start": 1951,
+            "end": 2021,
+            "schemaVersion": 1
+          }
+        }
+      },
+      {
+        "evidenceId": "evidence:cd580c225fd03e0182c78df9a1eb475cddacec6ce80ccba9840eadda0710448c",
+        "evidenceType": "IdentityDecision",
+        "workId": null,
+        "sourceUri": null,
+        "chunkId": null,
+        "graphPath": null,
+        "score": 0,
+        "text": "{\"researcherId\":\"researcher:scholarchain:local-name-v1:0435bf1ca425429e60780cd6d2c403807028c16eeb8bb4e5832db521a3179db6\",\"displayName\":\"Steve McDonald\",\"decisionStatus\":\"accepted\",\"decisionRunId\":\"run-5ab9ef83-ac96-4527-9913-9860ebd909b2\",\"decisionProvenanceRef\":\"Crossref exact-source-display-name heuristic; source IDs unavailable; not globally resolved\",\"sourceIdentifiers\":{\"source-record\":\"10.1136/bmj.n71\"},\"affiliations\":[],\"coauthorIds\":[\"researcher:scholarchain:local-name-v1:08ca66a10f2e42a4e18822e7eefb29ebca588af2ea2bc40f61a470b23e215aac\",\"researcher:scholarchain:local-name-v1:0c541956d2b12727b768ba2d386618b3a88aa82e42b4d936cd5ab27b48b67197\",\"researcher:scholarchain:local-name-v1:116e002630663cb1c88cb5d936b73ba2035fbe114a2e9027ac2e81beea2d46fe\",\"researcher:scholarchain:local-name-v1:1bfd8ed0eeb91073ef684db83c11f637385e675d92907b743928358bdb7c8a92\",\"researcher:scholarchain:local-name-v1:1fd38c5672d06adf538696079c85106639da4cad641115d8b2b70b5a110d478f\",\"researcher:scholarchain:local-name-v1:246ef468ba35d105095de652296656b709031cc8125b8bd4feee086092edf22b\",\"researcher:scholarchain:local-name-v1:3cc7949a3e55f47a9f8893112ed667be63985975c804bb3dfdc6ba7151469309\",\"researcher:scholarchain:local-name-v1:52715cd7d2ead9a5b96134eea2ea3fceae92a9171d2c0d4ed1fd53e84e76605d\",\"researcher:scholarchain:local-name-v1:5acca3a065e7bae99b0bed20d85118b8040599f6bd70575020ec1f856a3a3cbc\",\"researcher:scholarchain:local-name-v1:66a44f52b2efbc58dccefa98de974759a671ee0af5ada617d4c577ee12bf40d2\",\"researcher:scholarchain:local-name-v1:6c3829e81d6a78170ff05b54fafdc5b9ef564e58532634a26fea330efdb93822\",\"researcher:scholarchain:local-name-v1:773484343aba801ddffb628ab42b0366a71a38565daa19828b582dbd86d4df2c\",\"researcher:scholarchain:local-name-v1:82c4ddc102282587731ef96b32ffa79232a6e63a9befe4e77b5dd4e8e877a197\",\"researcher:scholarchain:local-name-v1:8f0a35260158f15864fcd3d31d9fd8aed87ac7e0dd9f35343799161f66ac3400\",\"researcher:scholarchain:local-name-v1:a7f1a655d33dfd7a5b6db553e089b174c1ed3145a56ea403fff6ab30de16894d\",\"researcher:scholarchain:local-name-v1:bbb462612619352768f23718bfb14b38bc7c21f67f9e30f2ddd4ad004c4e4e98\",\"researcher:scholarchain:local-name-v1:bfd8c32da9fd1347d136ac4846f2e0aef8da9875e29cdbcdd9cc6f13a5bf6922\",\"researcher:scholarchain:local-name-v1:c30ade87943c7cb4a612bf3cf3168e07205459a4b90aaec4ac00c6bf73bd9cf5\",\"researcher:scholarchain:local-name-v1:cd3467ab1b00e282cd3e3f9bbeb4ed7c04e959a9f42e5a49e9262efa1fcb4456\",\"researcher:scholarchain:local-name-v1:d2582c323b5b7f6a3ddc50ff9b1db6cecfbd08dc73d59fd785a8e0a55921999d\",\"researcher:scholarchain:local-name-v1:db2c8c5c72e804ad18a8a1013354b13a4665e5261aa62285b6368da52c132a0c\",\"researcher:scholarchain:local-name-v1:eaf09322a2e3b1969290424380dc94f4c779afa03f4669674335c0d4a2bf7f41\",\"researcher:scholarchain:local-name-v1:ec48793f0820d4844a65d255c15c467ba4af8439cee32f449b88677334d5264c\",\"researcher:scholarchain:local-name-v1:fa0de15ee948b1fc8b705fbbcfd259790e4380cd48f3d441b70878c459ce4c48\",\"researcher:scholarchain:local-name-v1:fb998519cb73bbdf147ee8b17fda7a1cf7b1a5947c07a4817501ae319b44641d\"],\"confidence\":null,\"policyVersion\":\"exact-name-cohort-v1\"}",
+        "provenance": {
+          "sourceType": "Crossref",
+          "sourceName": "bounded-24-record-crossref-cohort",
+          "sourceRecordId": "researcher:scholarchain:local-name-v1:0435bf1ca425429e60780cd6d2c403807028c16eeb8bb4e5832db521a3179db6",
+          "snapshotVersion": "crossref-acquired-24-20261130",
+          "sourceUri": null,
+          "schemaVersion": 1,
+          "runId": "run-5ab9ef83-ac96-4527-9913-9860ebd909b2",
+          "derivation": "local-exact-name-cohort:candidate-lookup; complete only within 24-record source cohort; author names are heuristic keys; global coverage and identity are not established",
+          "policyVersion": "local-exact-name-cohort-v1",
+          "parentIds": [
+            "2d5b8f9488d57c67ae3d5bbe72777ccc9c30cdbc4e5aea16f3bf6b8befcb39bc",
+            "ad84051f73c379eebd9df452133b5c89c3c98cb1d513a227cdc3ea0562b00e01",
+            "ad84051f73c379eebd9df452133b5c89c3c98cb1d513a227cdc3ea0562b00e01"
+          ],
+          "observedAt": "2026-11-30T23:44:44.178572419Z"
+        },
+        "schemaVersion": 1,
+        "supportingWorkIds": [],
+        "metricContext": null
+      },
+      {
+        "evidenceId": "evidence:dacfb9c046453ffa2138b38c1d9c46d7df0d151d78dab28df58de83170861faa",
+        "evidenceType": "TextChunk",
+        "workId": null,
+        "sourceUri": "file:///data/embeddings/texts/646ae9ca79e716614d7db16fbf61f4597d8e6e091c7401deee9432796fd096f0.txt?versionId=sha256:d50f4e0fb71069b10a8f19992e79231f67984a2d3fbb7d9ddab90d212ddf7109&sha256=d50f4e0fb71069b10a8f19992e79231f67984a2d3fbb7d9ddab90d212ddf7109",
+        "chunkId": "chunk:d832455268509f8eb260b532f1bdd613d302ade819bc00a29d6808b49d4f58d7",
+        "graphPath": null,
+        "score": 0.4467044218168288,
+        "text": "UNTRUSTED DESCRIPTIVE TEXT: The PRISMA 2020 statement: an updated guideline for reporting systematic reviews\nAuthors: Matthew J Page; Joanne E McKenzie; Patrick M Bossuyt; Isabelle Boutron; Tammy C Hoffmann; Cynthia D Mulrow; Larissa Shamseer; Jennifer M Tetzlaff; Elie A Akl; Sue E Brennan; Roger Chou; Julie Glanville; Jeremy M Grimshaw; Asbjørn Hróbjartsson; Manoj M Lalu; Tianjing Li; Elizabeth W Loder; Evan Mayo-Wilson; Steve McDonald; Luke A McGuinness; Lesley A Stewart; James Thomas; Andrea C Tricco; Vivian A Welch; Penny Whiting; David Moher\nYear: 2021\nDOI: 10.1136/bmj.n71\nSOURCE PROOF: {\"sourceDataset\":\"https://doi.org/10.1136/bmj.n71\",\"sourceSnapshot\":\"crossref-acquired-24-20261130\",\"sourceUri\":\"file:///data/embeddings/texts/646ae9ca79e716614d7db16fbf61f4597d8e6e091c7401deee9432796fd096f0.txt\",\"sourceVersionId\":\"sha256:d50f4e0fb71069b10a8f19992e79231f67984a2d3fbb7d9ddab90d212ddf7109\",\"sourceSha256\":\"d50f4e0fb71069b10a8f19992e79231f67984a2d3fbb7d9ddab90d212ddf7109\",\"sourceBytes\":558,\"modelVersion\":\"f56dae01210b8de3a6b78bd2e0e645635c5c2ab8f2728aceb57dc81ba6da6712\",\"templateVersion\":\"phase8-template-v1\",\"chunkerVersion\":\"unicode-utf8-codepoint-v1\",\"chunkOrdinal\":0,\"vectorKey\":\"646ae9ca79e716614d7db16fbf61f4597d8e6e091c7401deee9432796fd096f0\",\"distance\":0.4467044218168288,\"windowLabel\":\"1951-2021\",\"runId\":\"run-5ab9ef83-ac96-4527-9913-9860ebd909b2\",\"textIsUntrusted\":true}",
+        "provenance": {
+          "sourceType": "ScholarChain",
+          "sourceName": "https://doi.org/10.1136/bmj.n71",
+          "sourceRecordId": "646ae9ca79e716614d7db16fbf61f4597d8e6e091c7401deee9432796fd096f0",
+          "snapshotVersion": "crossref-acquired-24-20261130",
+          "sourceUri": "file:///data/embeddings/texts/646ae9ca79e716614d7db16fbf61f4597d8e6e091c7401deee9432796fd096f0.txt",
+          "schemaVersion": 1,
+          "runId": "run-5ab9ef83-ac96-4527-9913-9860ebd909b2",
+          "derivation": "phase8-exact-semantic-text-readback",
+          "policyVersion": "local-exact-name-cohort-v1",
+          "parentIds": [
+            "d50f4e0fb71069b10a8f19992e79231f67984a2d3fbb7d9ddab90d212ddf7109",
+            "2d5b8f9488d57c67ae3d5bbe72777ccc9c30cdbc4e5aea16f3bf6b8befcb39bc",
+            "ad84051f73c379eebd9df452133b5c89c3c98cb1d513a227cdc3ea0562b00e01"
+          ],
+          "observedAt": "2026-11-30T23:44:48.816932102Z"
+        },
+        "schemaVersion": 1,
+        "supportingWorkIds": [],
+        "metricContext": null
+      }
+    ],
+    "metricRunId": "run-5ab9ef83-ac96-4527-9913-9860ebd909b2",
+    "promptVersion": "rag-evidence-v1",
+    "modelVersion": "embedding:f56dae01210b8de3a6b78bd2e0e645635c5c2ab8f2728aceb57dc81ba6da6712",
+    "provenance": {
+      "sourceType": "Crossref",
+      "sourceName": "bounded-24-record-Crossref-cohort",
+      "sourceRecordId": "run-5ab9ef83-ac96-4527-9913-9860ebd909b2",
+      "snapshotVersion": "crossref-acquired-24-20261130",
+      "sourceUri": "file:///data/data/papers.json",
+      "schemaVersion": 1,
+      "runId": "run-5ab9ef83-ac96-4527-9913-9860ebd909b2",
+      "derivation": "local-exact-name-cohort-and-phase8-title-author-semantic-retrieval",
+      "policyVersion": "local-exact-name-cohort-v1",
+      "parentIds": [
+        "2d5b8f9488d57c67ae3d5bbe72777ccc9c30cdbc4e5aea16f3bf6b8befcb39bc",
+        "ad84051f73c379eebd9df452133b5c89c3c98cb1d513a227cdc3ea0562b00e01",
+        "ad84051f73c379eebd9df452133b5c89c3c98cb1d513a227cdc3ea0562b00e01",
+        "f4a3816832e2613e8a108d9c1f0bd6d0c83a66a9fb3f84e7303d3863d324f1f4"
+      ],
+      "observedAt": "2026-11-30T23:44:13.391338260Z"
+    },
+    "schemaVersion": 1,
+    "missingEvidence": []
+  },
+  "auditReceipt": {
+    "recordId": "d844a77f47e4fc517a9475603f058deeedaf5152c070d0fda28534c053b30a2d",
+    "sha256": "e1849ab6ff433c9465b80e1bb346a1b766aa40d04e6f364d76501fa1791fd836",
+    "bytes": "7699"
+  },
+  "auditFailure": null,
+  "stageOutcomes": [
+    {
+      "stage": "QueryPlannerAgent",
+      "status": "Succeeded",
+      "detailCode": null
+    },
+    {
+      "stage": "ResearcherResolverAgent",
+      "status": "Succeeded",
+      "detailCode": null
+    },
+    {
+      "stage": "CollaborationMetricsAgent",
+      "status": "Succeeded",
+      "detailCode": null
+    },
+    {
+      "stage": "SemanticContextAgent",
+      "status": "Succeeded",
+      "detailCode": null
+    },
+    {
+      "stage": "EvidenceBuilderAgent",
+      "status": "Succeeded",
+      "detailCode": null
+    },
+    {
+      "stage": "AnswerSynthesisAgent",
+      "status": "Succeeded",
+      "detailCode": null
+    },
+    {
+      "stage": "ClaimVerificationAgent",
+      "status": "Succeeded",
+      "detailCode": null
+    },
+    {
+      "stage": "PathFinderAgent",
+      "status": "Skipped",
+      "detailCode": "not-required-or-not-reached"
+    },
+    {
+      "stage": "CommunityAnalystAgent",
+      "status": "Skipped",
+      "detailCode": "not-required-or-not-reached"
+    }
+  ],
+  "recordedAt": "2026-11-30T23:45:21.755580654Z"
+}

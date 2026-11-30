@@ -1,0 +1,39 @@
+{
+  "schema": "scholarchain.public-positive-case-artifacts.v1",
+  "case": "crossref-positive-08",
+  "scope": "One local positive case over 24 acquired Crossref DOI records; not a full-dataset result.",
+  "queryId": "query:local:fe428d2e9ff1871fbc6b921cc4807bcab35c0cc5315be6f04f510559425e1c95",
+  "runId": "run-5ab9ef83-ac96-4527-9913-9860ebd909b2",
+  "sourceHash": "2d5b8f9488d57c67ae3d5bbe72777ccc9c30cdbc4e5aea16f3bf6b8befcb39bc",
+  "papersSha256": "2d5b8f9488d57c67ae3d5bbe72777ccc9c30cdbc4e5aea16f3bf6b8befcb39bc",
+  "artifactFiles": {
+    "request.json": {
+      "sha256": "6abcff680fa505278d43122f9e69df9c7ac54498cc132120c1a2daeda9b7a0c9",
+      "bytes": 150
+    },
+    "response.json": {
+      "sha256": "35ca526f5110dffbc1678f3d16a6742459627fbb6a678e79a3c9f8ebaec0d0ec",
+      "bytes": 42863
+    },
+    "receipt.json": {
+      "sha256": "45ec48d865430cf710847a2dd5fbe5e80bdde8ee136920014f5dff3c5eb19cc7",
+      "bytes": 181
+    },
+    "evidence-readback.json": {
+      "sha256": "35ca526f5110dffbc1678f3d16a6742459627fbb6a678e79a3c9f8ebaec0d0ec",
+      "bytes": 42863
+    },
+    "validation.json": {
+      "sha256": "a12825dc4b019b6f13ab9ab076090ae1c3f7c3680aa90c1bb4f162b99e0d1814",
+      "bytes": 5133
+    },
+    "model-calls-public.json": {
+      "sha256": "09580f153d93b35525e76755bc396a8a83c55719b686d6722f51425fe0192504",
+      "bytes": 2172
+    },
+    "README.md": {
+      "sha256": "a8b383de2f4760f2657637e4126ac820e0207db6079338af74badb06d98467e5",
+      "bytes": 2355
+    }
+  }
+}

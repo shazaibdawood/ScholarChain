@@ -1,0 +1,140 @@
+{
+  "schema": "scholarchain.local-positive-query-validation.v1",
+  "status": "PASS_POSITIVE_CASE",
+  "scope": "one bounded 24-record Crossref local query; exact source-name cohort only",
+  "checks": {
+    "responseReceiptShaAndSizeMatch": true,
+    "inputShaAndCountMatchResponse": true,
+    "answeredWithFourVerifiedGroundedClaims": true,
+    "threeTypedMetricsMatchIndependentRecords": true,
+    "largestTeamReferenceMatchesInput": true,
+    "verifiedSemanticContextClaim": true,
+    "sevenRequiredStagesSucceeded": true,
+    "semanticTextEvidenceMatchesSourceDoiAndReadback": true,
+    "semanticIndexHashMatchesLoadedIndex": true,
+    "auditReceiptPresent": true,
+    "auditReadbackMatchesReceipt": true,
+    "twoActualOllamaModelCallsBoundByTraceHashesAndTokens": true,
+    "synthesisAliasMapAndSelectionBindToClaims": true,
+    "readOnlyEvidenceGetExactlyMatchesPersistedResponse": true
+  },
+  "metricFacts": [
+    {
+      "name": "Steve McDonald",
+      "metric": "DistinctCoauthorCount",
+      "observed": 25,
+      "expectedFromInput": 25,
+      "verificationStatus": "Verified",
+      "evidenceIdsResolve": true
+    },
+    {
+      "name": "Joanne E McKenzie",
+      "metric": "DistinctCoauthorCount",
+      "observed": 25,
+      "expectedFromInput": 25,
+      "verificationStatus": "Verified",
+      "evidenceIdsResolve": true
+    },
+    {
+      "name": "Asbj\u00f8rn Hr\u00f3bjartsson",
+      "metric": "DistinctCoauthorCount",
+      "observed": 25,
+      "expectedFromInput": 25,
+      "verificationStatus": "Verified",
+      "evidenceIdsResolve": true
+    }
+  ],
+  "modelCalls": [
+    {
+      "stage": "query-planner",
+      "provider": "ollama-local",
+      "requestedModelId": "llama3.2:1b",
+      "servedModelId": "llama3.2:1b",
+      "elapsedMillis": "25636",
+      "tokenUsage": {
+        "inputTokens": 330,
+        "outputTokens": 76
+      },
+      "httpStatus": 200,
+      "traceSha256": "d93fe598739d681061307ecd078860b4f56dd3552501204ac49a5244344bd66f",
+      "responseSha256": "cef725921a8e2a349136bd7b7162a69d2764b03f6ae3ac1bb65931330d849517",
+      "responseBodyHashMatches": true
+    },
+    {
+      "stage": "answer-synthesis",
+      "provider": "ollama-local",
+      "requestedModelId": "llama3.2:1b",
+      "servedModelId": "llama3.2:1b",
+      "elapsedMillis": "30230",
+      "tokenUsage": {
+        "inputTokens": 862,
+        "outputTokens": 25
+      },
+      "httpStatus": 200,
+      "traceSha256": "d533cf0c590bcdae0b32cd72088592665b0e78639765c8875a43624468c089ee",
+      "responseSha256": "d2c166813b8a427c8a2636a5987d7f6b569bc72b6d47cf25a33272d243329e48",
+      "responseBodyHashMatches": true
+    }
+  ],
+  "citations": [
+    {
+      "sourceDoi": "10.1136/bmj.n71",
+      "evidenceId": "evidence:dacfb9c046453ffa2138b38c1d9c46d7df0d151d78dab28df58de83170861faa",
+      "sourceTextSha256": "d50f4e0fb71069b10a8f19992e79231f67984a2d3fbb7d9ddab90d212ddf7109",
+      "semanticTextReadbackMatchesProof": true
+    }
+  ],
+  "errors": [],
+  "queryId": "query:local:fe428d2e9ff1871fbc6b921cc4807bcab35c0cc5315be6f04f510559425e1c95",
+  "query": "Within this bounded cohort, rank researchers by distinct coauthor count from 1951 to 2021. Include semantic context about PRISMA 2020.",
+  "runId": "run-5ab9ef83-ac96-4527-9913-9860ebd909b2",
+  "sourceSnapshot": "crossref-acquired-24-20261130",
+  "recordCount": 24,
+  "responseSha256": "35ca526f5110dffbc1678f3d16a6742459627fbb6a678e79a3c9f8ebaec0d0ec",
+  "responseBytes": 42863,
+  "latencySeconds": 67.17392940004356,
+  "papersSha256": "2d5b8f9488d57c67ae3d5bbe72777ccc9c30cdbc4e5aea16f3bf6b8befcb39bc",
+  "claimCount": 4,
+  "evidenceBundleItemCount": 7,
+  "independentCrossrefReference": {
+    "largestWorkDoi": "10.1136/bmj.n71",
+    "largestWorkTeamSize": 26,
+    "withinLargestWorkUnorderedPairs": 325,
+    "cohortTotalWithinPaperPairs": 390,
+    "metricDefinition": "distinct other exact Crossref author names appearing on any of the same bounded works"
+  },
+  "citationPrecision": {
+    "resolvedCitations": 1,
+    "citedSemanticItems": 1,
+    "ratio": 1.0,
+    "scope": "this single query and its cited semantic text only"
+  },
+  "semanticIndexSha256": "e6e9240aac76affb7b41bb559c7b6819a2f29a0907cb07e75d58fcb79ee19f16",
+  "auditReadback": {
+    "recordId": "d844a77f47e4fc517a9475603f058deeedaf5152c070d0fda28534c053b30a2d",
+    "sha256": "e1849ab6ff433c9465b80e1bb346a1b766aa40d04e6f364d76501fa1791fd836",
+    "bytes": 7699
+  },
+  "plannerPlan": {
+    "operations": [
+      "RankResearchers",
+      "SemanticContext"
+    ],
+    "requestedMetric": "DistinctCoauthorCount",
+    "window": null
+  },
+  "synthesisBinding": {
+    "wireAliasCount": 4,
+    "selectedEvidenceCount": 4,
+    "allSelectedIdsResolveToClaims": true
+  },
+  "evidenceReadback": {
+    "httpStatus": 200,
+    "responseSha256": "35ca526f5110dffbc1678f3d16a6742459627fbb6a678e79a3c9f8ebaec0d0ec",
+    "responseBytes": 42863,
+    "exactPersistedResponseBytes": true,
+    "bundleItemCount": 7
+  },
+  "queryCount": 1,
+  "requestFulfillmentCount": 1
+}
