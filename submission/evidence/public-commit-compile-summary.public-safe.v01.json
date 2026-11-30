@@ -1,0 +1,31 @@
+{
+  "schema": "scholarchain.public-safe.compile-summary.v1",
+  "status": "PASS",
+  "sourceCommit": "671d7bbdcf95d8c2e5ca7a6f5d706fcf6c67c56e",
+  "qualifiedSourceCommit": "463d6a7beeee4b522de26031c022d5bb4d80a67a",
+  "qualifiedInputBinding": {
+    "checkedBuildAndApplicationPaths": 973,
+    "allIncludedPathsMatchModeAndBlob": true
+  },
+  "command": "sbt compile",
+  "environment": {
+    "jdkMajor": 17,
+    "sbt": "1.11.7",
+    "network": "disabled",
+    "containerExitCode": 0
+  },
+  "result": {
+    "modulesCompiled": ["core", "entity-resolution", "spark", "storage", "hadoop", "rag", "services"],
+    "scalaSources": 102,
+    "javaSources": 4,
+    "elapsedSeconds": 136,
+    "testsRun": false,
+    "fullCheckRun": false
+  },
+  "traceability": {
+    "resultRecordSha256": "1FA5D0566588F1A1E23C862B58A29089FC23DCA4905D36681C94D137B77476E9",
+    "sourceBindingRecordSha256": "1476D1640C0C132F1833952173B2408AA9D6E08E9DB42D67058CF9DFFDCE65C9",
+    "compileLogSha256": "9c677a123cd461f0b682f2e39e995836d6166e77de2868cd5e48ecc7ca19a33c"
+  }
+}
+

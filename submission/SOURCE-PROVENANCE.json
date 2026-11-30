@@ -2,7 +2,7 @@
   "credentialScreening": "Bounded lexical screening and contextual review classified three matches as synthetic test inputs. This is not a proof of absence. Live auth/state data are not publication inputs; synthetic test fixtures remain source fixtures.",
   "excludedPrefixes": [
     "docs/agent-runs/** except paths enumerated in submission/fixture-overlay-manifest.json",
-    "reports/**"
+    "reports/** from the original qualified tree; new public report/evidence additions are separately listed below"
   ],
   "excludedReason": "Private execution/review histories and report artifacts remain omitted; only the 63 individually enumerated selected fixture/control files are restored as exact qualified-source Git blobs. No Git history or untracked data is exported.",
   "limitations": [
@@ -32,5 +32,20 @@
     "originalModesPreserved": true,
     "credentialPrivateKeyPatternFindings": 0,
     "scanScope": "bounded token/assignment scan over selected text and decompressed gzip data; not proof of absence"
+  },
+  "publicEvidenceAdditions": [
+    "reports/final-report.md",
+    "reports/FINAL-EVIDENCE-MAP.md",
+    "submission/evidence/plan30-status-summary.public-safe.v01.json",
+    "submission/evidence/public-commit-compile-summary.public-safe.v01.json"
+  ],
+  "freshPublicCloneCompile": {
+    "sourceCommit": "671d7bbdcf95d8c2e5ca7a6f5d706fcf6c67c56e",
+    "result": "PASS",
+    "command": "sbt compile",
+    "seconds": 136,
+    "network": "none",
+    "fullFreshCheckClaim": false,
+    "evidence": "submission/evidence/public-commit-compile-summary.public-safe.v01.json"
   }
 }

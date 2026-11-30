@@ -1,0 +1,38 @@
+{
+  "schema": "scholarchain.public-safe.plan30-summary.v1",
+  "status": "PARTIAL_AWS_HADOOP_SUCCESS",
+  "observedDate": "2026-11-30",
+  "cluster": {
+    "state": "TERMINATED",
+    "terminatedAtUtc": "2026-11-30T17:28:30.672Z",
+    "terminationReason": "idle-timeout policy"
+  },
+  "hadoop": {
+    "successfulJobs": 9,
+    "jobNames": [
+      "normalize-dblp",
+      "normalize-openalex",
+      "normalize-crossref",
+      "normalize-orcid",
+      "exact-identifiers",
+      "blocking",
+      "candidates",
+      "teams",
+      "graph-export"
+    ],
+    "inputRecords": 10009,
+    "authorPaperEmissions": 34335,
+    "pairEmissions": 69440,
+    "retainedArtifactCount": 24,
+    "retainedArtifactBytes": 275374878
+  },
+  "sparkSubmitted": false,
+  "fullEvidenceClosure": false,
+  "scienceSuccessClaim": false,
+  "traceability": {
+    "retainedStatusRecordSha256": "B9B1B51B4BAE6798D3B147CABEE4EEB9BAD0CF38C46D72464FA13A5E4E7F5B8F",
+    "clusterStatusSourceSha256": "cf2c318a81c99587f71798b2318702541d2efc9bd0283e876a01cb37c69d3217",
+    "phase4SafeProjectionSourceSha256": "79a264e38404d143d826b5cd1811c68e6fb0cf4bbe63f9519986883ab427f449",
+    "sourceManifestSha256": "c97e61dae1ac7f130549664e6ed176f4b83d54eb31563469c9d5c2b8d8980f0c"
+  }
+}

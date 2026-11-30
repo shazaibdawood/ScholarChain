@@ -1,3 +1,5 @@
+> **Report and evidence:** [Partial final report](reports/final-report.md) · [Evidence map](reports/FINAL-EVIDENCE-MAP.md) · Fresh public-clone compilation passed; full fresh test/replay and final Plan31/video results are not claimed.
+
 > **Current partial submission:** Read [SUBMISSION-STATUS.md](SUBMISSION-STATUS.md) and [source provenance](submission/SOURCE-PROVENANCE.json) first. Qualified local results, actual AWS results, and incomplete work are distinguished. Final deployment/video evidence is pending at this checkpoint. The current confirmed deadline is **November 30, 2026, 6 PM CST**, and the repository is public under the professor's later Teams submission instructions.
 
 ---
