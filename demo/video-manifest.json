@@ -1,0 +1,10 @@
+{
+  "schema": "scholarchain.captioned-video.v1",
+  "path": "demo/ScholarChain-demo-captioned.mp4",
+  "sha256": "7fff42db630e0513de2e4bf2544a981b022d33977af49aeb6692a5c631c4df4e",
+  "bytes": 3793293,
+  "durationSeconds": 284.17391304347825,
+  "audio": "silent track; no human narration supplied",
+  "origin": "Actual screen recordings of local labeled evidence viewer; holds extended for captions",
+  "fullDecode": "PASS; ffmpeg decoded entire output without errors"
+}

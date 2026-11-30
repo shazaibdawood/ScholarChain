@@ -1,0 +1,115 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:08.826
+Hi, I’m Shazaib Dawood. ScholarChain explores scholarly collaboration by connecting publication and researcher data, building a coauthorship graph,
+
+00:00:08.826 --> 00:00:16.652
+and returning evidence-backed explanations. I’ll show the work that has been verified, label local and AWS evidence separately,
+
+00:00:16.652 --> 00:00:20.652
+and finish with the remaining status.
+
+00:00:22.652 --> 00:00:30.478
+The project has three parts: ingest and normalize scholarly records, resolve identities and build collaboration data, then retrieve
+
+00:00:30.478 --> 00:00:38.304
+evidence for research questions. The design keeps source lineage and uncertainty visible so a suggested match does not
+
+00:00:38.304 --> 00:00:42.304
+silently become a fact.
+
+00:00:44.304 --> 00:00:52.130
+I directed the project and reviewed the work as a solo student contributor. AI tools assisted implementation and
+
+00:00:52.130 --> 00:00:59.957
+audit; they are not human teammates. The repository defines 18 role owners and keeps Claude artifacts beside Codex
+
+00:00:59.957 --> 00:01:07.783
+instructions and configuration; they are workflow clients for the same ownership design. The student directs and reviews the
+
+00:01:07.783 --> 00:01:15.609
+work, AI tools assist implementation and audit, and human gates retain approval. The files document policy, not proof
+
+00:01:15.609 --> 00:01:19.609
+of active native hook enforcement.
+
+00:01:21.609 --> 00:01:29.435
+The earlier qualified revision shown here records 731 of 731 check executions, package evidence, and 13 model-free probe
+
+00:01:29.435 --> 00:01:37.261
+groups. Its network-disabled Docker probe returned health and readiness 200, unauthenticated metrics 401, and authenticated metrics 200. Separately,
+
+00:01:37.261 --> 00:01:45.087
+reproducible code-and-fixture checkpoint 671d7bb passed an offline fresh-clone sbt compile: seven modules, 102 Scala and four Java sources.
+
+00:01:45.087 --> 00:01:52.478
+That compile did not run tests or the full check. These are local results, not AWS deployment.
+
+00:01:54.478 --> 00:02:02.304
+This archived AWS run completed nine Hadoop jobs successfully. Its retained record lists 24 artifacts totaling 275,374,878 bytes.
+
+00:02:02.304 --> 00:02:10.130
+The bounded summary covers 10,009 input records, 34,335 author-paper emissions, and 69,440 pair emissions. The cluster terminated later
+
+00:02:10.130 --> 00:02:15.783
+that day. This is the Hadoop portion; it is not a full-pipeline result.
+
+00:02:17.783 --> 00:02:25.609
+Plan31 published and read back all seven application images across seven ECR repositories: query, graph, vector, ranking, synthesis,
+
+00:02:25.609 --> 00:02:33.435
+verification, and worker. There was no operator image. Terraform apply succeeded: three resources added, one changed, and three
+
+00:02:33.435 --> 00:02:41.261
+destroyed. Post-state inventory verified 204 resources at serial 349. The one-off runtime verification submitted zero tasks, so there
+
+00:02:41.261 --> 00:02:45.261
+is no ECS health or running-service result to show.
+
+00:02:47.261 --> 00:02:55.087
+The structural audit binds both supplied files to all 62 packet cases and confirms labels matching on all
+
+00:02:55.087 --> 00:03:02.913
+62. That is file agreement, not independent-human reliability; unknown ratings, missing ranks, and ambiguous mappings prevent complete scoring.
+
+00:03:02.913 --> 00:03:10.739
+The reported process remains human-first, GPT-checked. The supplied post-GPT metadata does not disprove that earlier pass; original files
+
+00:03:10.739 --> 00:03:14.739
+are unavailable, so changes are unverified.
+
+00:03:16.739 --> 00:03:24.565
+This evidence map connects each claim to a bounded source. The Plan30 summary is labeled archived AWS evidence;
+
+00:03:24.565 --> 00:03:32.391
+qualification and compilation are local. The map also identifies what remains pending, so a source file or plan
+
+00:03:32.391 --> 00:03:36.391
+is not presented as an execution result.
+
+00:03:38.391 --> 00:03:46.217
+Spark was not submitted in Plan30. The retained graph and resolver data exceeded the configured fit limits, so
+
+00:03:46.217 --> 00:03:54.043
+I do not claim an integrated graph result or measured elasticity. Generated-answer-quality ratings remain pending. The 66-cent Plan30
+
+00:03:54.043 --> 00:04:01.870
+amount is a lifecycle proxy, not the gross invoice; the $23.36 model context is conditional, and actual gross
+
+00:04:01.870 --> 00:04:05.870
+billing remains unknown under the $25 cap.
+
+00:04:07.870 --> 00:04:15.696
+The compile evidence is for reproducible code-and-fixture checkpoint 671d7bb; tests and the full check were not run. The
+
+00:04:15.696 --> 00:04:23.522
+Course project receipt shows Turned in on Monday, November 30 at 4:01 PM, with no timezone shown. It
+
+00:04:23.522 --> 00:04:31.348
+confirms the repository URL was submitted, not a grade or acceptance. The receipt does not pin a source
+
+00:04:31.348 --> 00:04:39.174
+revision, so the submitted SHA should be read from GitHub history. Later commits add the report and video
+
+00:04:39.174 --> 00:04:43.174
+documentation.
