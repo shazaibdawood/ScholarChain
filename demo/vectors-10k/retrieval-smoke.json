@@ -1,0 +1,363 @@
+{
+  "schema": "local-minilm-10k-retrieval-smoke-v1",
+  "corpusCount": 10000,
+  "method": "cosine similarity via dot product of L2-normalized actual MiniLM vectors",
+  "topK": 10,
+  "expectedRankIsSmokeSignalNotHumanGoldJudgment": true,
+  "cases": [
+    {
+      "kind": "exact-title",
+      "query": "Source Data: Tumour irradiation in mice with a laser-accelerated proton beam (Open Access).",
+      "expectedDocumentId": "dblp-work:0004d95702ada6b15269e852d72ccb3a456470b51ae4814510736f70cfe65e23",
+      "expectedTitle": "Source Data: Tumour irradiation in mice with a laser-accelerated proton beam (Open Access).",
+      "expectedRank": 1,
+      "top10": [
+        {
+          "documentId": "dblp-work:0004d95702ada6b15269e852d72ccb3a456470b51ae4814510736f70cfe65e23",
+          "title": "Source Data: Tumour irradiation in mice with a laser-accelerated proton beam (Open Access).",
+          "cosine": 0.827728807926178
+        },
+        {
+          "documentId": "dblp-work:4a217f0277d61c7b5a121419b3efe1203cb19f3b5408c213490cdd7b0dcbc85c",
+          "title": "Data publication: Deep learning for dose-averaged linear energy transfer estimation in pencil-beam scanning and double scattering proton plans with uncertainty-aware external validation.",
+          "cosine": 0.4811636507511139
+        },
+        {
+          "documentId": "dblp-work:3cd1e14947bd4671c58b64b72efabd837a66e03f22b8acd38778ffbd4370a1a4",
+          "title": "Codebase for \"Spatiotemporal lineage tracing reveals the dynamic spatial architecture of tumour growth and metastasis\".",
+          "cosine": 0.3956310749053955
+        },
+        {
+          "documentId": "dblp-work:09d6b10cfd13bc9f24b0eae66603417bc2ae7c87ae0ee134eb4de2e34a1c53dd",
+          "title": "Measurements of cancer cell proliferation using a Lab-on-CMOS capacitance sensor with time-lapse imaging.",
+          "cosine": 0.3795546889305115
+        },
+        {
+          "documentId": "dblp-work:52669b45b3fc7a2b0973a9d564a96953d698c7eb3b8b6acd072225db33733744",
+          "title": "IBR-UGR-UMU-2025.1: A New Dataset for the Evaluation of Internet Background Radiation.",
+          "cosine": 0.3693007826805115
+        },
+        {
+          "documentId": "dblp-work:0c9b63ba3a2d214d9405e657a172888db4f2db25c54d5932f28862fd6b55b30c",
+          "title": "Code and data for online beam current estimation in particle beam microscopy.",
+          "cosine": 0.36240530014038086
+        },
+        {
+          "documentId": "dblp-work:4d4a102c22d3a2b64e02c7482651b58d3a766ae80be30b939167ad51a4f4cbba",
+          "title": "Helping Cancer Patients to Choose the Best Treatment: Towards Automated Data-Driven and Personalized Information Presentation of Cancer Treatment Options.",
+          "cosine": 0.3593277335166931
+        },
+        {
+          "documentId": "dblp-work:497b6f465ed00c763fba24adb4a5561283006f0d6c7e925c4a0ee7ec28db4e95",
+          "title": "Dataset for \"Atomic-scale imaging of laser-driven electron dynamics in solids\".",
+          "cosine": 0.34881171584129333
+        },
+        {
+          "documentId": "dblp-work:491c826e3845df9555f88ad41b21da91cac7c789c460f7d54cfd2f3dd1e718da",
+          "title": "Multi-Scanner Canine Cutaneous Squamous Cell Carcinoma Histopathology Dataset.",
+          "cosine": 0.34270572662353516
+        },
+        {
+          "documentId": "dblp-work:3e966b8cf65958e8bbfb6013af52be8f393d416ebfab0ee1c8aabc57f37554dc",
+          "title": "Targeting ARPC1B+ Cancer Stem Cells to Sensitize Pancreatic Cancer to Gemcitabine Treatment.",
+          "cosine": 0.3325224220752716
+        }
+      ]
+    },
+    {
+      "kind": "paraphrase",
+      "query": "Find the paper about irradiating mice with laser-accelerated proton beams.",
+      "expectedDocumentId": "dblp-work:0004d95702ada6b15269e852d72ccb3a456470b51ae4814510736f70cfe65e23",
+      "expectedTitle": "Source Data: Tumour irradiation in mice with a laser-accelerated proton beam (Open Access).",
+      "expectedRank": 1,
+      "top10": [
+        {
+          "documentId": "dblp-work:0004d95702ada6b15269e852d72ccb3a456470b51ae4814510736f70cfe65e23",
+          "title": "Source Data: Tumour irradiation in mice with a laser-accelerated proton beam (Open Access).",
+          "cosine": 0.6927934885025024
+        },
+        {
+          "documentId": "dblp-work:4a217f0277d61c7b5a121419b3efe1203cb19f3b5408c213490cdd7b0dcbc85c",
+          "title": "Data publication: Deep learning for dose-averaged linear energy transfer estimation in pencil-beam scanning and double scattering proton plans with uncertainty-aware external validation.",
+          "cosine": 0.4158775806427002
+        },
+        {
+          "documentId": "dblp-work:3947ac5b651977830e4472380d43b5fdccbd40108ddeaa1e653df3be7298745d",
+          "title": "Positron Data Publication: Boron/hydrocarbon plasma polymer nanofuels for green energy generation via laser-driven proton-boron fusion.",
+          "cosine": 0.35241270065307617
+        },
+        {
+          "documentId": "dblp-work:06dd6505e2ed770a6f31c1d36f6eca91972751fe3a3c6ffe60f690e0d1fe7a78",
+          "title": "Data publication: Inter-center comparison of proton range verification prototypes with an anthropomorphic head phantom.",
+          "cosine": 0.34681010246276855
+        },
+        {
+          "documentId": "dblp-work:0c9b63ba3a2d214d9405e657a172888db4f2db25c54d5932f28862fd6b55b30c",
+          "title": "Code and data for online beam current estimation in particle beam microscopy.",
+          "cosine": 0.3399163484573364
+        },
+        {
+          "documentId": "dblp-work:23727ace43d32ba255b81695d210b5d9953435b96556b4e68184241be6a7e634",
+          "title": "[Artifact] Flashlight: PyTorch Compiler Extensions to Accelerate Attention Variants.",
+          "cosine": 0.3389780819416046
+        },
+        {
+          "documentId": "dblp-work:497b6f465ed00c763fba24adb4a5561283006f0d6c7e925c4a0ee7ec28db4e95",
+          "title": "Dataset for \"Atomic-scale imaging of laser-driven electron dynamics in solids\".",
+          "cosine": 0.3235663175582886
+        },
+        {
+          "documentId": "dblp-work:4e2ed594b5bd5ba21caaa893966fb40dbfdf9b8b4bed616d307723f2d93fcb5f",
+          "title": "The Art of Teaching Physics with Ancient Chinese Science and Technology",
+          "cosine": 0.32285773754119873
+        },
+        {
+          "documentId": "dblp-work:531cf8af8e1090a8b2bc61b847a53d01666e059a14ea90f785afd03ab49cef6c",
+          "title": "Microscopy image sequences and annotated kymographs of laser ablation experiments in Drosophila embryos.",
+          "cosine": 0.3200898766517639
+        },
+        {
+          "documentId": "dblp-work:426820e0b42750c4c3e789d2e38df82e249081ebf8313bd46f993d6c79059871",
+          "title": "Artifacts for \"ScatterPrism: convergence for generative simulation and inverse problems in particle and nuclear physics\".",
+          "cosine": 0.31983986496925354
+        }
+      ]
+    },
+    {
+      "kind": "exact-title",
+      "query": "Study of the Relevance of Polynomial Order in Takagi-Sugeno Fuzzy Inference Systems Applied in Diagnosis Problems.",
+      "expectedDocumentId": "dblp-work:0005ed89c0b2a6c23824c0697f74d274b1909f3899b07c629de0b4f658c6935c",
+      "expectedTitle": "Study of the Relevance of Polynomial Order in Takagi-Sugeno Fuzzy Inference Systems Applied in Diagnosis Problems.",
+      "expectedRank": 1,
+      "top10": [
+        {
+          "documentId": "dblp-work:0005ed89c0b2a6c23824c0697f74d274b1909f3899b07c629de0b4f658c6935c",
+          "title": "Study of the Relevance of Polynomial Order in Takagi-Sugeno Fuzzy Inference Systems Applied in Diagnosis Problems.",
+          "cosine": 0.9652905464172363
+        },
+        {
+          "documentId": "dblp-work:19172bbd3ec2ef3cf1e76053d636eced8b50b57d7f38cf3e7f5c6ff1ee69078b",
+          "title": "Automatic Design and Optimization of Fuzzy Inference Systems.",
+          "cosine": 0.5580497980117798
+        },
+        {
+          "documentId": "dblp-work:590caecf0b1b48492d7aa498edb65a083f7de6909dfc748856294cfa345423d0",
+          "title": "Comparative Study of Type-2 Fuzzy Inference System Optimization Based on the Uncertainty of Membership Functions.",
+          "cosine": 0.5550868511199951
+        },
+        {
+          "documentId": "dblp-work:434d06f9ad5838a4ea1ab0dd4b0dc471aabe8b5c4cb513a76d3c1a2ccde1953a",
+          "title": "Using Dempster-Shafer Structures to Provide Probabilistic Outputs in Fuzzy Systems Modeling.",
+          "cosine": 0.5477167367935181
+        },
+        {
+          "documentId": "dblp-work:3aef9f475d1b066086c1849b692915b2f914ed73bd16ad8013ee935d48409713",
+          "title": "Cluster-wise Design of Takagi and Sugeno Approach of Fuzzy Logic Controller.",
+          "cosine": 0.5404090881347656
+        },
+        {
+          "documentId": "dblp-work:5ef0425e0473bb42b7529ad38f026055a85e84b6fd2a53961495c936a8ff8a48",
+          "title": "A Probability Theory Perspective on the Zadeh Fuzzy System.",
+          "cosine": 0.5312561988830566
+        },
+        {
+          "documentId": "dblp-work:5fcfe6b520253b99c92f8bb647931c8a38442f7d2d976926aaad5959d0cdc0cc",
+          "title": "Complex Fuzzy Sets and Complex Fuzzy Logic an Overview of Theory and Applications.",
+          "cosine": 0.5142622590065002
+        },
+        {
+          "documentId": "dblp-work:5d1c3d7234af41590116ade46a06c4bdaa1ceea458e8a656ddfb8399db0135fe",
+          "title": "Multiple-Criteria Evaluation in the Fuzzy Environment Using the FuzzME Software.",
+          "cosine": 0.5044423341751099
+        },
+        {
+          "documentId": "dblp-work:03ff18d45748e5a3a1895180725324c2bb6ff1c275e6209db92f2ed82fd12e52",
+          "title": "Linguistic Fuzzy Rules in Data Mining: Follow-Up Mamdani Fuzzy Modeling Principle.",
+          "cosine": 0.5007219314575195
+        },
+        {
+          "documentId": "dblp-work:595da62bcdb84f466609941e2debd1994412a0fed22e90ab4d1153bdf3a73776",
+          "title": "An Analysis of the FURIA Algorithm for Fuzzy Rule Induction.",
+          "cosine": 0.5003525018692017
+        }
+      ]
+    },
+    {
+      "kind": "paraphrase",
+      "query": "Find research on polynomial order in Takagi-Sugeno fuzzy inference systems for diagnosis.",
+      "expectedDocumentId": "dblp-work:0005ed89c0b2a6c23824c0697f74d274b1909f3899b07c629de0b4f658c6935c",
+      "expectedTitle": "Study of the Relevance of Polynomial Order in Takagi-Sugeno Fuzzy Inference Systems Applied in Diagnosis Problems.",
+      "expectedRank": 1,
+      "top10": [
+        {
+          "documentId": "dblp-work:0005ed89c0b2a6c23824c0697f74d274b1909f3899b07c629de0b4f658c6935c",
+          "title": "Study of the Relevance of Polynomial Order in Takagi-Sugeno Fuzzy Inference Systems Applied in Diagnosis Problems.",
+          "cosine": 0.9622480869293213
+        },
+        {
+          "documentId": "dblp-work:19172bbd3ec2ef3cf1e76053d636eced8b50b57d7f38cf3e7f5c6ff1ee69078b",
+          "title": "Automatic Design and Optimization of Fuzzy Inference Systems.",
+          "cosine": 0.5869247317314148
+        },
+        {
+          "documentId": "dblp-work:590caecf0b1b48492d7aa498edb65a083f7de6909dfc748856294cfa345423d0",
+          "title": "Comparative Study of Type-2 Fuzzy Inference System Optimization Based on the Uncertainty of Membership Functions.",
+          "cosine": 0.5559800863265991
+        },
+        {
+          "documentId": "dblp-work:434d06f9ad5838a4ea1ab0dd4b0dc471aabe8b5c4cb513a76d3c1a2ccde1953a",
+          "title": "Using Dempster-Shafer Structures to Provide Probabilistic Outputs in Fuzzy Systems Modeling.",
+          "cosine": 0.5553460121154785
+        },
+        {
+          "documentId": "dblp-work:3aef9f475d1b066086c1849b692915b2f914ed73bd16ad8013ee935d48409713",
+          "title": "Cluster-wise Design of Takagi and Sugeno Approach of Fuzzy Logic Controller.",
+          "cosine": 0.5387396216392517
+        },
+        {
+          "documentId": "dblp-work:5ef0425e0473bb42b7529ad38f026055a85e84b6fd2a53961495c936a8ff8a48",
+          "title": "A Probability Theory Perspective on the Zadeh Fuzzy System.",
+          "cosine": 0.5353571176528931
+        },
+        {
+          "documentId": "dblp-work:595da62bcdb84f466609941e2debd1994412a0fed22e90ab4d1153bdf3a73776",
+          "title": "An Analysis of the FURIA Algorithm for Fuzzy Rule Induction.",
+          "cosine": 0.5326244831085205
+        },
+        {
+          "documentId": "dblp-work:5fcfe6b520253b99c92f8bb647931c8a38442f7d2d976926aaad5959d0cdc0cc",
+          "title": "Complex Fuzzy Sets and Complex Fuzzy Logic an Overview of Theory and Applications.",
+          "cosine": 0.5231115818023682
+        },
+        {
+          "documentId": "dblp-work:5d1c3d7234af41590116ade46a06c4bdaa1ceea458e8a656ddfb8399db0135fe",
+          "title": "Multiple-Criteria Evaluation in the Fuzzy Environment Using the FuzzME Software.",
+          "cosine": 0.511294424533844
+        },
+        {
+          "documentId": "dblp-work:5194eac77d2bba0b39161db5bf7cf749236da8413f98e70dd5624552e56d1189",
+          "title": "Optimal Design of Rule-Based Systems by Solving Fuzzy Relational Equations.",
+          "cosine": 0.5062764883041382
+        }
+      ]
+    },
+    {
+      "kind": "exact-title",
+      "query": "Data publication: Formation and time dynamics of hydrogen-induced vacancies in nickel.",
+      "expectedDocumentId": "dblp-work:00086d720486903e4c55c34310a5cfe76c583c57bdf793c335e324501b586b07",
+      "expectedTitle": "Data publication: Formation and time dynamics of hydrogen-induced vacancies in nickel.",
+      "expectedRank": 1,
+      "top10": [
+        {
+          "documentId": "dblp-work:00086d720486903e4c55c34310a5cfe76c583c57bdf793c335e324501b586b07",
+          "title": "Data publication: Formation and time dynamics of hydrogen-induced vacancies in nickel.",
+          "cosine": 0.9355974197387695
+        },
+        {
+          "documentId": "dblp-work:586e5080d58ef609215965b6a7303e910e6fe62b7332e444848fb3f029af51c5",
+          "title": "Data supporting \"Evolution of ordered nanoporous phases during h-BN growth: Controlling the route from gas-phase precursor to 2D material by in-situ monitoring.\".",
+          "cosine": 0.4955693781375885
+        },
+        {
+          "documentId": "dblp-work:2c3cd42cbfd6ddeddd0f589b821f728eca23ed9b53810d1d5a42b011a41cbe2c",
+          "title": "Pore-Scale Modeling of Carbon Dioxide and Hydrogen Transport during Geologic Gas Storage.",
+          "cosine": 0.4334598183631897
+        },
+        {
+          "documentId": "dblp-work:173305487912e0542adb85b2d6a0fd900fa5cd6246f2fdbd9733a222d228f3ba",
+          "title": "Rationalizing the \"Anomalous\" Electrochemical Stark Shift of CO at Pt(111) Through Vibrational Spectroscopy and Density-Functional Theory Calculations.",
+          "cosine": 0.3541417121887207
+        },
+        {
+          "documentId": "dblp-work:4e377e4b3c1e75fd1ecc726d6443357fb70df242da859a6c27b61987a03fa575",
+          "title": "Data publication: In Situ Heating Positron Annihilation Lifetime Spectroscopy Experiments on an Al-Mg Alloy.",
+          "cosine": 0.3447387218475342
+        },
+        {
+          "documentId": "dblp-work:1386e8727960d2806fd210c43ef5f5839ee2c80a3f6139fd3425eac3d01ec4c0",
+          "title": "Data to generate the figures in the article: Atomic fluctuations lifting the energy degeneracy in Si/SiGe quantum dots.",
+          "cosine": 0.33432891964912415
+        },
+        {
+          "documentId": "dblp-work:123767689e103e387eba5c313b74e2c281c0b423db21c2bd4f7f97b314944939",
+          "title": "Computational Simulations using Time-Dependent Ginzburg-Landau Theory for Nb-Ti-like Microstructures - Critical current data.",
+          "cosine": 0.31781619787216187
+        },
+        {
+          "documentId": "dblp-work:2dac3c6ee62a14fb9a5a20dba09a513edfd0b9d4740ba3eebc429caa5fc179f8",
+          "title": "Data publication: Unravelling the water adsorption mechanism in hierarchical MOFs: insights from in situ positron annihilation lifetime studies.",
+          "cosine": 0.3130369186401367
+        },
+        {
+          "documentId": "dblp-work:2e0855d304d95d270ff426821b4fda507032792216738b6812fe34eea91decf1",
+          "title": "Data publication: Electrolyte spraying within H2 bubbles during water electrolysis.",
+          "cosine": 0.30715304613113403
+        },
+        {
+          "documentId": "dblp-work:1da2a7c3479ead2df04966f16a3b45c65f098177d22d7e5272fb80c0f97fba8e",
+          "title": "matscipy: materials science at the atomic scale with Python.",
+          "cosine": 0.29736870527267456
+        }
+      ]
+    },
+    {
+      "kind": "paraphrase",
+      "query": "Find the data publication about how hydrogen vacancies form and change over time in nickel.",
+      "expectedDocumentId": "dblp-work:00086d720486903e4c55c34310a5cfe76c583c57bdf793c335e324501b586b07",
+      "expectedTitle": "Data publication: Formation and time dynamics of hydrogen-induced vacancies in nickel.",
+      "expectedRank": 1,
+      "top10": [
+        {
+          "documentId": "dblp-work:00086d720486903e4c55c34310a5cfe76c583c57bdf793c335e324501b586b07",
+          "title": "Data publication: Formation and time dynamics of hydrogen-induced vacancies in nickel.",
+          "cosine": 0.8109031319618225
+        },
+        {
+          "documentId": "dblp-work:586e5080d58ef609215965b6a7303e910e6fe62b7332e444848fb3f029af51c5",
+          "title": "Data supporting \"Evolution of ordered nanoporous phases during h-BN growth: Controlling the route from gas-phase precursor to 2D material by in-situ monitoring.\".",
+          "cosine": 0.43633756041526794
+        },
+        {
+          "documentId": "dblp-work:1dbf43326c64ce1db10821fae10b5e90295956d774721ef007ca10dbeb502779",
+          "title": "Transcription of 'Physical Properties Data Compilations Relevant to Energy Storage: I. Molten Salts: Eutectic Data', with additional organic eutectic data used in transfer learning experiments.",
+          "cosine": 0.41495996713638306
+        },
+        {
+          "documentId": "dblp-work:2c3cd42cbfd6ddeddd0f589b821f728eca23ed9b53810d1d5a42b011a41cbe2c",
+          "title": "Pore-Scale Modeling of Carbon Dioxide and Hydrogen Transport during Geologic Gas Storage.",
+          "cosine": 0.4120679497718811
+        },
+        {
+          "documentId": "dblp-work:3c37806f1728d6a5d9ffdc09456d017835a4eef1e75410cb13211974c5be0846",
+          "title": "MASTERMINE - MineIntell Component (Analysis of publications on mining).",
+          "cosine": 0.3966245651245117
+        },
+        {
+          "documentId": "dblp-work:17b30a23b1d687df0be614002074b7957a9fbc2f3dd740fa80d4b3d232af8a18",
+          "title": "GMDS2021 ePoster and video teaser for DOI 10.3205/21gmds072.",
+          "cosine": 0.37399739027023315
+        },
+        {
+          "documentId": "dblp-work:0a7f1eb5ca499f2af19abc764cb9bb61d8afc9293a8d6a16713ce28bc743c1cb",
+          "title": "Tool: Proton: Towards Multi-level, Adaptive Profiling for Triton.",
+          "cosine": 0.3635089099407196
+        },
+        {
+          "documentId": "dblp-work:1386e8727960d2806fd210c43ef5f5839ee2c80a3f6139fd3425eac3d01ec4c0",
+          "title": "Data to generate the figures in the article: Atomic fluctuations lifting the energy degeneracy in Si/SiGe quantum dots.",
+          "cosine": 0.35883474349975586
+        },
+        {
+          "documentId": "dblp-work:4e377e4b3c1e75fd1ecc726d6443357fb70df242da859a6c27b61987a03fa575",
+          "title": "Data publication: In Situ Heating Positron Annihilation Lifetime Spectroscopy Experiments on an Al-Mg Alloy.",
+          "cosine": 0.35330426692962646
+        },
+        {
+          "documentId": "dblp-work:0b7edaa0d3efe8941d6e4ac9448b22a63d64bf04822f22d1fe05d720ff7a6956",
+          "title": "Atomic Layer Deposition and Etching Process Schemas Extracted with Schema-Miner.",
+          "cosine": 0.35118675231933594
+        }
+      ]
+    }
+  ]
+}

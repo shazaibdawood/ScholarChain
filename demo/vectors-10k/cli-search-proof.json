@@ -1,0 +1,32 @@
+{
+  "schema": "public-local-minilm-search-cli-proof-v1",
+  "query": "Find research on polynomial order in Takagi-Sugeno fuzzy inference systems for diagnosis.",
+  "corpusCount": 10000,
+  "model": {
+    "provider": "onnxruntime-cpu",
+    "modelId": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "artifactSha256": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+    "licenseId": "Apache-2.0",
+    "dimension": 384
+  },
+  "modelVersion": "f56dae01210b8de3a6b78bd2e0e645635c5c2ab8f2728aceb57dc81ba6da6712",
+  "settingsHash": "1f6e0b43457af0de62578e61de51d87cb7cee0a98d47ed074e5b7f375691ab7e",
+  "top1": {
+    "rank": 1,
+    "documentId": "dblp-work:0005ed89c0b2a6c23824c0697f74d274b1909f3899b07c629de0b4f658c6935c",
+    "title": "Study of the Relevance of Polynomial Order in Takagi-Sugeno Fuzzy Inference Systems Applied in Diagnosis Problems.",
+    "authors": [
+      "Emanuel Ontiveros-Robles",
+      "Patricia Melin",
+      "Oscar Castillo 0001"
+    ],
+    "year": "2020",
+    "sourceUrl": "https://dblp.org/rec/series/sci/Ontiveros-RoblesM020",
+    "textSnippet": "Title: Study of the Relevance of Polynomial Order in Takagi-Sugeno Fuzzy Inference Systems Applied in Diagnosis Problems.\nAuthors: Emanuel Ontiveros-Robles; Patricia Melin; Oscar Castillo 0001\nYear: 2020\nPublication type: incollection",
+    "textSha256": "c53b52821f260420a6c35c8724cecf65ee3f9a99f26168549ff5e820bde726b3",
+    "cosine": 0.9622480869293213
+  },
+  "cliExitCode": 0,
+  "actualLocalQueryEmbeddingAndSearch": true
+}

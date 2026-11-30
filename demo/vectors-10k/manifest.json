@@ -1,0 +1,174 @@
+{
+  "schema": "public-local-minilm-dblp-bundle-v1",
+  "scope": "local prepared-document embeddings; no cloud/vector-store ingestion",
+  "localOnly": true,
+  "notS3VectorsIngested": true,
+  "notAbstractSet": true,
+  "documentCount": 10000,
+  "uniqueDocumentIdCount": 10000,
+  "uniqueInputTextSha256Count": 10000,
+  "shardLimitRows": 1000,
+  "source": {
+    "dataset": "DBLP 2026-11-01",
+    "snapshot": "DBLP 2026-11-01",
+    "preparedSourceJsonlSha256": "15745abef36703f33f9306614132fc9b090391ec9b25e9cda1dc827e67d77a67",
+    "sourceDocumentCount": 10000
+  },
+  "model": {
+    "provider": "onnxruntime-cpu",
+    "modelId": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "artifactSha256": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+    "licenseId": "Apache-2.0",
+    "dimension": 384
+  },
+  "settings": {
+    "normalization": "l2",
+    "pooling": "attention-mask-mean",
+    "inputLimitTokens": 256,
+    "chunkerVersion": "unicode-utf8-codepoint-v1",
+    "templateVersion": "phase8-template-v1",
+    "settingsHash": "1f6e0b43457af0de62578e61de51d87cb7cee0a98d47ed074e5b7f375691ab7e"
+  },
+  "inference": {
+    "runtime": {
+      "onnxruntime": "1.24.2",
+      "tokenizers": "0.22.2",
+      "numpy": "2.4.1",
+      "executionProvider": "CPUExecutionProvider",
+      "sessionReuse": true,
+      "parallelInference": false,
+      "threads": 1
+    },
+    "elapsedSeconds": 751.222,
+    "inferenceSeconds": 665.165,
+    "firstRowBoundedWorkerComparison": {
+      "documentId": "dblp-work:0004d95702ada6b15269e852d72ccb3a456470b51ae4814510736f70cfe65e23",
+      "passed": true,
+      "maxAbsoluteVectorDifference": 0.0,
+      "modelAndSettingsMatch": true,
+      "boundedWorkerWallMillis": 4091,
+      "referenceCallWallMillis": 4673
+    },
+    "sourceTextsOver4096Bytes": 0,
+    "tokenTruncatedDocuments": 8,
+    "retrievalSmoke": "retrieval-smoke.json (six exact-title/paraphrase probes; not human-gold evaluation)"
+  },
+  "sourceLicenseEvidence": [
+    "Frozen source receipt declares CC0; datasets/dataset-manifest.yaml also records legacy ODC-BY material and requires exact-snapshot terms verification before redistribution."
+  ],
+  "modelLicense": "Apache-2.0",
+  "provenance": {
+    "note": "DBLP record URLs are retained when present; otherwise built from the source record's exact workKey. Source artifact paths and SHA-256 fields are preserved per row."
+  },
+  "shards": [
+    {
+      "path": "shards/part-00000.jsonl",
+      "rows": 1000,
+      "bytes": 10859503,
+      "sha256": "6022b8e33f00571586e4a667a0ab24fb4116e1ab7107532aef1f1d66ca8d157a"
+    },
+    {
+      "path": "shards/part-00001.jsonl",
+      "rows": 1000,
+      "bytes": 10865113,
+      "sha256": "d8f4c983f5d09e28dfe7f2eb94e7d89ff2a82202dd44fc1cc7e5ea656e5077f0"
+    },
+    {
+      "path": "shards/part-00002.jsonl",
+      "rows": 1000,
+      "bytes": 10858402,
+      "sha256": "bda244627ffa76655489e2eedfbbd8006c40567d5c2ea04c78ede6fcb08313d4"
+    },
+    {
+      "path": "shards/part-00003.jsonl",
+      "rows": 1000,
+      "bytes": 10861829,
+      "sha256": "ade4823b633c49ec1d9c2d59c13b3b9e6677a54467334abaa3c30a1b010e2263"
+    },
+    {
+      "path": "shards/part-00004.jsonl",
+      "rows": 1000,
+      "bytes": 10853472,
+      "sha256": "cf3a3ce34d743a69d552d9f81e17f7645f96af433a50bd94afc39c79fdc2a6b7"
+    },
+    {
+      "path": "shards/part-00005.jsonl",
+      "rows": 1000,
+      "bytes": 10856831,
+      "sha256": "a1e470b7c27bf53bae21cbed03c3fa80b5550c0e92445c394fc1e870c5c153a0"
+    },
+    {
+      "path": "shards/part-00006.jsonl",
+      "rows": 1000,
+      "bytes": 10856188,
+      "sha256": "6e9e9989952994ca5c7b269eb32b0111a210d1ecdce891be4b2ba56bfac17d42"
+    },
+    {
+      "path": "shards/part-00007.jsonl",
+      "rows": 1000,
+      "bytes": 10851603,
+      "sha256": "f5fcab122b7c79ee5cba0aa84000759cdcb28681a9775c28085f03508b2bd419"
+    },
+    {
+      "path": "shards/part-00008.jsonl",
+      "rows": 1000,
+      "bytes": 10853911,
+      "sha256": "c3134dddd590c86b719b8fb7f18b46dd39dc418c5701afe2ece6689baab78fe7"
+    },
+    {
+      "path": "shards/part-00009.jsonl",
+      "rows": 1000,
+      "bytes": 10858050,
+      "sha256": "e49f2c08603c9bb155a7b8861b71365d6cfaeb0db99d194511620b10f7e0b86e"
+    }
+  ],
+  "modelAssets": [
+    {
+      "path": "onnx/model.onnx",
+      "bytes": 90405214,
+      "digestKind": "sha256",
+      "digest": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452"
+    },
+    {
+      "path": "tokenizer.json",
+      "bytes": 466247,
+      "digestKind": "git-blob-sha1",
+      "digest": "cb202bfe2e3c98645018a6d12f182a434c9d3e02"
+    },
+    {
+      "path": "README.md",
+      "bytes": 10502,
+      "digestKind": "git-blob-sha1",
+      "digest": "44af2e3b0fa3a0b6239e48422972bf755f28fde0"
+    },
+    {
+      "path": "config.json",
+      "bytes": 612,
+      "digestKind": "git-blob-sha1",
+      "digest": "72b987fd805cfa2b58c4c8c952b274a11bfd5a00"
+    },
+    {
+      "path": "tokenizer_config.json",
+      "bytes": 350,
+      "digestKind": "git-blob-sha1",
+      "digest": "c79f2b6a0cea6f4b564fed1938984bace9d30ff0"
+    },
+    {
+      "path": "special_tokens_map.json",
+      "bytes": 112,
+      "digestKind": "git-blob-sha1",
+      "digest": "e7b0375001f109a6b8873d756ad4f7bbb15fbaa5"
+    }
+  ],
+  "sourceText": {
+    "field": "prepared textUtf8",
+    "kind": "prepared title/author/year metadata",
+    "notAbstractSet": true,
+    "sourceTextsOver4096Bytes": 0,
+    "modelTokenTruncatedDocuments": 8,
+    "documentType": "paper-title-metadata",
+    "templateVersion": "dblp-title-metadata-v1"
+  },
+  "modelCardUrl": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2"
+}
