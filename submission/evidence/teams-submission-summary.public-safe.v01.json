@@ -1,0 +1,15 @@
+{
+  "schema": "scholarchain.public-safe.teams-submission-summary.v1",
+  "status": "TURNED_IN",
+  "assignment": "Course project",
+  "repositoryUrl": "https://github.com/shazaibdawood/ScholarChain",
+  "displayText": "ScholarChain project repository",
+  "receiptTimeDisplayed": "2026-11-30 4:01 PM",
+  "receiptTimezone": "NOT LABELED",
+  "attachmentPublicStatus": "Public badge observed after turn-in",
+  "screenshotSaved": false,
+  "gradeOrProfessorAcceptance": "NOT ESTABLISHED",
+  "traceability": {
+    "localReceiptNoteSha256": "26087259969a0b8741c9cc86f97d4bad6ea9b214a156bc00c83c36a124de2baa"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "scholarchain.public-safe.relevance-structure-summary.v1",
+  "status": "NO_COMPLETE_RELEVANCE_REDUCTION",
+  "nonblockingForAws": true,
+  "packet": {
+    "caseCount": 62,
+    "packetSha256": "6ab0cb4f44917634ec4df7cb2fbf5480fa7473769a4e4c0faf7d6bd776d20ad1",
+    "packetHashMatchesPinned": true,
+    "caseIdSetsMatchPacket": true,
+    "candidateIdMatches": 62
+  },
+  "suppliedPostGptCsvs": {
+    "fileCount": 2,
+    "rowsPerFile": 62,
+    "ratingCountsPerFile": {"0": 17, "1": 2, "2": 4, "unknown": 39},
+    "crossFileLabelAgreement": {"cases": 62, "matching": 62, "interpretation": "CSV-to-CSV agreement only; not independent-human reliability."},
+    "sourceSha256": [
+      "81d149e794f6d335128af3c408f6e787a414409e0fad26ebc0c037e84d394d70",
+      "b6ebf87f2d79345b608708141860692ea03b4c1ccf6790e7463edf876b304de4"
+    ]
+  },
+  "mapping": {
+    "casesWithoutObservedRank": 44,
+    "casesWithOneObservedRank": 16,
+    "casesWithMultipleObservedRanks": 2,
+    "ambiguousMappings": 16
+  },
+  "provenance": {
+    "humanReportedSequence": "humans reviewed first; GPT checked afterward",
+    "suppliedPostGptFileMetadata": "AI-generated repeat-review metadata; does not disprove an earlier human pass",
+    "preGptOriginals": "unavailable; changes to judgments unverified"
+  },
+  "metrics": {
+    "completeRelevanceReduction": false,
+    "independentHumanInterRaterReliability": false,
+    "generatedAnswerQuality": "not evaluated by these ratings"
+  },
+  "traceability": {
+    "sourceReportSha256": "70733d062026d3bba96f065933695cddff584bda144d1f80bf5a8038c990bc7a",
+    "sourceEvaluationJsonSha256": "96a9665f140456cd8867aa9663adcb261e1445e5fb5eeb18a4e1804b0210e775"
+  }
+}

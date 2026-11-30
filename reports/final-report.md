@@ -1,10 +1,26 @@
-# ScholarChain — partial final report candidate v03
+# ScholarChain — partial final report
 
 **Status: partial implementation and partial AWS demonstration.** This report describes verified work and current limits; it is not a claim of full project completion or final submission receipt.
 
 **Student:** Shazaib Dawood (sdawo2@uic.edu), solo submission. The student is the sole student contributor and accepts 100% responsibility for project direction, decisions, review, and narration. This does not claim authorship of professor-provided assignment or starter material, upstream code, or dependencies. The course project builds on the upstream public ScholarChain repository, credited at https://github.com/0x1DOCD00D/ScholarChain; existing licenses are preserved. AI tools assisted implementation and audit; they are not human team members.
+### Individual contribution table
 
-**Deadline:** November 30, 2026, 6:00 PM CST. The repository URL must be submitted in the designated Microsoft Teams Project-Assignments response. No assignment receipt is claimed.
+The student is the sole student contributor and remains responsible for the project. This table assigns responsibility and credit; it does not claim that every line of code was handwritten or estimate labor percentages.
+
+| Area required by the README | Student contribution and accountability | AI / agent assistance and limits |
+|---|---|---|
+| Architecture | Set the project goals, system boundaries, evidence standards, risk limits, and final design decisions. | Assisted with design alternatives, code, and audits; no claim that every planned backend or workflow is operational. |
+| Prompting | Supplied objectives, constraints, task direction, and acceptance criteria; reviewed and selected final task instructions. | Drafted or refined implementation and analysis prompts. The public source does not contain a complete prompt archive. |
+| Ratification | Retains human decision authority and made explicitly recorded decisions. Ratification is claimed only where a human record exists; the inactive Phase 1 policy is not represented as ratified. | Offered recommendations and prepared records; tools cannot ratify, approve deployment, or substitute for professor decisions. |
+| Implementation review | Reviewed work and evidence, directed corrections and scope changes, and owns the submission decisions. | Assisted implementation and bounded checks. This report does not attribute all source lines to the student or claim full independent review of every phase. |
+| Datasets | Chose and constrained data scope; reviewed source and licensing evidence and the resulting quality/fit limitations. | Assisted with acquisition, parsing, manifests, and bounded analyses. Full integration of every designed dataset is not claimed. |
+| Experiments | Set run boundaries and stop decisions; reviewed the bounded AWS and local results and their limitations. | Assisted with scripts, execution, measurements, and structural audits. No unsupported quality or scaling results are claimed. |
+| Documentation | Directed and reviewed the final report, evidence index, and release materials; owns the accuracy of submitted claims. | Assisted with drafting, synthesis, and link/hash preparation. Human review remains the student's responsibility. |
+| Demonstration | Responsible for the final presentation and narration. Recording and final footage remain pending until actually captured. | Assisted with the scene plan and evidence viewer; no generated or staged footage is presented as a real execution. |
+
+**Manual-versus-agent disclosure.** The student manually supplied scope, priorities, constraints, risk decisions, human review, and release accountability. AI assistants contributed implementation, analysis, checks, evidence aggregation, and documentation support under that direction. Available records do not provide a complete task-by-task authorship or time ledger, so no human/AI work-share percentage is asserted. AI tools are not listed as team members.
+
+**Deadline:** November 30, 2026, 6:00 PM CST. The designated Microsoft Teams Course project assignment shows Turned in with the public repository URL attached. The receipt displays November 30, 2026, at 4:01 PM; the timezone is not labeled. The URL submission is verified; a grade or professor acceptance is not. See the [public-safe receipt summary](../submission/evidence/teams-submission-summary.public-safe.v01.json).
 
 ## 1. Problem and motivation
 
@@ -28,7 +44,7 @@ Roles divide implementation, testing, infrastructure, deployment, evaluation, an
 
 ## 6. Human review and repair gates
 
-The student directed and reviewed the work; AI-assisted findings did not authorize infrastructure changes. Plan31 is designated as the final execution attempt and is in progress. The material packet is not approved or applied in this report; the final outcome is pending verified receipts and report refresh.
+The student directed and reviewed the work. Plan31 is the designated final execution attempt. Verified records show all seven application-image ECR publications/readbacks passed, Terraform apply succeeded, and post-state inventory verified 204 resources at state serial 349. The runner stopped at output discovery with `output_missing_verification_smoke_cluster_arn` because the required Terraform output was unavailable. One STS identity read occurred; zero ECS API calls and zero RunTask calls followed, no task ARN was created, and no task compute launched. There was no retry or further AWS effect. No ECS health, running-service, API, or model result is claimed.
 
 ## 7. Hadoop pipeline
 
@@ -60,11 +76,11 @@ A saved local Docker probe ran with networking disabled: health and readiness re
 
 ## 14. Infrastructure and Plan31
 
-Plan31 is the designated final attempt; its final reviewed plan and execution results are pending. A prior saved plan summary reported 3 creates, 1 update, 3 Terraform cloud deletes, and 200 no-ops. The three deletes were two old EMR alarms and the terminated cluster's scaling policy, not merely local metadata. Refresh this section from the final Plan31 receipt before release. The intended publication scope is seven application images across seven repositories, with a bounded ECS verification only if approved; these are not yet outcome claims here.
+Plan31 produced seven application-image publications/readbacks across seven ECR repositories, with no operator image. Terraform apply succeeded: 3 resources added, 1 changed, and 3 destroyed. The post-state inventory verified 204 resources at serial 349. See the [public-safe Plan31 progress summary](../submission/evidence/plan31-progress.public-safe.v01.json). The runner could not read explicit Terraform state outputs; runtime-stage verification submitted zero tasks and records NOT SUBMITTED. No retry or further AWS effect occurred. This report claims no ECS health, running application service, API response, or model inference. This is an infrastructure and registry milestone, not a running-service result.
 
 ## 15. Build, deployment, and reproduction
 
-A fresh anonymous clone of public commit 671d7bbdcf95d8c2e5ca7a6f5d706fcf6c67c56e passed sbt compile offline on JDK 17 and pinned sbt 1.11.7: seven modules, 102 Scala and 4 Java sources, exit code 0 in 136 seconds. Source/build inputs were checked against qualified revision 463d6a7beeee4b522de26031c022d5bb4d80a67a. Tests and sbt check were not run in this compile. See the safe [compile summary](../submission/evidence/public-commit-compile-summary.public-safe.v01.json). Historical local qualification at the earlier revision separately records 731/731 check executions, package evidence, and 13 model-free probe groups.
+The reproducible code-and-fixture checkpoint is 671d7bbdcf95d8c2e5ca7a6f5d706fcf6c67c56e. An anonymous clone of that checkpoint passed sbt compile offline on JDK 17 and pinned sbt 1.11.7: seven modules, 102 Scala and 4 Java sources, exit code 0 in 136 seconds. Source/build inputs were checked against qualified revision 463d6a7beeee4b522de26031c022d5bb4d80a67a. Tests and sbt check were not run in this compile. See the safe [compile summary](../submission/evidence/public-commit-compile-summary.public-safe.v01.json). Later commits add submission-report/video documentation; identify the final submitted revision from GitHub history and the actual assignment receipt. Historical local qualification at the earlier revision separately records 731/731 check executions, package evidence, and 13 model-free probe groups.
 
 ## 16. Security
 
@@ -76,7 +92,7 @@ The project calls for synchronized scale-out and scale-in evidence, including la
 
 ## 18. Retrieval and answer evaluation
 
-The student reports two supplied CSVs of 62 cases each, human-first and GPT-checked for relevance. Original pre-GPT files are unavailable and judgment changes are unverified. The November 21 report's ratings-pending entry remains an earlier record; no case-set mapping is asserted. Relevance judgments are not generated-answer ratings. Generated-answer-quality ratings remain pending, and untouched independent human judgments are not verified. Raw rating and evaluator materials are not included in this public-safe report bundle.
+The human-reported process is that humans reviewed first and GPT checked afterward. A structural audit now confirms that both supplied post-GPT CSVs bind to all 62 frozen packet cases and candidate IDs; their labels agree across 62/62 cases. Each file contains 17 zero, 2 one, 4 two, and 39 unknown ratings. This is file agreement only, not independent-human reliability. The mapping has 16 ambiguities; 44 cases lack an observed rank, while 18 have one or more. Those gaps prevent a complete relevance reduction. The supplied metadata describes AI-generated repeat reviews and does not disprove the earlier reported human pass. Original pre-GPT files are unavailable, so judgment changes remain unverified. The November 21 ratings-pending entry is preserved as an earlier record. These relevance files do not evaluate generated-answer quality, which remains pending. Raw rating and evaluator materials are not included; see the [public-safe structural summary](../submission/evidence/relevance-structure-summary.public-safe.v01.json).
 
 ## 19. Factory evaluation
 
@@ -84,19 +100,19 @@ Local qualification verifies bounded checks, not population rates of agent accep
 
 ## 20. Cost
 
-The gross-before-credit cap is $25. Actual cumulative gross billing is unknown. The Plan30 66-cent figure is a bounded resource-lifecycle proxy, not the project invoice. The current CloudFormation model's $22.88 is conditional context, not incurred cost or authorization. No total spend is asserted.
+The gross-before-credit cap is $25. Actual cumulative gross billing is unknown. The Plan30 66-cent figure is a bounded resource-lifecycle proxy, not the project invoice. The conditional campaign cost model's $23.36 is conditional context, not incurred cost or authorization. No total spend is asserted.
 
 ## 21. Execution boundary
 
-Plan30 produced Hadoop outputs, but Spark was not submitted. The data-fit limits prevented claiming completion of the integrated graph pipeline. Plan31 remains a separate final attempt whose outcome must be recorded from actual receipts.
+Plan30 produced Hadoop outputs, but Spark was not submitted. The data-fit limits prevented claiming completion of the integrated graph pipeline. Plan31 ECR publication and Terraform apply are verified; the separate runtime task remains not submitted, so service health remains unknown.
 
 ## 22. Validity
 
-This report combines a bounded AWS Hadoop run, historical local cohorts, local qualification, fresh-clone compilation, and user-reported relevance provenance. Their denominators and scopes differ. Missing billing, generated-answer ratings, or deployment evidence is unknown or pending, not zero or success.
+This report combines a bounded AWS Hadoop run, historical local cohorts, local qualification, fresh-clone compilation, and user-reported relevance provenance. Their denominators and scopes differ. Gross billing and generated-answer ratings remain unknown/pending. Infrastructure apply is verified, while runtime task/service evidence remains absent.
 
 ## 23. Limitations
 
-There is no Plan30 Spark result, full-scale integrated pipeline, verified deployed application, model inference, measured elasticity, generated-answer-quality rating, or reconciled invoice. Plan31 publication and ECS evidence must be added only after verified execution.
+There is no Plan30 Spark result, full-scale integrated pipeline, verified running application, model inference, measured elasticity, generated-answer-quality rating, or reconciled invoice. Plan31 ECR publication and infrastructure apply succeeded; runtime task/service evidence remains unverified.
 
 ## 24. Lessons
 
@@ -106,9 +122,10 @@ Bind each claim to its source and scope. A local check is not a deployment; a pl
 
 Clone the public repository and follow the [README setup and run instructions](../README.md). The bounded compile is recorded above; tests and full check are not claimed. Plan30 cluster termination is verified, but account-wide resource absence, final billing, and cleanup closure are not. Retained artifacts remain subject to their recorded retention deadline.
 
-## Evidence and release handoff
+## D03 phase evidence and release handoff
 
-This report is a candidate for reports/final-report.md. Its links target existing public-stage files plus the two safe projections supplied alongside this report under submission/evidence/. Before publication, verify each relative link after staging, refresh Plan31 with actual receipts, and preserve the $25 gross cap. Submit the repository URL in the designated Teams assignment and record the actual receipt. No raw rating/evaluator source or private evidence paths are included.
+The [public-safe course-phase index](D03-PHASE-STATUS-PROVENANCE-INDEX.v04.md) summarizes selected phase status and source hashes. It is not a complete archive of prompts, role reports, human gates, repairs, or commits. Missing records are called out rather than inferred.
 
+## Submission and video status
 
-
+The public repository URL was turned in through the designated Teams Course project assignment at the displayed time of 4:01 PM on November 30, 2026 (timezone not labeled). This is a submission receipt, not a grade or full-project acceptance. The latest intended pre-deadline revision is identifiable in GitHub history. Recorded evidence-viewer footage and narration scripts are prepared; the student's narration and final video assembly remain pending until supplied.
