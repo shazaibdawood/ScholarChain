@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Frozen source-grounded Phase 4 input for Phase 5 resolver integration tests",
+  "runId": "run-c241111a-9085-4764-a348-bbf951506d2f",
+  "snapshotVersion": "bounded-371e65562601f337",
+  "graphExportRoot": "docs/agent-runs/phase-04/local-output/acquired/run=run-c241111a-9085-4764-a348-bbf951506d2f/snapshot=bounded-371e65562601f337/graph-export/schema_version=1",
+  "candidateCounts": {
+    "total": 60,
+    "Researcher": 30,
+    "Work": 30,
+    "uniqueUnorderedPairs": {
+      "Researcher": 28,
+      "Work": 18
+    }
+  },
+  "sourceKindsRequired": [
+    "author-mention",
+    "author-paper",
+    "block-report",
+    "exact-index",
+    "institution",
+    "match-candidate",
+    "metadata",
+    "pair-candidate",
+    "profile",
+    "team",
+    "topic",
+    "work"
+  ],
+  "integrity": {
+    "matchCandidatePartSha256": {
+      "part-r-00000.gz": "ab18307f389156fc3f69dea8d8b8a8fb2c65364e881b4ef020b6932c8f21d49e",
+      "part-r-00001.gz": "d8e72aa285b00b4c59ed6928bc612b6802cade8c68aeedb0556209115d21e1bb"
+    }
+  }
+}

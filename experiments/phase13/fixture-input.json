@@ -1,0 +1,10 @@
+{
+  "designation": "local-test-fixture",
+  "fixtureId": "phase13-bounded-collector-v1",
+  "modelFree": true,
+  "observations": [
+    {"id": "synthetic-001", "value": 2},
+    {"id": "synthetic-002", "value": 4},
+    {"id": "synthetic-003", "value": 6}
+  ]
+}

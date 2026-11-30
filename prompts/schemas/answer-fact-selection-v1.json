@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "scholarchain://rag/answer-fact-selection/v1",
+  "title": "ScholarChain synthesis fact selection v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["selectedEvidenceIds", "style"],
+  "properties": {
+    "selectedEvidenceIds": {"type": "array", "maxItems": 20, "uniqueItems": true, "items": {"type": "string", "pattern": "^evidence:[0-9a-f]{64}$"}},
+    "style": {"const": "concise"}
+  }
+}

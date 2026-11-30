@@ -1,0 +1,30 @@
+{
+  "ordinal": 15,
+  "doi": "https://doi.org/10.1080/10705519909540118",
+  "source_url": "https://api.crossref.org/works/https%3A%2F%2Fdoi.org%2F10.1080%2F10705519909540118",
+  "retrieved_at": "2026-10-19T05:23:40.051094+00:00",
+  "response_headers": {
+    "date": "Mon, 19 Oct 2026 05:23:40 GMT",
+    "content-type": "application/json",
+    "transfer-encoding": "chunked",
+    "connection": "close",
+    "access-control-expose-headers": "Link",
+    "access-control-allow-headers": "X-Requested-With, Accept, Accept-Encoding, Accept-Charset, Accept-Language, Accept-Ranges, Cache-Control",
+    "access-control-allow-origin": "*",
+    "server": "Jetty(9.4.40.v20210413)",
+    "x-rate-limit-limit": "1",
+    "x-rate-limit-interval": "1s",
+    "x-concurrency-limit": "1",
+    "x-api-pool": "public-array",
+    "permissions-policy": "interest-cohort=()",
+    "strict-transport-security": "max-age=31536000;"
+  },
+  "raw_bytes": 8065,
+  "raw_sha256": "0ef56c4409b905d8ba0b1752654a0f306ed2beca324ba64e73ac2735239bbfa0",
+  "transformed_sha256": "be2c0187e511d5bca7669c615f7309e3b2f6efafabe3ec994a1e11c178169f3e",
+  "transformed_bytes": 8116,
+  "openalex_source_id": "https://openalex.org/W2071666535",
+  "transformation_lineage": "raw Crossref DOI response -> message record envelope; no fields inferred",
+  "license_or_terms": "Crossref metadata terms; public bibliographic metadata only",
+  "elapsed_seconds": 0.149
+}

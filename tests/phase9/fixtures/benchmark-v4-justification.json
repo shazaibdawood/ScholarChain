@@ -1,0 +1,33 @@
+{
+  "metadataVersion": "phase9-benchmark-v4-justification",
+  "preservation": "v3 fixture remains unchanged. v4 retains all 41 IDs, question strings, scriptedPlan values, protocolSetup values, and numeric fact expectations.",
+  "metricComparatorCorrection": "Metric facts are compared as recursively canonicalized JSON objects. This removes insertion-order sensitivity without changing any expected values or fields.",
+  "fulfillmentCorrection": "Full request fulfillment requires both expected and observed Answered disposition. Clarifications, safe abstentions, and blocked requests count only toward contract correctness, not answer fulfillment.",
+  "sourceContracts": [
+    "modules/rag/src/main/scala/edu/uic/scholarchain/rag/RuntimeWorkflow.scala: staged identity-resolution order, semantic retrieval after resolution, precondition guard order, bounded path-stage outcome.",
+    "modules/rag/src/main/scala/edu/uic/scholarchain/rag/RuntimeModel.scala: typed metric evidence fields remain exact independent of JSON object insertion order."
+  ],
+  "sourceDerivedExpectationCorrections": [
+    {
+      "id": "evidence-01",
+      "correction": "Ada resolves before semantic retrieval fails; preserve the successfully resolved identity in audit expectations.",
+      "source": "RuntimeWorkflow.scala resolves named identities before SemanticContext retrieval; these plans request RankResearchers then SemanticContext."
+    },
+    {
+      "id": "citation-01",
+      "correction": "Ada resolves before semantic retrieval fails; preserve the successfully resolved identity in audit expectations.",
+      "source": "RuntimeWorkflow.scala resolves named identities before SemanticContext retrieval; these plans request RankResearchers then SemanticContext."
+    },
+    {
+      "id": "depth-limit-01",
+      "correction": "Both path endpoints resolve before bounded path search returns DepthExhausted.",
+      "source": "RuntimeWorkflow.scala resolves both shortest-path names before PathFinderAgent; PathFinder reports partial DepthExhausted."
+    },
+    {
+      "id": "institution-03",
+      "correction": "The multiple-filter guard runs before identity resolution or TeamSize metric-type validation; expect that guard's abstention.",
+      "source": "RuntimeWorkflow.scala checks multiFilter first and chooses multiple-filters-unsupported before TeamSize metric handling."
+    }
+  ],
+  "noRuntimeOutputDerivedExpectations": true
+}

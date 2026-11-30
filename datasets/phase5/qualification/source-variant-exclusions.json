@@ -1,0 +1,45 @@
+{
+  "schema_version": "phase5-qualification-v1",
+  "packet_pairs_sha256": "1766c83502182471ec677aa99148c295e5b6b441760d832f84a283cc5d9805a7",
+  "excluded_pair_id_sha256": "a963dfe34f8e4fe48d326cd45da9d960bafd4180aca82b2a57d4a9f6a9ffef94",
+  "excluded_pair_id": "researcher:openalex-author:https://openalex.org/A5086198262@https://openalex.org/W2112796928~openalex-author:https://openalex.org/A5086198262@https://openalex.org/W2112796928",
+  "qualification_rule": "exclude this self-pair from human-gold qualifying counts and final metrics; retain it in the frozen packet as source-anomaly diagnostics only",
+  "qualifying_counts": {
+    "full_packet_pairs": 359,
+    "work_pairs": 120,
+    "researcher_pairs": 239,
+    "recommended_pairs": 240,
+    "recommended_work_pairs": 120,
+    "recommended_researcher_pairs": 120,
+    "recommended_excluded_pairs": 0
+  },
+  "source_trace": {
+    "dataset": "OpenAlex",
+    "source_file": "datasets/phase5/sources/openalex.json",
+    "source_file_sha256": "2b08887c2c9044fabff7d070b665f04c713bcc7ca3ff9a0dd2b34bcce5a683dd",
+    "work_id": "https://openalex.org/W2112796928",
+    "author_id": "https://openalex.org/A5086198262",
+    "doi": "https://doi.org/10.1109/5.726791",
+    "title": "Gradient-based learning applied to document recognition",
+    "year": 1998,
+    "occurrences": [
+      {
+        "ordinal": 0,
+        "raw_author_name": "Y. Lecun",
+        "author_position": "first",
+        "institution": "AT&T (United States)",
+        "variant_sha256": "74d4b269994789866669d8963cea55ecd366aca8acb6e92f4c6eb304b3cf6dc5"
+      },
+      {
+        "ordinal": 1,
+        "raw_author_name": "Y. Bengio",
+        "author_position": "middle",
+        "institution": "Universit� de Montr�al",
+        "variant_sha256": "83ff911f9dc8a133e2a21bc382f0b260906b60f8d35cf4f5424b96a6611c2642"
+      }
+    ]
+  },
+  "human_label": null,
+  "diagnostic_only": true,
+  "packet_and_annotations_unchanged": true
+}

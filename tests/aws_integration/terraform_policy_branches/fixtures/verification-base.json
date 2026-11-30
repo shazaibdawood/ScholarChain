@@ -1,0 +1,220 @@
+{
+  "scholarchain": {
+    "production": {
+      "allowNonLoopback": true,
+      "bindHost": "0.0.0.0",
+      "credentialBindings": [
+        {
+          "envName": "SCHOLARCHAIN_VECTOR_TOKEN",
+          "principalId": "service:vector",
+          "scopes": [
+            "internal:vector"
+          ]
+        }
+      ],
+      "embeddingArtifactSha256": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+      "embeddingDimension": 384,
+      "embeddingLicenseId": "Apache-2.0",
+      "embeddingModelId": "sentence-transformers/all-MiniLM-L6-v2",
+      "embeddingModelRevision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "embeddingSettings": {
+        "chunkerVersion": "unicode-utf8-codepoint-v1",
+        "inputLimitTokens": "256",
+        "normalization": "l2",
+        "pooling": "attention-mask-mean",
+        "settingsHash": "1f6e0b43457af0de62578e61de51d87cb7cee0a98d47ed074e5b7f375691ab7e",
+        "templateVersion": "phase8-template-v1"
+      },
+      "indexes": {
+        "collaboration-community-v1": "collaboration-community-v1",
+        "collaboration-path-v1": "collaboration-path-v1",
+        "paper-abstract-v1": "paper-abstract-v1",
+        "researcher-profile-v1": "researcher-profile-v1",
+        "topic-institution-summary-v1": "topic-institution-summary-v1"
+      },
+      "physicalTables": {
+        "ArtifactRegistry": "scholarchain-local-ArtifactRegistry",
+        "EntityLinkCache": "scholarchain-local-EntityLinkCache",
+        "EvidenceBundle": "scholarchain-local-EvidenceBundle",
+        "QuerySession": "scholarchain-local-QuerySession",
+        "RunLedger": "scholarchain-local-RunLedger"
+      },
+      "port": 8080,
+      "region": "us-east-2",
+      "role": "vector",
+      "rpcTargetHosts": [],
+      "rpcTargets": {},
+      "runtime": {
+        "accountId": "001234567890",
+        "applicationArtifactSha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "applicationCandidateContentSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "applicationSourceKind": "UNCOMMITTED_CANDIDATE",
+        "applicationSourceRevision": "b34cbb37496a2c2d0d1b7b79296ef93c05267f95",
+        "awsCredentialEnvironmentNames": {},
+        "credentialMode": "ecs-task-role",
+        "ecsCredentialsRelativeUriEnvironmentName": "AWS_CONTAINER_CREDENTIALS_RELATIVE_URI",
+        "miniLm": null,
+        "models": {
+          "allowedModelIds": [
+            "synthetic-planner-v1",
+            "synthetic-synthesis-v1"
+          ],
+          "plannerModelId": "synthetic-planner-v1",
+          "synthesisModelId": "synthetic-synthesis-v1"
+        },
+        "neptuneEndpoint": "https://synthetic.invalid:8182",
+        "publishedRun": {
+          "bucket": "scholarchain-local-reports-001234567890",
+          "expectedProof": {
+            "artifactInventorySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "bindingFileSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "evidenceRun": "synthetic-role-config-proof",
+            "files": [
+              {
+                "bytes": 1,
+                "path": "synthetic-proof.json",
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              }
+            ],
+            "relationInventorySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "runId": "run-role-config-synthetic",
+            "storageAuditSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "expectedRun": {
+            "buildHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "codeHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "identityResolutionHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "policyHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "policyVersion": "synthetic-policy-v1",
+            "runId": "run-role-config-synthetic",
+            "sourceHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "sourceSnapshot": "synthetic-role-config-source",
+            "windowEnd": null,
+            "windowLabel": null,
+            "windowStart": null
+          },
+          "fixture": {
+            "bytes": 1,
+            "key": "reports/phase6/synthetic-fixture.json",
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "sources": [
+              {
+                "bytes": 1,
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "uri": "s3://scholarchain-local-reports-001531385091/reports/phase6/synthetic-source.json",
+                "versionId": "synthetic-source-version"
+              }
+            ],
+            "versionId": "synthetic-fixture-version"
+          },
+          "fixtureSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "maxFixtureBytes": 1024,
+          "maxProofObjectBytes": 1024,
+          "prefix": "reports/published/",
+          "proofObjectsByPath": {
+            "synthetic-proof.json": {
+              "bytes": 1,
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "uri": "s3://scholarchain-local-reports-001531385091/reports/phase6/synthetic-proof.json",
+              "versionId": "synthetic-proof-version"
+            }
+          }
+        },
+        "queue": null,
+        "runId": "run-role-config-synthetic",
+        "sourceId": "synthetic-role-config-source",
+        "stateMachineArn": null,
+        "stateMachineDefinitionSha256": null,
+        "storage": {
+          "evidenceBucket": "scholarchain-local-reports-001234567890",
+          "evidencePrefix": "reports/published/",
+          "maxScopeBytes": 1048576,
+          "maximumRequestBytes": 65536,
+          "maximumRequests": 4,
+          "maximumResponseBytes": 65536,
+          "metricIndexBindings": {
+            "collaboration-community-v1": "collaboration-community-v1",
+            "collaboration-path-v1": "collaboration-path-v1",
+            "paper-abstract-v1": "paper-abstract-v1",
+            "researcher-profile-v1": "researcher-profile-v1",
+            "topic-institution-summary-v1": "topic-institution-summary-v1"
+          },
+          "perRequestTimeoutMillis": 3000,
+          "scopeTimeoutMillis": 10000,
+          "semanticDimension": 384,
+          "semanticModelId": "f56dae01210b8de3a6b78bd2e0e645635c5c2ab8f2728aceb57dc81ba6da6712"
+        },
+        "taskRoleArn": "arn:aws:iam::001234567890:role/synthetic-vector",
+        "tls": {
+          "peerTrustPasswordEnvironmentName": "SCHOLARCHAIN_TLS_PEER_PASSWORD",
+          "peerTrustStore": null,
+          "peerTrustStoreBase64EnvironmentName": "SCHOLARCHAIN_TLS_PEER_TRUST_B64",
+          "serverKeyStore": null,
+          "serverKeyStoreBase64EnvironmentName": "SCHOLARCHAIN_TLS_SERVER_KEYSTORE_B64",
+          "serverPasswordEnvironmentName": "SCHOLARCHAIN_TLS_SERVER_PASSWORD"
+        },
+        "vectorBucketName": "scholarchain-local-semantic-001234567890",
+        "vectorIndexes": [
+          {
+            "dimension": 384,
+            "distanceMetric": "cosine",
+            "modelVersion": "f56dae01210b8de3a6b78bd2e0e645635c5c2ab8f2728aceb57dc81ba6da6712",
+            "name": "researcher-profile-v1"
+          },
+          {
+            "dimension": 384,
+            "distanceMetric": "cosine",
+            "modelVersion": "f56dae01210b8de3a6b78bd2e0e645635c5c2ab8f2728aceb57dc81ba6da6712",
+            "name": "collaboration-community-v1"
+          },
+          {
+            "dimension": 384,
+            "distanceMetric": "cosine",
+            "modelVersion": "f56dae01210b8de3a6b78bd2e0e645635c5c2ab8f2728aceb57dc81ba6da6712",
+            "name": "paper-abstract-v1"
+          },
+          {
+            "dimension": 384,
+            "distanceMetric": "cosine",
+            "modelVersion": "f56dae01210b8de3a6b78bd2e0e645635c5c2ab8f2728aceb57dc81ba6da6712",
+            "name": "collaboration-path-v1"
+          },
+          {
+            "dimension": 384,
+            "distanceMetric": "cosine",
+            "modelVersion": "f56dae01210b8de3a6b78bd2e0e645635c5c2ab8f2728aceb57dc81ba6da6712",
+            "name": "topic-institution-summary-v1"
+          }
+        ],
+        "workerBusinessId": "synthetic-role-config-business",
+        "workflow": {
+          "auditProvenance": {
+            "derivation": "synthetic-validation-only",
+            "observedAt": "2026-11-20T00:00:00Z",
+            "parentIds": [],
+            "policyVersion": "synthetic-policy-v1",
+            "runId": "run-role-config-synthetic",
+            "schemaVersion": 1,
+            "snapshotVersion": "synthetic-snapshot-v1",
+            "sourceName": "synthetic-role-config-source",
+            "sourceRecordId": "synthetic-record",
+            "sourceType": "ScholarChain",
+            "sourceUri": null
+          },
+          "defaultWindow": null,
+          "graphRunId": "run-role-config-synthetic",
+          "identityRunId": "run-role-config-synthetic",
+          "maxEvidenceBytes": 65536,
+          "maxEvidenceItems": 10,
+          "maxExpandedNodes": 20,
+          "maxModelCalls": 2,
+          "maxModelInputUtf8Bytes": 65536,
+          "maxModelOutputTokens": 1024,
+          "maxPathDepth": 2,
+          "maxResults": 10,
+          "stageDeadlineMillis": 10000
+        }
+      }
+    }
+  }
+}

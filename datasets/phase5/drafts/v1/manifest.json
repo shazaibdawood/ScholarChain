@@ -1,0 +1,18 @@
+{
+  "schema_version": "phase5-review-v1",
+  "records": 440,
+  "work_records": 200,
+  "researcher_records": 240,
+  "development_records": 40,
+  "final_evaluation_records": 400,
+  "final_work_records": 200,
+  "final_researcher_records": 200,
+  "human_labels_present": false,
+  "split_rule": "all work pairs final; first 40 researcher pairs development and remaining 200 researcher pairs final; source/entity overlap audit required; repeated contexts limit complete disjointness",
+  "source_files": {
+    "crossref.json": "cb09db4030a6c11593cedaf758f7948a67af67b2f1abb6d6d923d492f6095753",
+    "crossref.provenance.json": "206529b5ea9c5d2163d1f91e4e2d8a124fdd04c666af29d1373f2ac3f38b0238",
+    "openalex.json": "2b08887c2c9044fabff7d070b665f04c713bcc7ca3ff9a0dd2b34bcce5a683dd",
+    "openalex.provenance.json": "f11f7fc1d9bbed0a92a408e8e02e251b4272ed63937f91739a9151c7eb100c72"
+  }
+}

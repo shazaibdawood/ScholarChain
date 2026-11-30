@@ -1,0 +1,11 @@
+# Phase 5 human review supplement — 2026-11-01
+
+This frozen diagnostic supplement contains 24 pairs total: 8 Work and 16 researcher. The workload is 24 pairs. Every label remains blank. The 22 acquired shared-DOI Work pairs were already in the old packet and all 22 were in the preserved human Work receipt; details are in `work-overlap-diagnostic.json`. The new Work pairs come from distinct records in the frozen ordinary OpenAlex/Crossref 200+200 snapshots and were ranked by rare shared title tokens, year proximity, and stable IDs. They are lexical-confusability candidates, not asserted matches; full titles, original DOIs, and source IDs are retained.
+
+Researcher rows compare source author contexts from acquired DOI-linked publications: selected corresponding contexts had exact nonempty ORCID or exact normalized names; distinct coauthor contexts are separate author entries on the same publication. The browser review presents neutral instructions and raw evidence only. Candidate selection rules remain in `manifest.json`.
+
+Pair-ID overlap and reviewed-label overlap with the old receipt are both zero. The new candidate screening reduces canonical OpenAlex author-ID and ORCID overlap with old reviewed researcher labels to 0 and 0, respectively. Source publication-context overlap remains 6 of 18 contexts; exact intersecting IDs are listed in the manifest. Thus this supplement is not an unseen holdout and cannot support population-generalization claims.
+
+Selection is deterministic and capped at two uses per researcher anchor; Work rows use unique OA and Crossref records and do not overlap old reviewed work records. Original OpenAlex author IDs and ORCIDs are preserved. Crossref has no stable author identifier in these envelopes; its author contexts use actual DOI plus source author position, explicitly as source references. No missing affiliation is inferred.
+
+`pair-source-map.jsonl` follows the existing PairSourceMap input contract and carries source record, retrieval time, URI, title/year/DOI, author display names, ORCIDs where supplied, institutions where supplied, and coauthors from the actual records. The manifest binds the packet, map, qualification, split, old receipt, source envelopes and provenance sidecars. This is a supplement/diagnostic sample, not representative and not unseen holdout.

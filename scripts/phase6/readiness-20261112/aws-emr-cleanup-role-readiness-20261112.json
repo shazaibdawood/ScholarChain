@@ -1,0 +1,59 @@
+{
+  "capturedAtUtc": "2026-11-12T08:43:27Z",
+  "scope": {
+    "account": "001531385091",
+    "region": "us-east-2",
+    "profile": "scholarchain-readiness"
+  },
+  "roleLookup": {
+    "argv": [
+      "aws",
+      "iam",
+      "get-role",
+      "--role-name",
+      "AWSServiceRoleForEMRCleanup",
+      "--profile",
+      "scholarchain-readiness",
+      "--region",
+      "us-east-2",
+      "--no-cli-pager",
+      "--output",
+      "json"
+    ],
+    "exitCode": 1,
+    "sanitizedStdout": "",
+    "sanitizedStderr": "aws: [ERROR]: An error occurred (NoSuchEntity) when calling the GetRole operation: The role with name AWSServiceRoleForEMRCleanup cannot be found."
+  },
+  "createServiceLinkedRoleSimulation": {
+    "argv": [
+      "aws",
+      "iam",
+      "simulate-principal-policy",
+      "--policy-source-arn",
+      "arn:aws:iam::001531385091:role/managed/AccountFullAccessRole",
+      "--action-names",
+      "iam:CreateServiceLinkedRole",
+      "--resource-arns",
+      "arn:aws:iam::001531385091:role/aws-service-role/elasticmapreduce.amazonaws.com/AWSServiceRoleForEMRCleanup",
+      "--context-entries",
+      "aws:RequestedRegion=us-east-2; iam:AWSServiceName=elasticmapreduce.amazonaws.com; aws:PrincipalArn=arn:aws:iam::001531385091:role/managed/AccountFullAccessRole; aws:PrincipalAccount=001531385091",
+      "--profile",
+      "scholarchain-readiness",
+      "--region",
+      "us-east-2",
+      "--no-cli-pager",
+      "--output",
+      "json"
+    ],
+    "exitCode": 0,
+    "sanitizedResult": {
+      "action": "iam:CreateServiceLinkedRole",
+      "decision": "allowed",
+      "missingContextValues": [],
+      "allowedByOrganizations": true,
+      "matchedPolicy": "AdministratorAccess"
+    },
+    "limitation": "simulation only; no create attempted; does not prove a later EMR request or all IAM/SCP/resource conditions"
+  },
+  "noCloudMutation": true
+}

@@ -1,0 +1,130 @@
+{
+  "schema": "scholarchain.ecr-publication.v9",
+  "releaseMode": "NATIVE_BEDROCK_TITAN_V2_512",
+  "operatorSource": {
+    "baseCommit": "2c4611f24ebf9865c0239246a31957b91c60d270",
+    "root": "C:/s6lc261114",
+    "commit": null,
+    "tree": null,
+    "clean": null,
+    "logicalPath": "scripts/phase14/ecr_publish.py",
+    "publisherSha256": null
+  },
+  "taskEvidenceRoot": "C:/s6lc261114/target/runtime-activation-successor-20261124-02",
+  "account": null,
+  "region": "us-east-2",
+  "appRelease": {
+    "profile": "direct-us-east-2-titan-v2-float-l2-512",
+    "imageId": null,
+    "sourceCommit": null,
+    "candidateContentSha256": null,
+    "platformDigest": null,
+    "sourceManifestPath": null,
+    "sourceManifestSha256": null,
+    "qualificationPath": null,
+    "qualificationSha256": null,
+    "immutableTag": null,
+    "modelDescriptor": {
+      "kind": "embedding-provider-descriptor",
+      "sha256": "32b4614118e3cde71ee68b9bbf4f77e6f6ef9f5ab6a1d9a3df00f8a3ecbc427f",
+      "path": null,
+      "descriptor": {
+        "modelId": "amazon.titan-embed-text-v2:0",
+        "profile": "direct-us-east-2-titan-v2-float-l2-512",
+        "provider": "amazon-bedrock",
+        "request": {
+          "dimensions": 512,
+          "implicitEmbeddingType": "float",
+          "normalize": true
+        },
+        "response": "embedding-float-array",
+        "schema": "scholarchain.embedding-provider-descriptor.v1",
+        "transport": "bedrock-runtime-InvokeModel"
+      }
+    }
+  },
+  "operatorRelease": {
+    "imageId": null,
+    "platformDigest": null,
+    "immutableTag": null,
+    "sourceCommit": null,
+    "sourceTree": null,
+    "runtimeSourceRoot": "C:/s6lc261114/target/runtime-activation-successor-20261124-02/next-preflight/N/phase14-native-adapter-owner-v5-20261125-01/materialization",
+    "runtimeSourceManifestPath": "C:/s6lc261114/target/runtime-activation-successor-20261124-02/next-preflight/N/phase14-native-adapter-owner-v5-20261125-01/materialization/scripts/phase14/private_operator_source_manifest.json",
+    "runtimeSourceManifestSha256": "60dc7c4ce46765940c8b40c68a8744587d1aef2c0c0174cc3a4903f82cfeb376",
+    "runtimeSourceContentSha256": "844ee34909fff78bb17c8f27dac985455345751fcede9927e6bcb85f824d5dff",
+    "awsCliSha256": null,
+    "gitSha256": null,
+    "baseAppImage": null,
+    "imageManifestPath": null,
+    "imageManifestSha256": null,
+    "qualificationPath": null,
+    "qualificationSha256": null,
+    "phase15RuntimeSourceRevision": null
+  },
+  "appImmutableTag": null,
+  "operatorImmutableTag": null,
+  "repositories": {
+    "query": null,
+    "graph": null,
+    "vector": null,
+    "ranking": null,
+    "synthesis": null,
+    "verification": null,
+    "worker": null
+  },
+  "docker": {
+    "path": null,
+    "sha256": null,
+    "endpoint": null,
+    "credentialHelperContextReceiptPath": null,
+    "credentialHelperContextReceiptSha256": null,
+    "credentialHelperName": null,
+    "credentialHelperPath": null,
+    "credentialHelperSha256": null
+  },
+  "aws": {
+    "path": null,
+    "sha256": null,
+    "expectedRoleArn": null,
+    "expectedPrincipalArn": null,
+    "profile": "scholarchain-readiness",
+    "resolverPointerPath": "C:/s6lc261114/target/phase15-cost-model-readiness-20261125-01/PUBLISHER-SDK-RESOLVER-SOURCE-POINTER.actual.json",
+    "resolverPointerSha256": "11eba276af60e532cc22db89e0d559671ec1d0dad8de067d09cb9a2bdf0df822",
+    "contextHelperPath": "C:/s6lc261114/scripts/phase12/windows-runtime-context.py",
+    "contextHelperSha256": "e4f483fe4217f426190206d3121870d8a981d52fce14d3e9373a3f8a6063bf19"
+  },
+  "git": {
+    "path": null,
+    "sha256": null
+  },
+  "requestSha256": null,
+  "maximumRunCents": null,
+  "maximumImageBytes": null,
+  "maximumDurationSeconds": null,
+  "expectedCalls": {
+    "dockerIndexInspect": 2,
+    "dockerPlatformInspect": 2,
+    "dockerTag": 8,
+    "dockerPush": 8,
+    "ecrRepositoryRead": 7,
+    "ecrManifestRead": 8,
+    "stsIdentityRead": 1
+  },
+  "networkExposure": "DOCKER_AND_AWS_INTERNAL_HTTP_CALLS_AND_TRANSFER_BYTES_NOT_EXACTLY_BOUNDED; GROSS_COST_CEILING_AND_WALLTIME_REQUIRED",
+  "cost": {
+    "ledgerPath": null,
+    "ledgerSha256": null,
+    "contextPath": null,
+    "contextSha256": null,
+    "cumulativeCeilingCents": 2500,
+    "reconciledGrossCents": null,
+    "residualCarryCents": null,
+    "runKnownCents": null,
+    "runResidualCents": null
+  },
+  "receiptPath": null,
+  "journalPath": null,
+  "notBeforeUtc": null,
+  "expiresAtUtc": null
+}

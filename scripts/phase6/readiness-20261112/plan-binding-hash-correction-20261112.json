@@ -1,0 +1,34 @@
+{
+  "recordType": "metadata-only plan-binding hash correction",
+  "createdAtUtc": "2026-11-12T09:00:57Z",
+  "originalBinding": {
+    "path": "infra/terraform/phase6-ohio-candidate-20261112/foundation-plan-binding-20261112-final.json",
+    "sha256": "042a163809b2636ed599af5f9fc3ed8ecd23a6a5a3ad1c12aae90a69ecc6d237",
+    "preservedUnmodified": true
+  },
+  "currentBinding": "infra/terraform/phase6-ohio-candidate-20261112/foundation-plan-binding-20261112-current.json",
+  "savedPlan": {
+    "path": "infra/terraform/phase6-ohio-candidate-20261112/foundation-20261112-final.tfplan",
+    "sha256": "8e837fed5012832fda4969004dd0e6dfc19f745921bf0eb270d0ab48cfaf3f9c",
+    "unchanged": true
+  },
+  "configurationFilesChecked": 14,
+  "mismatches": {
+    "scripts/phase6/emr/ohio-candidate-20261112/verify_publication.py": {
+      "previous": "4f9ad596a75023b418c788be8d883e8df6e72cba39ba0a2764a01489e7949fcb",
+      "current": "922066be292bfa6be1e69960623490d8b9b20c1e8fc4c8f3b2c45874f2d15f56"
+    },
+    "scripts/phase6/emr/ohio-candidate-20261112/build_hdfs_stage_manifest.py": {
+      "previous": "cff4d292fac885ea6cf80d254e5534ae3fd8bed43984b8cfdc2d3f1ab735dace",
+      "current": "db69689b98a9ca39823db220c553843e1ad48fcccd1177fcd0ef12f58a8547aa"
+    }
+  },
+  "allOtherRecordedConfigurationHashesMatch": true,
+  "reason": {
+    "scripts/phase6/emr/ohio-candidate-20261112/verify_publication.py": "After the original receipt, candidate-only publication verification was tightened to include the operational helper roles and bind exact S3 VersionIds during full-byte readback; explicit --no-cli-pager/AWS_PAGER suppression was also added to its exact-version AWS read call.",
+    "scripts/phase6/emr/ohio-candidate-20261112/build_hdfs_stage_manifest.py": "After the original receipt, candidate-only manifest generation was tightened to require source and runtime prefixes in the same publication bucket, matching the scoped EC2 S3 permissions."
+  },
+  "TerraformHCLOrVariablesChanged": false,
+  "cloudCalls": 0,
+  "codeOrPlanChanged": false
+}

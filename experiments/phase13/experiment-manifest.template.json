@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "designation": "local-test-fixture",
+  "fixtureId": "phase13-bounded-collector-v1",
+  "humanApproved": false,
+  "modelFree": true,
+  "region": "LOCAL",
+  "sourceCommit": "__MATERIALIZE_ACTUAL_GIT_HEAD__",
+  "candidateContentSha256": "__MATERIALIZE_VERIFIED_CANDIDATE_CONTENT_SHA256__",
+  "resourceLimits": {
+    "maxSeconds": 30,
+    "maxOutputBytes": 65536,
+    "maxItems": 10,
+    "cpuCount": 1,
+    "memoryMiB": 64
+  },
+  "input": {
+    "path": "experiments/phase13/fixture-input.json",
+    "bytes": "__MATERIALIZE_INPUT_BYTES__",
+    "sha256": "__MATERIALIZE_INPUT_SHA256__"
+  }
+}

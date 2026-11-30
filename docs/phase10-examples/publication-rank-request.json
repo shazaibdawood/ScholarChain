@@ -1,0 +1,25 @@
+{
+  "question": "Rank researchers by publication count from 1840 to 1850.",
+  "constraints": {
+    "yearFrom": 1840,
+    "yearTo": 1850
+  },
+  "analysis": {
+    "rankingMetric": "PUBLICATION_COUNT",
+    "includeTeamSize": false,
+    "includeBridgeMetrics": false,
+    "includeCommunities": false,
+    "includePaths": false
+  },
+  "retrieval": {
+    "graphLimit": 10,
+    "vectorLimit": 10,
+    "maxPathDepth": 4
+  },
+  "output": {
+    "includeEvidence": true,
+    "includeScores": false,
+    "includeUncertainty": true
+  },
+  "mode": "synchronous"
+}

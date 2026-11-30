@@ -1,0 +1,30 @@
+{
+  "dataset": "orcid",
+  "deliberate_prefix": false,
+  "omitted_record_offsets": [],
+  "output_bytes": 373,
+  "output_sha256": "5b0e9be03ace17d3a875b0bcd4a1b7296e499e3b4ebc0f9088986df687225960",
+  "parameters": {
+    "compressed_max_bytes": 16384,
+    "decompressed_max_bytes": 1048576,
+    "rate_delay_seconds": 2.0,
+    "record_max": 4,
+    "refresh": true,
+    "url": "https://pub.orcid.org/v3.0/0000-0003-0655-7347/person"
+  },
+  "raw_bytes": 1244,
+  "raw_sha256": "4e167b6790701123cee9afd37477bd4459f78723c9d5d37fa2ed791b9f7d62a3",
+  "records": 1,
+  "retrieved_at": "2026-10-19T00:19:29.287560+00:00",
+  "runId": "9fdb625d-9954-44db-9fb1-f38282cceccc",
+  "schema_version": "orcid-bounded-v2",
+  "source_descriptor_reason": "Bounded validated source-native response; no upstream snapshot digest is asserted.",
+  "source_headers": {
+    "content-type": "application/vnd.orcid+json;charset=UTF-8"
+  },
+  "source_record_ids": [
+    "0000-0003-0655-7347"
+  ],
+  "source_url": "https://pub.orcid.org/v3.0/0000-0003-0655-7347/person",
+  "transformation_lineage": "official response -> bounded status/range/content/size/schema validation -> source-native projection; DBLP HTTP range gzip prefix -> complete records wrapper"
+}

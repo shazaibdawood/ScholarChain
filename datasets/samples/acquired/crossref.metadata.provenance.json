@@ -1,0 +1,31 @@
+{
+  "dataset": "crossref",
+  "deliberate_prefix": false,
+  "output_bytes": 1630,
+  "output_sha256": "a2e20ce15e6ea2957f85e520c9122ee690fb14cb2c2676c194ccfc9237a192ef",
+  "parameters": {
+    "compressed_max_bytes": 262144,
+    "decompressed_max_bytes": 1048576,
+    "record_max": 4,
+    "refresh": false,
+    "url": "https://api.crossref.org/works?rows=4&select=DOI,title,author,published,container-title"
+  },
+  "raw_bytes": 1633,
+  "raw_sha256": "641e06e7d99662ece8bdec99d2ded379be752b076c33b3e112e6f685ba35ab19",
+  "records": 4,
+  "retrieved_at": "2026-10-19T00:05:18.877257+00:00",
+  "runId": "adbd842f-d4ee-4234-a36f-6b1d5d79e877",
+  "schema_version": "crossref-bounded-v2",
+  "source_headers": {
+    "content-type": "application/json"
+  },
+  "source_record_ids": [
+    "10.1002/9781119584414.ch4",
+    "10.1007/bfb0086411",
+    "10.15760/etd.6294",
+    "10.21125/iceri.2016.0535"
+  ],
+  "source_url": "https://api.crossref.org/works?rows=4&select=DOI,title,author,published,container-title",
+  "transformation_lineage": "official response -> bounded status/range/content/size/schema validation -> source-native projection; DBLP HTTP range gzip prefix -> complete records wrapper",
+  "source_descriptor_reason": "Bounded validated source-native response; no upstream snapshot digest is asserted."
+}

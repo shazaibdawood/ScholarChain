@@ -1,0 +1,12 @@
+**
+!Dockerfile
+!target/
+!target/phase2-jobs/
+!target/phase2-jobs/*.jar
+!target/phase13-service/
+!target/phase13-service/**
+!target/phase13-production/
+!target/phase13-production/**
+target/phase13-production/python-runtime/wheels/
+target/phase13-production/python-runtime/wheels/**
+

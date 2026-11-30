@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "github-inspection": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "-e", "GITHUB_PERSONAL_ACCESS_TOKEN", "ghcr.io/github/github-mcp-server", "stdio", "--toolsets=repos,issues,pull_requests", "--read-only"],
+      "env": {"GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_PERSONAL_ACCESS_TOKEN}"}
+    },
+    "aws-inspection": {
+      "command": "uvx",
+      "args": ["awslabs.aws-api-mcp-server@latest"],
+      "env": {"AWS_PROFILE": "${AWS_PROFILE}", "AWS_REGION": "${AWS_REGION}", "READ_OPERATIONS_ONLY": "true"}
+    },
+    "terraform-inspection": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "-e", "ENABLE_TF_OPERATIONS=false", "hashicorp/terraform-mcp-server:1.2.0", "stdio", "--tools=search_provider_docs,get_provider_details,get_latest_provider_version,get_provider_capabilities,search_modules,get_module_details,get_latest_module_version,search_policies,get_policy_details"]
+    },
+    "aws-documentation": {
+      "command": "uvx",
+      "args": ["awslabs.aws-documentation-mcp-server@latest"],
+      "env": {"AWS_DOCUMENTATION_PARTITION": "aws", "FASTMCP_LOG_LEVEL": "ERROR"}
+    }
+  }
+}

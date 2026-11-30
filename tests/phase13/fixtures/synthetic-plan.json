@@ -1,0 +1,13 @@
+{
+  "kind": "SYNTHETIC_PHASE13_PLAN",
+  "sourceCommit": "1dffad321f2aa1203db198e044fcec7488bd2270",
+  "accountId": "123456789012",
+  "region": "us-east-2",
+  "terraformPlan": {
+    "resource_changes": [
+      {"address": "aws_iam_role.worker", "type": "aws_iam_role", "change": {"actions": ["create"]}},
+      {"address": "aws_s3_bucket_policy.data", "type": "aws_s3_bucket_policy", "change": {"actions": ["update"]}},
+      {"address": "aws_dynamodb_table.ledger", "type": "aws_dynamodb_table", "change": {"actions": ["delete", "create"]}}
+    ]
+  }
+}

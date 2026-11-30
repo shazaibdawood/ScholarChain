@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "source_url": "https://fixture.invalid/openalex/synthetic-phase4-v1",
+  "snapshot": "synthetic-phase4-v1",
+  "runId": "run-12345678-1234-4234-8234-123456789abc",
+  "retrieved_at": "2026-01-01T00:00:00Z",
+  "output_sha256": "fbc27fb1adef8165bab52a8b7a5dc88696f9889164db56c30f5459b403ad7899",
+  "output_bytes": 490,
+  "records": 2
+}

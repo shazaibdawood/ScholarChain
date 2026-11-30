@@ -1,0 +1,85 @@
+{
+  "schema": "scholarchain.private-loader-source-build-profile.v1",
+  "sourceAssociation": {
+    "selectedComponentSourceCommit": "f9e969fec02047b9bafccfe0718f57f0f97b9f6a",
+    "selectedComponentSourceTree": "46cec94656f1967f7b7df4a819f9c5332fe2eca3",
+    "scope": "exact source files listed below only; does not qualify or assert a full repository source snapshot",
+    "files": [
+      {
+        "sha256": "daa5fa8e2b5443f46cca263ad534918bbb752e8dc365b7684e8ddac915753f52",
+        "path": "modules/storage/src/awsContract/scala/edu/uic/scholarchain/storage/PublishedStorageLoaderMain.scala"
+      },
+      {
+        "sha256": "5cfe1a890da6c5f9d27cb85db07a0c344b91ec23757c0339a6878259f4a020ea",
+        "path": "modules/storage/src/awsContract/scala/edu/uic/scholarchain/storage/NeptuneStorageBatchPlanner.scala"
+      },
+      {
+        "sha256": "f78fd88c289a8bced21da847bc6a4847b3aa4b6f983e357d7794ba00c01c8a7d",
+        "path": "modules/storage/src/main/scala/edu/uic/scholarchain/storage/Phase7ConsumerPlan.scala"
+      }
+    ]
+  },
+  "actualBuildSourceIdentity": {
+    "requiredForBuild": true,
+    "fields": ["HEAD", "HEAD^{tree}", "clean working tree with no untracked files"],
+    "selectedComponentAssociationIsSeparate": true
+  },
+  "cacheOwnership": {
+    "destinationMustBeFreshAndAbsent": true,
+    "destinationCreatedByRecipe": true,
+    "existingReadOnlySeedRequiredForOfflineBuild": true,
+    "destinationLabels": {
+      "org.scholarchain.private-loader.owner": "build-engineer",
+      "org.scholarchain.private-loader.output-tag": "<local-image-tag>",
+      "org.scholarchain.private-loader.purpose": "private-offline-build-cache"
+    },
+    "seedMountReadOnly": true,
+    "sharedSeedMutated": false,
+    "ownedVolumeDeleted": false,
+    "receiptPath": "<output-dir>/cache-ownership.json"
+  },
+  "baseApplication": {
+    "commit": "8edcd46c5dde47e29226bbf38a9de9515f5ffea1",
+    "expectedLocalImageId": "sha256:729d7286bba8f3b21d21e619921bf7eae1b312c9a80144648090a1cded397ff8",
+    "qualifiedProductionManifestSha256": "a7e93b040b42f474d51c58968f3dea02d8f0e5d889eee82739054bcff6cbef14",
+    "classpathSha256": "1e4dd037bc529c29cfe7ed365db74457b32fe7f622c6bb414b7ccc5b95058884"
+  },
+  "toolchain": {
+    "builderImage": "scholarchain-phase6-normal-check@sha256:0a591018858131241bf9d979d82b89f166aa041f02f6525131613dbd6a043bf",
+    "builderImageId": "sha256:0a591018858131241bf9d979d82b89f166aa041f02f6525131613dbd6a043bf",
+    "jdkVersion": "17.0.20.1",
+    "jdkArchiveSha256": "3808d1d15e3ec6bd5b84057fb5d84c33d8a1536a258146bcea2e603fc726e08e",
+    "sbtVersion": "1.11.7",
+    "sbtLauncherPath": "/cache/sbt-launch-1.11.7.jar",
+    "sbtLauncherSha256": "f92a2095ac75008764fe3b2b793ffe624c4fbef5bfd9b0022e4bc2daf668c651",
+    "sbtRepositoriesPath": "/cache/repositories",
+    "sbtGlobalBase": "/cache/global",
+    "sbtBootDirectory": "/cache/boot",
+    "sbtIvyHome": "/cache/ivy",
+    "compileCommand": "storage/StorageAwsContract/compile",
+    "compileTimeoutSeconds": 900,
+    "classOutputDirs": {
+      "awsContract": "modules/storage/target/scala-3.7.4/storageAwsContract-classes",
+      "main": "modules/storage/target/scala-3.7.4/classes"
+    }
+  },
+  "driverJar": {
+    "referenceSha256": "481376ab4449801a0f98da94b30328a32dfb8f8f50678e8dc841ed1f924808b8",
+    "classInventoryPath": "class-inventory.csv",
+    "entrypointPath": "entrypoint.sh",
+    "entrypointSha256": "476d533f08d2525107bd38e4074c3b77ae539b8885c320cf71b9bd289087cbe3",
+    "requestPath": "/opt/scholarchain/production/loader/input/request.json",
+    "maxRequestBytes": 1048576
+  },
+  "buildDefaults": {
+    "expectedAuxSourceCommit": "f9e969fec02047b9bafccfe0718f57f0f97b9f6a",
+    "expectedBaseAppCommit": "8edcd46c5dde47e29226bbf38a9de9515f5ffea1",
+    "expectedBaseImageId": "sha256:729d7286bba8f3b21d21e619921bf7eae1b312c9a80144648090a1cded397ff8",
+    "expectedBuilderImageId": "sha256:0a591018858131241bf9d979d82b89f166aa041f02f6525131613dbd6a043bf",
+    "network": "none",
+    "dockerPull": false,
+    "testExecution": false,
+    "cloudActions": false,
+    "remotePublication": false
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "scholarchain.phase13.local-cpu-runtime-stage.v1",
+  "authority": {
+    "path": "docs/dependency-ledger.md",
+    "sectionSchema": "scholarchain.phase13.production-runtime-pins.v1",
+    "beginMarker": "<!-- BEGIN SCHOLARCHAIN_PHASE13_PRODUCTION_RUNTIME_PINS_V1 -->",
+    "endMarker": "<!-- END SCHOLARCHAIN_PHASE13_PRODUCTION_RUNTIME_PINS_V1 -->"
+  },
+  "stageRelativePath": "target/phase13-production/python-runtime",
+  "manifestSchema": "scholarchain.phase13.local-cpu-runtime-manifest.v1",
+  "wheelhouseDirectory": "wheels",
+  "requirementsLockPath": "requirements.lock",
+  "offlineInstallManifestPath": "offline-install-manifest.json",
+  "installationMethod": "stdlib-zipfile-unpack-no-code-execution",
+  "networkPolicy": {
+    "metadataHost": "pypi.org",
+    "artifactHost": "files.pythonhosted.org",
+    "httpsOnly": true,
+    "proxies": false,
+    "credentialHelpers": false,
+    "pip": false
+  }
+}

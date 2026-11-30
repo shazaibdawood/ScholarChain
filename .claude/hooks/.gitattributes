@@ -1,0 +1,2 @@
+# Hook scripts must retain LF endings so the shebang and shell parsing survive checkout.
+*.sh text eol=lf

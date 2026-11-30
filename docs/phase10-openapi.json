@@ -1,0 +1,1407 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ScholarChain Local Query API",
+    "version": "0.10.0-local-candidate",
+    "description": "Source-backed Phase 10 local API contract, including an uncommitted retrieval-mode extension candidate that still requires commit, package, and probes; this is not a published API release. Fixture mode is explicit and synthetic; this specification does not imply deployment or answer quality. Enabled HTTP routes can be narrowed by the standalone role selector; role sets are listed per operation. The local fixture profile uses safe ASCII bearer tokens; operational lifecycle commands are documented in docs/phase10-local.md. Before request identifiers are echoed, the service checks presented Authorization values (including duplicates), Proxy-Authorization values and post-scheme components, Cookie values/components, and a match against the configured local bearer token. The token comparison uses bounded constant-time byte windows and never exposes the configured token; a match is rejected even when no Authorization header is present or the route is public. Detected credential-like IDs receive a generic 400 with generated safe IDs in response and logs; header byte limits are checked before parsing."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8080",
+      "description": "Loopback local listener; select the actual port printed by the process when using port 0."
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/healthz": {
+      "get": {
+        "summary": "Liveness",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Handler alive; returns mode and role.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          }
+        },
+        "x-enabled-roles": [
+          "all",
+          "query",
+          "jobs",
+          "evidence",
+          "graph",
+          "explain"
+        ]
+      }
+    },
+    "/readyz": {
+      "get": {
+        "summary": "Role-specific readiness",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Dependencies satisfy this role readiness check.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "x-enabled-roles": [
+          "all",
+          "query",
+          "jobs",
+          "evidence",
+          "graph",
+          "explain"
+        ]
+      }
+    },
+    "/metrics": {
+      "get": {
+        "summary": "Prometheus service, dependency, and no-response metrics",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Prometheus metrics. scholarchain_api_no_response_total counts requests with no observed HTTP status; scholarchain_api_status_total is emitted only for actual response statuses. Request logs use status=unavailable when no status was observed.",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "403": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "x-required-scope": "metrics:read",
+        "x-enabled-roles": [
+          "all",
+          "query",
+          "jobs",
+          "evidence",
+          "graph",
+          "explain"
+        ]
+      }
+    },
+    "/v1/query": {
+      "post": {
+        "summary": "Submit a grounded collaboration query",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+            },
+            "description": "Caller-supplied correlation identifier. Never copy credentials into this value. If this value contains a detected credential component or matches the configured local bearer token, the service rejects the request with a generic 400 and uses generated safe IDs in the response and logs; unrelated valid IDs are preserved."
+          },
+          {
+            "name": "X-Request-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+            }
+          },
+          {
+            "name": "X-Trace-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+            },
+            "description": "Caller-supplied correlation identifier. Never copy credentials into this value. If this value contains a detected credential component or matches the configured local bearer token, the service rejects the request with a generic 400 and uses generated safe IDs in the response and logs; unrelated valid IDs are preserved."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QueryRequest"
+              },
+              "examples": {
+                "fixturePublicationRank": {
+                  "summary": "Exact fixture-supported question; request only",
+                  "value": {
+                    "question": "Rank researchers by publication count from 1840 to 1850.",
+                    "constraints": {
+                      "yearFrom": 1840,
+                      "yearTo": 1850
+                    },
+                    "analysis": {
+                      "rankingMetric": "PUBLICATION_COUNT",
+                      "includeTeamSize": false,
+                      "includeBridgeMetrics": false,
+                      "includeCommunities": false,
+                      "includePaths": false
+                    },
+                    "retrieval": {
+                      "graphLimit": 10,
+                      "vectorLimit": 10,
+                      "maxPathDepth": 4
+                    },
+                    "output": {
+                      "includeEvidence": true,
+                      "includeScores": false,
+                      "includeUncertainty": true
+                    },
+                    "mode": "synchronous"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Synchronous completed result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueryResult"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Asynchronous job accepted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AcceptedJob"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "401": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "403": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "409": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "411": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "413": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "415": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "422": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "429": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "431": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "500": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "502": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "503": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "504": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "x-required-scope": "query:write",
+        "x-enabled-roles": [
+          "all",
+          "query"
+        ],
+        "description": "Synchronous failure returns 502; uncertain outcome returns 504. Asynchronous execution has a deadline watchdog; clients may read the job state without causing relaunch."
+      }
+    },
+    "/v1/jobs/{jobId}": {
+      "get": {
+        "summary": "Read caller-owned job state",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "jobId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "HTTP 200 returns the durable job state; FAILED and UNCERTAIN are states, not HTTP errors on this read endpoint.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobStatus"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "403": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "404": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "503": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "504": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "x-required-scope": "query:read",
+        "x-enabled-roles": [
+          "all",
+          "jobs"
+        ]
+      }
+    },
+    "/v1/jobs/{jobId}/result": {
+      "get": {
+        "summary": "Read result for a completed caller-owned job",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "jobId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Completed result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueryResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "403": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "404": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "409": {
+            "$ref": "#/components/responses/ApiError",
+            "description": "Job result is not ready; poll or inspect job state within the client deadline."
+          },
+          "503": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "504": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "x-required-scope": "query:read",
+        "x-enabled-roles": [
+          "all",
+          "jobs"
+        ]
+      }
+    },
+    "/v1/query-results/{queryId}": {
+      "get": {
+        "summary": "Read a completed caller-owned query result",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "queryId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Completed result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueryResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "403": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "404": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "409": {
+            "$ref": "#/components/responses/ApiError",
+            "description": "Query result is not ready; poll or inspect job state within the client deadline."
+          },
+          "503": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "504": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "x-required-scope": "query:read",
+        "x-enabled-roles": [
+          "all",
+          "query",
+          "jobs"
+        ]
+      }
+    },
+    "/v1/queries/{queryId}/evidence": {
+      "get": {
+        "summary": "Read evidence bundle for completed query",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "queryId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Caller-scoped evidence.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueryEvidence"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "403": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "404": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "409": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "503": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "504": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "x-required-scope": "query:read",
+        "x-enabled-roles": [
+          "all",
+          "evidence"
+        ]
+      }
+    },
+    "/v1/evidence/{evidenceId}": {
+      "get": {
+        "summary": "Read one caller-owned evidence item",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "evidenceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Caller-scoped evidence item.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvidenceItem"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "403": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "404": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "503": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "504": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "x-required-scope": "query:read",
+        "x-enabled-roles": [
+          "all",
+          "evidence"
+        ]
+      }
+    },
+    "/v1/explain/{queryId}": {
+      "get": {
+        "summary": "Read stored audit-backed explanation",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "queryId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Workflow metadata; not hidden chain-of-thought.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExplainResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "403": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "404": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "409": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "503": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "504": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "x-required-scope": "query:read",
+        "x-enabled-roles": [
+          "all",
+          "explain"
+        ]
+      }
+    },
+    "/v1/graph/nodes/{nodeId}": {
+      "get": {
+        "summary": "Read a researcher graph node",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "nodeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "yearFrom",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3000
+            },
+            "description": "Optional as a pair; local fixture defaults to 1840–1850."
+          },
+          {
+            "name": "yearTo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3000
+            },
+            "description": "Optional as a pair; local fixture defaults to 1840–1850."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Node with run and provenance binding.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GraphNode"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "401": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "403": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "404": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "422": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "502": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "503": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "504": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "x-required-scope": "graph:read",
+        "x-enabled-roles": [
+          "all",
+          "graph"
+        ]
+      }
+    },
+    "/v1/graph/nodes/{nodeId}/neighbors": {
+      "get": {
+        "summary": "Read a bounded, cursor-paged neighbor list",
+        "description": "Neighbors are ordered lexicographically by canonical target ID. JSON response provenance passes through the common safe response projection; immutable audit record bytes are unchanged. Depth-one undirected COAUTHORED_WITH only. Source fetch and cursor paging are bounded; cursors expire after 300 seconds and are process-local.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "nodeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "yearFrom",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3000
+            },
+            "description": "Optional as a pair; local fixture defaults to 1840–1850."
+          },
+          {
+            "name": "yearTo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3000
+            },
+            "description": "Optional as a pair; local fixture defaults to 1840–1850."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 25
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 2048
+            }
+          },
+          {
+            "name": "direction",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "both"
+            }
+          },
+          {
+            "name": "depth",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "edgeTypes",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "COAUTHORED_WITH",
+              "enum": [
+                "COAUTHORED_WITH"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Bounded neighbor page with completeness and optional next cursor; neighbors are ordered lexicographically by canonical target ID.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GraphNeighbor"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "401": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "403": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "404": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "422": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "502": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "503": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "504": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "x-required-scope": "graph:read",
+        "x-enabled-roles": [
+          "all",
+          "graph"
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Local fixture requires SCHOLARCHAIN_LOCAL_BEARER_TOKEN with 32–4089 safe ASCII characters; startup rejects tokens that fail local validation. Never include the token in command arguments or receipts."
+      }
+    },
+    "responses": {
+      "ApiError": {
+        "description": "Structured API error. Normally includes retryable; response-size fallback may omit it.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "Health": {
+        "type": "object",
+        "required": [
+          "status",
+          "mode",
+          "role",
+          "traceId"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "alive",
+              "ready"
+            ]
+          },
+          "mode": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "traceId": {
+            "type": "string"
+          }
+        }
+      },
+      "QueryRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "question",
+          "constraints",
+          "analysis",
+          "retrieval",
+          "output"
+        ],
+        "properties": {
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16384
+          },
+          "constraints": {
+            "$ref": "#/components/schemas/Constraints"
+          },
+          "analysis": {
+            "$ref": "#/components/schemas/Analysis"
+          },
+          "retrieval": {
+            "$ref": "#/components/schemas/Retrieval"
+          },
+          "output": {
+            "$ref": "#/components/schemas/OutputOptions"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "synchronous",
+              "asynchronous"
+            ],
+            "default": "synchronous"
+          }
+        }
+      },
+      "Constraints": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "yearFrom": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3000
+          },
+          "yearTo": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3000
+          },
+          "topics": {
+            "$ref": "#/components/schemas/FilterList"
+          },
+          "institutions": {
+            "$ref": "#/components/schemas/FilterList"
+          },
+          "venues": {
+            "$ref": "#/components/schemas/FilterList"
+          }
+        },
+        "dependentRequired": {
+          "yearFrom": [
+            "yearTo"
+          ],
+          "yearTo": [
+            "yearFrom"
+          ]
+        }
+      },
+      "FilterList": {
+        "type": "array",
+        "maxItems": 16,
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "Analysis": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "includeTeamSize",
+          "includeBridgeMetrics",
+          "includeCommunities",
+          "includePaths"
+        ],
+        "properties": {
+          "rankingMetric": {
+            "oneOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "PUBLICATION_COUNT",
+                  "DISTINCT_COAUTHOR_COUNT",
+                  "TOTAL_COAUTHOR_OCCURRENCES",
+                  "AVERAGE_COAUTHORS_PER_PAPER",
+                  "MAXIMUM_COAUTHORS_ON_ONE_PAPER",
+                  "MAXIMUM_TEAM_SIZE",
+                  "AVERAGE_TEAM_SIZE",
+                  "WEIGHTED_DEGREE",
+                  "COMPONENT_SIZE",
+                  "BRIDGE_SCORE",
+                  "CORENESS"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "includeTeamSize": {
+            "type": "boolean"
+          },
+          "includeBridgeMetrics": {
+            "type": "boolean"
+          },
+          "includeCommunities": {
+            "type": "boolean"
+          },
+          "includePaths": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Retrieval": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "graphLimit",
+          "vectorLimit",
+          "maxPathDepth"
+        ],
+        "properties": {
+          "graphLimit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "vectorLimit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "maxPathDepth": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 32
+          },
+          "mode": {
+            "type": "string",
+            "enum": ["graph-only", "s3-vectors-only", "fused"],
+            "description": "Optional requested retrieval backend selection. Omission preserves existing runtime selection. This is a request, not proof that a backend was reached or that a network operation occurred. A mode incompatible with required operations produces an audited clarification or abstention."
+          }
+        }
+      },
+      "OutputOptions": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "includeEvidence",
+          "includeScores",
+          "includeUncertainty"
+        ],
+        "properties": {
+          "includeEvidence": {
+            "type": "boolean"
+          },
+          "includeScores": {
+            "type": "boolean",
+            "description": "Must be false; true returns 422 UNSUPPORTED_OUTPUT.",
+            "const": false
+          },
+          "includeUncertainty": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ApiError": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Optional resource identifies an already accepted caller-owned job and is returned only when such a reservation is known; it is omitted for pre-reservation, input, authorization, and digest-conflict errors.",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "traceId": {
+            "type": "string"
+          },
+          "retryable": {
+            "type": "boolean"
+          },
+          "resource": {
+            "$ref": "#/components/schemas/ApiErrorResource",
+            "description": "Present only when the request is associated with a known, accepted caller-owned job; see response semantics."
+          }
+        },
+        "required": [
+          "error",
+          "message",
+          "traceId",
+          "retryable"
+        ]
+      },
+      "ApiErrorResource": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "queryId",
+          "jobId",
+          "statusUrl"
+        ],
+        "properties": {
+          "queryId": {
+            "type": "string",
+            "maxLength": 103,
+            "pattern": "^query:[a-z][a-z0-9_-]{0,31}:[0-9a-f]{64}$"
+          },
+          "jobId": {
+            "type": "string",
+            "maxLength": 40,
+            "pattern": "^job-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+          },
+          "statusUrl": {
+            "type": "string",
+            "maxLength": 512,
+            "description": "Caller-scoped job status path `/v1/jobs/{jobId}` or its absolute HTTP loopback URL with explicit port; query and fragment are forbidden."
+          }
+        }
+      },
+      "AcceptedJob": {
+        "type": "object",
+        "required": [
+          "queryId",
+          "mode",
+          "jobId",
+          "status",
+          "statusUrl"
+        ],
+        "properties": {
+          "queryId": {
+            "type": "string"
+          },
+          "mode": {
+            "const": "asynchronous"
+          },
+          "jobId": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "QUEUED",
+              "RUNNING"
+            ]
+          },
+          "statusUrl": {
+            "type": "string"
+          }
+        }
+      },
+      "JobStatus": {
+        "type": "object",
+        "required": [
+          "jobId",
+          "queryId",
+          "state",
+          "stage",
+          "createdAt",
+          "updatedAt",
+          "resultUrl",
+          "error",
+          "traceId"
+        ],
+        "properties": {
+          "jobId": {
+            "type": "string"
+          },
+          "queryId": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "QUEUED",
+              "RUNNING",
+              "SUCCEEDED",
+              "FAILED",
+              "UNCERTAIN"
+            ]
+          },
+          "stage": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "resultUrl": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Present only after success; use the matching query result endpoint."
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "traceId": {
+            "type": "string"
+          }
+        },
+        "description": "HTTP 200 returns the durable state, including FAILED and UNCERTAIN. Terminal failure on submission/replay maps to 502; uncertain outcome maps to 504."
+      },
+      "QueryResult": {
+        "type": "object",
+        "required": [
+          "queryId",
+          "mode",
+          "answer",
+          "claims",
+          "links",
+          "traceId"
+        ],
+        "properties": {
+          "queryId": {
+            "type": "string"
+          },
+          "mode": {
+            "const": "synchronous"
+          },
+          "answer": {
+            "type": "object"
+          },
+          "claims": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "links": {
+            "type": "object",
+            "required": [
+              "evidence",
+              "explain"
+            ],
+            "properties": {
+              "evidence": {
+                "type": "string"
+              },
+              "explain": {
+                "type": "string"
+              }
+            }
+          },
+          "traceId": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "object"
+          },
+          "retrievalMode": {
+            "type": "string",
+            "enum": ["graph-only", "s3-vectors-only", "fused"],
+            "description": "Optional echo of the explicitly requested mode; omitted when no mode was requested."
+          },
+          "actualRetrievalStages": {
+            "type": "array",
+            "description": "Optional subset of recorded outcomes for SemanticContextAgent, CollaborationMetricsAgent, PathFinderAgent, and CommunityAnalystAgent. Present only for an explicit mode and when at least one such record exists; it does not include every workflow stage. It describes workflow outcomes, not network-level backend access.",
+            "items": {"$ref": "#/components/schemas/RetrievalStageOutcome"}
+          }
+        }
+      },
+      "RetrievalStageOutcome": {
+        "type": "object",
+        "required": ["stage", "status"],
+        "properties": {
+          "stage": {"type": "string", "maxLength": 128},
+          "status": {"type": "string", "enum": ["Succeeded", "Failed", "Skipped", "Partial"]},
+          "detailCode": {"type": ["string", "null"], "maxLength": 128}
+        }
+      },
+      "QueryEvidence": {
+        "type": "object",
+        "required": [
+          "queryId",
+          "evidence",
+          "traceId"
+        ],
+        "properties": {
+          "queryId": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {}
+          },
+          "traceId": {
+            "type": "string"
+          }
+        }
+      },
+      "EvidenceItem": {
+        "type": "object",
+        "required": [
+          "evidenceId",
+          "evidence",
+          "traceId"
+        ],
+        "properties": {
+          "evidenceId": {
+            "type": "string"
+          },
+          "evidence": {
+            "description": "Projected evidence item; generic score fields are omitted because identity confidence, vector distance, and defaulted zero values are not comparable measurements. Source provenance remains available through its actual sourceRecordId and source URI/text/path/chunk fields when present. JSON-looking object/array strings in public JSON are recursively parsed and sanitized, including nested encoded JSON. All strings beginning with a quote are budgeted before parsing under the same 32 KiB per-layer, 64 KiB cumulative, and depth-16 limits; malformed or oversized quoted JSON candidates fail closed to a marker, while valid clean quoted prose remains byte-identical if unchanged by sanitization. Evidence text inspection is capped at 4 MiB. Evidence text may contain rendered JSON or `UNTRUSTED DESCRIPTIVE TEXT: <excerpt>\\nSOURCE PROOF: <JSON>`; embedded excerpt/proof JSON and inline HTTP(S)/S3 URI credentials, query, and fragment components are sanitized. Malformed or over-budget JSON-looking strings fail closed to a marker; clean strings retain exact formatting. Stored immutable audit bytes and IDs/receipt references are unchanged. Business graph metrics and metricContext remain separate actual fields."
+          },
+          "traceId": {
+            "type": "string"
+          }
+        }
+      },
+      "ExplainResult": {
+        "type": "object",
+        "required": [
+          "queryId",
+          "explain",
+          "traceId"
+        ],
+        "properties": {
+          "queryId": {
+            "type": "string"
+          },
+          "explain": {
+            "type": "object"
+          },
+          "traceId": {
+            "type": "string"
+          }
+        }
+      },
+      "GraphNode": {
+        "type": "object",
+        "required": [
+          "nodeId",
+          "nodeType",
+          "window",
+          "runId",
+          "provenance",
+          "traceId"
+        ],
+        "properties": {
+          "nodeId": {
+            "type": "string"
+          },
+          "nodeType": {
+            "const": "RESEARCHER"
+          },
+          "window": {
+            "type": "object",
+            "required": [
+              "start",
+              "end"
+            ],
+            "properties": {
+              "start": {
+                "type": "integer"
+              },
+              "end": {
+                "type": "integer"
+              }
+            }
+          },
+          "runId": {
+            "type": "string"
+          },
+          "provenance": {
+            "type": "object"
+          },
+          "traceId": {
+            "type": "string"
+          }
+        }
+      },
+      "GraphNeighbor": {
+        "type": "object",
+        "required": [
+          "researcherId",
+          "complete",
+          "sourceComplete",
+          "pageHasMore",
+          "limitReason",
+          "neighbors",
+          "nextCursor",
+          "traceId"
+        ],
+        "properties": {
+          "researcherId": {
+            "type": "string"
+          },
+          "complete": {
+            "type": "boolean"
+          },
+          "sourceComplete": {
+            "type": "boolean"
+          },
+          "pageHasMore": {
+            "type": "boolean"
+          },
+          "limitReason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "neighbors": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "nextCursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "traceId": {
+            "type": "string"
+          },
+          "provenance": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  }
+}

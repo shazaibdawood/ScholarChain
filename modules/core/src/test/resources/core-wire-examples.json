@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "fixture": "synthetic-only",
+  "sourceType": "ScholarChain",
+  "matchOutcome": "Unresolved",
+  "evidenceType": "Metric",
+  "collaborationMetric": "DistinctCoauthorCount",
+  "queryOperation": "RankResearchers",
+  "verificationStatus": "Verified",
+  "note": "This file is a frozen enum-shape example, not an acquired scholarly record."
+}

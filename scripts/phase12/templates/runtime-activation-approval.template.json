@@ -1,0 +1,15 @@
+{
+  "schema": "scholarchain.phase15.runtime-activation-plan-gate.v1",
+  "status": "TEMPLATE_ONLY_NOT_APPROVED",
+  "phase": "activate",
+  "planSha256": "",
+  "planJsonSha256": "",
+  "sourceCommit": "",
+  "sourceTree": "",
+  "accountId": "",
+  "region": "",
+  "runtimeScopeSha256": "",
+  "readinessReceiptSha256": "",
+  "privateOperatorRequestSha256": "",
+  "expiresUtc": ""
+}

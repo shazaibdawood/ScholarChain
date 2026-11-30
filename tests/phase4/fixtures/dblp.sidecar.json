@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "source_url": "https://fixture.invalid/dblp/synthetic-phase4-v1",
+  "snapshot": "synthetic-phase4-v1",
+  "runId": "run-12345678-1234-4234-8234-123456789abc",
+  "retrieved_at": "2026-01-01T00:00:00Z",
+  "output_sha256": "dffcae88d86659696b72e0bc38cd7cb27a87a3024f279b268708aa1e6d01e661",
+  "output_bytes": 34466,
+  "records": 12
+}

@@ -1,0 +1,60 @@
+{
+  "recordType": "Phase 6 Ohio deterministic local config hash bindings",
+  "status": "LOCALLY_RELOCATED_NORMALIZED_INPUT_MANIFEST_HASHED_NOT_PUBLISHED",
+  "runId": "p6s25-ohio-1112",
+  "artifacts": [
+    {
+      "path": "experiments/phase6/ohio-candidate-20261112/phase6-config-hdfs.json",
+      "bytes": 4319,
+      "sha256": "5ad6be65eeaf00749fa1c1cd5938c4c64c74931c9827653acfa8e78468a9dffc"
+    },
+    {
+      "path": "experiments/phase6/ohio-candidate-20261112/yarn-submit-plan.json",
+      "bytes": 3551,
+      "sha256": "7d729a09c3b7693de78ef3e58d9f0f2624d9cea38c75862771793607a85d5248"
+    },
+    {
+      "path": "experiments/phase6/ohio-candidate-20261112/staging-plan.json",
+      "bytes": 31217,
+      "sha256": "18db47c70350a889b8733f1965240da3d9a3b5b0c39906e79fc1848e240c9465"
+    },
+    {
+      "path": "experiments/phase6/ohio-candidate-20261112/runtime-code-root.zip",
+      "bytes": 25307,
+      "sha256": "ee86751422de7a153dd9479da5cedbeb19d9fec7ad562954ec20379be84b0cb8"
+    },
+    {
+      "path": "experiments/phase6/ohio-candidate-20261112/input-manifest-publication.json",
+      "bytes": 6504,
+      "sha256": "1ee0f774943d6b063d4ad214d78d69c059f9ee8985e420acc823b552646d1172"
+    }
+  ],
+  "phase6MainHashes": {
+    "source": "unavailable: computed from actual staged graph path at runtime",
+    "resolution": "e16c80963c11c7bbf5d350d383bc1bea08f7d8ee8aefda3499682e53caa851b0",
+    "policy": "5b8b0c9f2aae0dd7cdf915d7840eb20abc62cba9b845128aabe632862cbc3ed3",
+    "code": "f8e3aed6c043878de5e5b4e2029c691c91b33ba2f785507e919362f11730eb6c",
+    "build": "04109bdec5e5f50452a5771bc56458c83a89e0c3df45b163765d557ca7b03602"
+  },
+  "stagingCounts": {
+    "graphObjects": 23,
+    "graphBytes": 34976,
+    "graphRows": 257,
+    "runtimeConfigObjects": 2,
+    "runtimeConfigBytes": 289947,
+    "combinedInputObjects": 25,
+    "combinedInputBytes": 324923
+  },
+  "plannedYarnLocalization": {
+    "files": "hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/input/phase6-config-hdfs.json#phase6-config-hdfs.json,hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/input/runtime-config/source-decisions.json#source-decisions.json,hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/input/runtime-config/phase5-policy.conf#phase5-policy.conf,hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/runtime/source-hash-inventory-after.json#source-hash-inventory-after.json",
+    "archives": "hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/runtime/code-root.zip#code"
+  },
+  "remoteState": {
+    "s3VersionIds": null,
+    "publicationReadback": null,
+    "freezeReadback": null,
+    "immutableDeploymentManifestSha256": null,
+    "observedHdfsRunManifestSha256": null,
+    "note": "Version-dependent state is not locally fabricated."
+  }
+}

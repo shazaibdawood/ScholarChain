@@ -1,0 +1,13 @@
+{
+  "capturedAtLocal": "2026-11-12T01:52:49-06:00",
+  "command": "aws sts get-caller-identity --profile scholarchain-readiness --region us-east-2 --no-cli-pager --output json",
+  "exitCode": 0,
+  "sanitizedOutput": {
+    "Account": "001531385091",
+    "Arn": "arn:aws:sts::001531385091:assumed-role/AccountFullAccessRole/[session-redacted]",
+    "UserId": "[principal-id-redacted]"
+  },
+  "identityMatchesExpectedAccount": true,
+  "roleIsReadOnly": false,
+  "note": "Profile was reauthenticated by the human using aws login. STS confirms the intended account and assumed role only; no served agent identity is inferred."
+}

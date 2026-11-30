@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "scholarchain://rag/query-plan/v1",
+  "title": "ScholarChain runtime query plan v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["operations", "researcherNames", "window", "comparisonWindow", "topics", "institutions", "requestedMetric", "venues", "maxPathDepth"],
+  "properties": {
+    "operations": {"type": "array", "minItems": 1, "maxItems": 11, "uniqueItems": true, "items": {"enum": ["RankResearchers", "TeamSize", "DirectCollaborators", "ShortestPath", "Component", "Community", "BridgeRanking", "TemporalComparison", "TopicFilter", "InstitutionFilter", "SemanticContext"]}},
+    "researcherNames": {"type": "array", "maxItems": 20, "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 256}},
+    "window": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/window"}]},
+    "comparisonWindow": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/window"}]},
+    "topics": {"type": "array", "maxItems": 20, "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 256}},
+    "institutions": {"type": "array", "maxItems": 20, "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 256}},
+    "requestedMetric": {"oneOf": [{"type": "null"}, {"enum": ["PublicationCount", "DistinctCoauthorCount", "TotalCoauthorOccurrences", "AverageCoauthorsPerPaper", "MaximumCoauthorsOnOnePaper", "MaximumTeamSize", "AverageTeamSize", "WeightedDegree", "ComponentSize", "BridgeScore", "Coreness"]}]},
+    "venues": {"type": "array", "maxItems": 20, "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 256}},
+    "maxPathDepth": {"type": "integer", "minimum": 1, "maximum": 32}
+  },
+  "$defs": {"window": {"type": "object", "additionalProperties": false, "required": ["start", "end"], "properties": {"start": {"type": "integer", "minimum": 0, "maximum": 3000}, "end": {"type": "integer", "minimum": 0, "maximum": 3000}}}}
+}

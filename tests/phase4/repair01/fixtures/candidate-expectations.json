@@ -1,0 +1,15 @@
+{
+  "runId": "run-12345678-1234-4234-8234-123456789abc",
+  "policyVersion": "phase4-bounded-v1",
+  "multisetSize": 4,
+  "exactDuplicateCount": 1,
+  "conflictingRecordCount": 1,
+  "workIds": [
+    "work:dblp:repair/conflict",
+    "work:dblp:repair/distinct"
+  ],
+  "researcherMentionIds": [
+    "mention:dblp:repair_conflict:0",
+    "mention:dblp:repair_conflict:1"
+  ]
+}

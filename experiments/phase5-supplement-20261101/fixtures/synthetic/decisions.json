@@ -1,0 +1,11 @@
+[
+ {"pairId":"work:synthetic:w1","decisionRecord":{"decision":"Accepted","confidence":0.99,"features":{"policy_score":0.99,"eligibility_flag":1},"reasonCodes":["path:exact-identifier"]}},
+ {"pairId":"work:synthetic:w2","decisionRecord":{"decision":"Accepted","confidence":0.96,"features":{"policy_score":0.96,"eligibility_flag":1},"reasonCodes":["path:exact-identifier"]}},
+ {"pairId":"work:synthetic:w3","decisionRecord":{"decision":"Rejected","confidence":0.1,"features":{"policy_score":0.1,"eligibility_flag":1},"reasonCodes":["path:probabilistic"]}},
+ {"pairId":"work:synthetic:w4","decisionRecord":{"decision":"Rejected","confidence":0.1,"features":{"policy_score":0.1,"eligibility_flag":1},"reasonCodes":["path:probabilistic"]}},
+ {"pairId":"work:synthetic:w5","decisionRecord":{"decision":"Conflict","confidence":0,"features":{"policy_score":0,"eligibility_flag":0,"authoritative_id_conflict":1},"reasonCodes":["authoritative-conflict","path:conflict"]}},
+ {"pairId":"work:synthetic:w6","decisionRecord":{"decision":"Unresolved","confidence":0.87,"features":{"policy_score":0.87,"eligibility_flag":1},"reasonCodes":["path:probabilistic"]}},
+ {"pairId":"work:synthetic:w7","decisionRecord":{"decision":"Abstain","confidence":0.5,"features":{"policy_score":0.5,"eligibility_flag":1},"reasonCodes":["adjudication-abstain","path:abstain"]}},
+ {"pairId":"researcher:synthetic:r1","decisionRecord":{"decision":"Abstain","confidence":0.5,"features":{"policy_score":0.5,"eligibility_flag":1},"reasonCodes":["adjudication-abstain","path:abstain"]}},
+ {"pairId":"researcher:synthetic:r2","decisionRecord":{"decision":"Conflict","confidence":0,"features":{"policy_score":0,"eligibility_flag":0,"authoritative_id_conflict":1},"reasonCodes":["authoritative-conflict","path:conflict"]}}
+]

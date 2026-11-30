@@ -1,0 +1,429 @@
+{
+  "mode": "ohio-candidate-local-input-and-runtime-staging-plan",
+  "cloudExecution": false,
+  "runId": "p6s25-ohio-1112",
+  "bucket": "scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001",
+  "region": "us-east-2",
+  "accountId": "001531385091",
+  "s3Prefix": "s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/",
+  "hdfsRoot": "hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112",
+  "input": {
+    "dataBytes": 34976,
+    "dataRows": 257,
+    "sourceManifestPath": "datasets/phase6/source-manifest.json",
+    "sourceManifestBytes": 4702,
+    "sourceManifestSha256": "0e22419a61c66b4974bf6fdf6651dcef8a1fe05a048dba91b7ac6fa4f89e5a16",
+    "inputBindingManifestPath": "experiments/phase6/ohio-candidate-20261112/input-bindings-clean.json",
+    "inputBindingManifestSha256": "507820b25818f1dd4d63330147536cd3b612dd1d4f6d11ec15a4884fd4c85ad3",
+    "objects": [
+      {
+        "sourceLocalPath": "docs/agent-runs/phase-04/local-output/acquired/run=run-c241111a-9085-4764-a348-bbf951506d2f/snapshot=bounded-371e65562601f337/graph-export/schema_version=1/kind=author-mention/part-r-00000.gz",
+        "sourceRelativePath": "schema_version=1/kind=author-mention/part-r-00000.gz",
+        "destinationS3Uri": "s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/input/schema_version=1/kind=author-mention/part-r-00000.gz",
+        "hdfsPath": "hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/input/schema_version=1/kind=author-mention/part-r-00000.gz",
+        "bytes": 1592,
+        "rows": 9,
+        "sha256": "1181c9e8949317a79c71e00f16a45750d21b4104c59d83c2b88319a7662623e8"
+      },
+      {
+        "sourceLocalPath": "docs/agent-runs/phase-04/local-output/acquired/run=run-c241111a-9085-4764-a348-bbf951506d2f/snapshot=bounded-371e65562601f337/graph-export/schema_version=1/kind=author-mention/part-r-00001.gz",
+        "sourceRelativePath": "schema_version=1/kind=author-mention/part-r-00001.gz",
+        "destinationS3Uri": "s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/input/schema_version=1/kind=author-mention/part-r-00001.gz",
+        "hdfsPath": "hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/input/schema_version=1/kind=author-mention/part-r-00001.gz",
+        "bytes": 1118,
+        "rows": 5,
+        "sha256": "595423d3f0010662ca709e6ce49c68c303c2073dc01d782d17a02d822b9d1e70"
+      },
+      {
+        "sourceLocalPath": "docs/agent-runs/phase-04/local-output/acquired/run=run-c241111a-9085-4764-a348-bbf951506d2f/snapshot=bounded-371e65562601f337/graph-export/schema_version=1/kind=author-paper/part-r-00000.gz",
+        "sourceRelativePath": "schema_version=1/kind=author-paper/part-r-00000.gz",
+        "destinationS3Uri": "s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/input/schema_version=1/kind=author-paper/part-r-00000.gz",
+        "hdfsPath": "hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/input/schema_version=1/kind=author-paper/part-r-00000.gz",
+        "bytes": 780,
+        "rows": 5,
+        "sha256": "f829f2063f1fd3269791febcfd25b925293946540ba7d8bffcb99365cd79ed46"
+      },
+      {
+        "sourceLocalPath": "docs/agent-runs/phase-04/local-output/acquired/run=run-c241111a-9085-4764-a348-bbf951506d2f/snapshot=bounded-371e65562601f337/graph-export/schema_version=1/kind=author-paper/part-r-00001.gz",
+        "sourceRelativePath": "schema_version=1/kind=author-paper/part-r-00001.gz",
+        "destinationS3Uri": "s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/input/schema_version=1/kind=author-paper/part-r-00001.gz",
+        "hdfsPath": "hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/input/schema_version=1/kind=author-paper/part-r-00001.gz",
+        "bytes": 1068,
+        "rows": 8,
+        "sha256": "35854b019369f2a62d067eb107499e5df47d3c1993e2823e75a874851b6193fc"
+      },
+      {
+        "sourceLocalPath": "docs/agent-runs/phase-04/local-output/acquired/run=run-c241111a-9085-4764-a348-bbf951506d2f/snapshot=bounded-371e65562601f337/graph-export/schema_version=1/kind=block-report/part-r-00000.gz",
+        "sourceRelativePath": "schema_version=1/kind=block-report/part-r-00000.gz",
+        "destinationS3Uri": "s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/input/schema_version=1/kind=block-report/part-r-00000.gz",
+        "hdfsPath": "hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/input/schema_version=1/kind=block-report/part-r-00000.gz",
+        "bytes": 2707,
+        "rows": 41,
+        "sha256": "51b885ad630f494b8edfddd031567497a3a8e0095b586b994b6ea671a1e3e37f"
+      },
+      {
+        "sourceLocalPath": "docs/agent-runs/phase-04/local-output/acquired/run=run-c241111a-9085-4764-a348-bbf951506d2f/snapshot=bounded-371e65562601f337/graph-export/schema_version=1/kind=block-report/part-r-00001.gz",
+        "sourceRelativePath": "schema_version=1/kind=block-report/part-r-00001.gz",
+        "destinationS3Uri": "s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/input/schema_version=1/kind=block-report/part-r-00001.gz",
+        "hdfsPath": "hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/input/schema_version=1/kind=block-report/part-r-00001.gz",
+        "bytes": 2508,
+        "rows": 45,
+        "sha256": "d4885ccfec62da10f83671ab8cba6b1731629d7a5f882bc59a85065ebf368020"
+      },
+      {
+        "sourceLocalPath": "docs/agent-runs/phase-04/local-output/acquired/run=run-c241111a-9085-4764-a348-bbf951506d2f/snapshot=bounded-371e65562601f337/graph-export/schema_version=1/kind=exact-index/part-r-00000.gz",
+        "sourceRelativePath": "schema_version=1/kind=exact-index/part-r-00000.gz",
+        "destinationS3Uri": "s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/input/schema_version=1/kind=exact-index/part-r-00000.gz",
+        "hdfsPath": "hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/input/schema_version=1/kind=exact-index/part-r-00000.gz",
+        "bytes": 1807,
+        "rows": 12,
+        "sha256": "b5a4b4468a2344d757f7e94ea377e3bc89709976597e9ef64ee6d7585fb9fcea"
+      },
+      {
+        "sourceLocalPath": "docs/agent-runs/phase-04/local-output/acquired/run=run-c241111a-9085-4764-a348-bbf951506d2f/snapshot=bounded-371e65562601f337/graph-export/schema_version=1/kind=exact-index/part-r-00001.gz",
+        "sourceRelativePath": "schema_version=1/kind=exact-index/part-r-00001.gz",
+        "destinationS3Uri": "s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/input/schema_version=1/kind=exact-index/part-r-00001.gz",
+        "hdfsPath": "hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/input/schema_version=1/kind=exact-index/part-r-00001.gz",
+        "bytes": 1696,
+        "rows": 11,
+        "sha256": "3c557fe18b8dbbdf3d1fab8622f7a47c5ce124c34e31fc32c0c80d755ba1133b"
+      },
+      {
+        "sourceLocalPath": "docs/agent-runs/phase-04/local-output/acquired/run=run-c241111a-9085-4764-a348-bbf951506d2f/snapshot=bounded-371e65562601f337/graph-export/schema_version=1/kind=institution/part-r-00000.gz",
+        "sourceRelativePath": "schema_version=1/kind=institution/part-r-00000.gz",
+        "destinationS3Uri": "s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/input/schema_version=1/kind=institution/part-r-00000.gz",
+        "hdfsPath": "hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/input/schema_version=1/kind=institution/part-r-00000.gz",
+        "bytes": 660,
+        "rows": 2,
+        "sha256": "16913e3c0241542d9e924e09bb6005cbcf66ac2b567bbde26cdb38eba592079f"
+      },
+      {
+        "sourceLocalPath": "docs/agent-runs/phase-04/local-output/acquired/run=run-c241111a-9085-4764-a348-bbf951506d2f/snapshot=bounded-371e65562601f337/graph-export/schema_version=1/kind=institution/part-r-00001.gz",
+        "sourceRelativePath": "schema_version=1/kind=institution/part-r-00001.gz",
+        "destinationS3Uri": "s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/input/schema_version=1/kind=institution/part-r-00001.gz",
+        "hdfsPath": "hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/input/schema_version=1/kind=institution/part-r-00001.gz",
+        "bytes": 765,
+        "rows": 3,
+        "sha256": "9af6c4079bac1c0b4abc523bc5ed8099730b98c52608b3f1dceb50e395a80813"
+      },
+      {
+        "sourceLocalPath": "docs/agent-runs/phase-04/local-output/acquired/run=run-c241111a-9085-4764-a348-bbf951506d2f/snapshot=bounded-371e65562601f337/graph-export/schema_version=1/kind=match-candidate/part-r-00000.gz",
+        "sourceRelativePath": "schema_version=1/kind=match-candidate/part-r-00000.gz",
+        "destinationS3Uri": "s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/input/schema_version=1/kind=match-candidate/part-r-00000.gz",
+        "hdfsPath": "hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/input/schema_version=1/kind=match-candidate/part-r-00000.gz",
+        "bytes": 3994,
+        "rows": 36,
+        "sha256": "ab18307f389156fc3f69dea8d8b8a8fb2c65364e881b4ef020b6932c8f21d49e"
+      },
+      {
+        "sourceLocalPath": "docs/agent-runs/phase-04/local-output/acquired/run=run-c241111a-9085-4764-a348-bbf951506d2f/snapshot=bounded-371e65562601f337/graph-export/schema_version=1/kind=match-candidate/part-r-00001.gz",
+        "sourceRelativePath": "schema_version=1/kind=match-candidate/part-r-00001.gz",
+        "destinationS3Uri": "s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/input/schema_version=1/kind=match-candidate/part-r-00001.gz",
+        "hdfsPath": "hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/input/schema_version=1/kind=match-candidate/part-r-00001.gz",
+        "bytes": 2729,
+        "rows": 24,
+        "sha256": "d8e72aa285b00b4c59ed6928bc612b6802cade8c68aeedb0556209115d21e1bb"
+      },
+      {
+        "sourceLocalPath": "docs/agent-runs/phase-04/local-output/acquired/run=run-c241111a-9085-4764-a348-bbf951506d2f/snapshot=bounded-371e65562601f337/graph-export/schema_version=1/kind=metadata/part-r-00000.gz",
+        "sourceRelativePath": "schema_version=1/kind=metadata/part-r-00000.gz",
+        "destinationS3Uri": "s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/input/schema_version=1/kind=metadata/part-r-00000.gz",
+        "hdfsPath": "hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/input/schema_version=1/kind=metadata/part-r-00000.gz",
+        "bytes": 1228,
+        "rows": 7,
+        "sha256": "10ddfdf364f6bcc5531b04d05f0c5017e8a92bcb095099d9e3338dbd41e4415e"
+      },
+      {
+        "sourceLocalPath": "docs/agent-runs/phase-04/local-output/acquired/run=run-c241111a-9085-4764-a348-bbf951506d2f/snapshot=bounded-371e65562601f337/graph-export/schema_version=1/kind=metadata/part-r-00001.gz",
+        "sourceRelativePath": "schema_version=1/kind=metadata/part-r-00001.gz",
+        "destinationS3Uri": "s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/input/schema_version=1/kind=metadata/part-r-00001.gz",
+        "hdfsPath": "hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/input/schema_version=1/kind=metadata/part-r-00001.gz",
+        "bytes": 1079,
+        "rows": 5,
+        "sha256": "a8ecd7a24d314ec38c2ecf5efe6e07585de056fc9ba6530e3fa1e70eb140fde6"
+      },
+      {
+        "sourceLocalPath": "docs/agent-runs/phase-04/local-output/acquired/run=run-c241111a-9085-4764-a348-bbf951506d2f/snapshot=bounded-371e65562601f337/graph-export/schema_version=1/kind=pair-candidate/part-r-00000.gz",
+        "sourceRelativePath": "schema_version=1/kind=pair-candidate/part-r-00000.gz",
+        "destinationS3Uri": "s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/input/schema_version=1/kind=pair-candidate/part-r-00000.gz",
+        "hdfsPath": "hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/input/schema_version=1/kind=pair-candidate/part-r-00000.gz",
+        "bytes": 679,
+        "rows": 6,
+        "sha256": "ae319f2f1694223ea95e57a8d5e00366f041f9c446fb69d6d67fead68c260b46"
+      },
+      {
+        "sourceLocalPath": "docs/agent-runs/phase-04/local-output/acquired/run=run-c241111a-9085-4764-a348-bbf951506d2f/snapshot=bounded-371e65562601f337/graph-export/schema_version=1/kind=pair-candidate/part-r-00001.gz",
+        "sourceRelativePath": "schema_version=1/kind=pair-candidate/part-r-00001.gz",
+        "destinationS3Uri": "s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/input/schema_version=1/kind=pair-candidate/part-r-00001.gz",
+        "hdfsPath": "hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/input/schema_version=1/kind=pair-candidate/part-r-00001.gz",
+        "bytes": 725,
+        "rows": 2,
+        "sha256": "8e1569853d867eba1c3ffb48dda3b29b2c8a23980449bd9d71786567b0809f2b"
+      },
+      {
+        "sourceLocalPath": "docs/agent-runs/phase-04/local-output/acquired/run=run-c241111a-9085-4764-a348-bbf951506d2f/snapshot=bounded-371e65562601f337/graph-export/schema_version=1/kind=profile/part-r-00001.gz",
+        "sourceRelativePath": "schema_version=1/kind=profile/part-r-00001.gz",
+        "destinationS3Uri": "s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/input/schema_version=1/kind=profile/part-r-00001.gz",
+        "hdfsPath": "hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/input/schema_version=1/kind=profile/part-r-00001.gz",
+        "bytes": 458,
+        "rows": 1,
+        "sha256": "55548a9943dd213f845cadee2b567b37442423c5712009e71b3e36abbb22d202"
+      },
+      {
+        "sourceLocalPath": "docs/agent-runs/phase-04/local-output/acquired/run=run-c241111a-9085-4764-a348-bbf951506d2f/snapshot=bounded-371e65562601f337/graph-export/schema_version=1/kind=team/part-r-00000.gz",
+        "sourceRelativePath": "schema_version=1/kind=team/part-r-00000.gz",
+        "destinationS3Uri": "s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/input/schema_version=1/kind=team/part-r-00000.gz",
+        "hdfsPath": "hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/input/schema_version=1/kind=team/part-r-00000.gz",
+        "bytes": 1083,
+        "rows": 7,
+        "sha256": "09439e827cb9cd1a7e17da745ab77c1e1ea2639c2e0579322956db35c6f176b2"
+      },
+      {
+        "sourceLocalPath": "docs/agent-runs/phase-04/local-output/acquired/run=run-c241111a-9085-4764-a348-bbf951506d2f/snapshot=bounded-371e65562601f337/graph-export/schema_version=1/kind=team/part-r-00001.gz",
+        "sourceRelativePath": "schema_version=1/kind=team/part-r-00001.gz",
+        "destinationS3Uri": "s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/input/schema_version=1/kind=team/part-r-00001.gz",
+        "hdfsPath": "hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/input/schema_version=1/kind=team/part-r-00001.gz",
+        "bytes": 904,
+        "rows": 5,
+        "sha256": "501b0242af6687ad9fa03734b45433f9e5134844ca280cdacc01ccf6157658ae"
+      },
+      {
+        "sourceLocalPath": "docs/agent-runs/phase-04/local-output/acquired/run=run-c241111a-9085-4764-a348-bbf951506d2f/snapshot=bounded-371e65562601f337/graph-export/schema_version=1/kind=topic/part-r-00000.gz",
+        "sourceRelativePath": "schema_version=1/kind=topic/part-r-00000.gz",
+        "destinationS3Uri": "s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/input/schema_version=1/kind=topic/part-r-00000.gz",
+        "hdfsPath": "hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/input/schema_version=1/kind=topic/part-r-00000.gz",
+        "bytes": 713,
+        "rows": 3,
+        "sha256": "8e04ac0e9aa5ed5389157734b6642a1b61e39118cc09ea70427d655d204be8d6"
+      },
+      {
+        "sourceLocalPath": "docs/agent-runs/phase-04/local-output/acquired/run=run-c241111a-9085-4764-a348-bbf951506d2f/snapshot=bounded-371e65562601f337/graph-export/schema_version=1/kind=topic/part-r-00001.gz",
+        "sourceRelativePath": "schema_version=1/kind=topic/part-r-00001.gz",
+        "destinationS3Uri": "s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/input/schema_version=1/kind=topic/part-r-00001.gz",
+        "hdfsPath": "hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/input/schema_version=1/kind=topic/part-r-00001.gz",
+        "bytes": 1158,
+        "rows": 8,
+        "sha256": "e82bb484bdc1f376df7d2d56e9a65af1e2706c2cb2dce72c7c44a807b9e79c33"
+      },
+      {
+        "sourceLocalPath": "docs/agent-runs/phase-04/local-output/acquired/run=run-c241111a-9085-4764-a348-bbf951506d2f/snapshot=bounded-371e65562601f337/graph-export/schema_version=1/kind=work/part-r-00000.gz",
+        "sourceRelativePath": "schema_version=1/kind=work/part-r-00000.gz",
+        "destinationS3Uri": "s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/input/schema_version=1/kind=work/part-r-00000.gz",
+        "hdfsPath": "hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/input/schema_version=1/kind=work/part-r-00000.gz",
+        "bytes": 3456,
+        "rows": 7,
+        "sha256": "459ae8ee70873e4bd75aa08e3cc45d7ea0739574e7fbb677e96398a3bce27911"
+      },
+      {
+        "sourceLocalPath": "docs/agent-runs/phase-04/local-output/acquired/run=run-c241111a-9085-4764-a348-bbf951506d2f/snapshot=bounded-371e65562601f337/graph-export/schema_version=1/kind=work/part-r-00001.gz",
+        "sourceRelativePath": "schema_version=1/kind=work/part-r-00001.gz",
+        "destinationS3Uri": "s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/input/schema_version=1/kind=work/part-r-00001.gz",
+        "hdfsPath": "hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/input/schema_version=1/kind=work/part-r-00001.gz",
+        "bytes": 2069,
+        "rows": 5,
+        "sha256": "553a536b3b6828118362cdc52fc6ce486af298717dff1ae58c2fb49a3e743799"
+      },
+      {
+        "sourceLocalPath": "docs/agent-runs/phase-06/continuation-native-20261020/source-resolution/source-decisions.json",
+        "destinationS3Uri": "s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/input/runtime-config/source-decisions.json",
+        "hdfsPath": "hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/input/runtime-config/source-decisions.json",
+        "bytes": 289563,
+        "sha256": "e16c80963c11c7bbf5d350d383bc1bea08f7d8ee8aefda3499682e53caa851b0",
+        "role": "required runtime source-resolution decisions"
+      },
+      {
+        "sourceLocalPath": "modules/entity-resolution/src/main/resources/phase5-policy.conf",
+        "destinationS3Uri": "s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/input/runtime-config/phase5-policy.conf",
+        "hdfsPath": "hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/input/runtime-config/phase5-policy.conf",
+        "bytes": 384,
+        "sha256": "5b8b0c9f2aae0dd7cdf915d7840eb20abc62cba9b845128aabe632862cbc3ed3",
+        "role": "required runtime entity-resolution policy"
+      }
+    ],
+    "supportingManifestAndConfigArtifacts": [
+      {
+        "sourceLocalPath": "datasets/phase6/source-manifest.json",
+        "destinationS3Uri": "s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/input/source-manifest.json",
+        "hdfsPath": "hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/input/source-manifest.json",
+        "bytes": 4702,
+        "sha256": "0e22419a61c66b4974bf6fdf6651dcef8a1fe05a048dba91b7ac6fa4f89e5a16",
+        "role": "source provenance manifest"
+      },
+      {
+        "sourceLocalPath": "experiments/phase6/ohio-candidate-20261112/input-manifest-publication.json",
+        "destinationS3Uri": "s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/input/input-manifest.json",
+        "hdfsPath": "hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/input/input-manifest.json",
+        "bytes": 6504,
+        "sha256": "1ee0f774943d6b063d4ad214d78d69c059f9ee8985e420acc823b552646d1172",
+        "role": "immutable input object manifest"
+      },
+      {
+        "sourceLocalPath": "experiments/phase6/ohio-candidate-20261112/phase6-config-hdfs.json",
+        "destinationS3Uri": "s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/input/phase6-config-hdfs.json",
+        "hdfsPath": "hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/input/phase6-config-hdfs.json",
+        "bytes": 4319,
+        "sha256": "5ad6be65eeaf00749fa1c1cd5938c4c64c74931c9827653acfa8e78468a9dffc",
+        "role": "Phase6Main runtime configuration"
+      }
+    ],
+    "dataObjectCount": 23,
+    "runtimeConfigArtifacts": [
+      {
+        "bytes": 289563,
+        "path": "docs/agent-runs/phase-06/continuation-native-20261020/source-resolution/source-decisions.json",
+        "sha256": "e16c80963c11c7bbf5d350d383bc1bea08f7d8ee8aefda3499682e53caa851b0",
+        "role": "required runtime source-resolution decisions",
+        "destinationObjectUri": "s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/input/runtime-config/source-decisions.json",
+        "hdfsPath": "hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/input/runtime-config/source-decisions.json"
+      },
+      {
+        "bytes": 384,
+        "path": "modules/entity-resolution/src/main/resources/phase5-policy.conf",
+        "sha256": "5b8b0c9f2aae0dd7cdf915d7840eb20abc62cba9b845128aabe632862cbc3ed3",
+        "role": "required runtime entity-resolution policy",
+        "destinationObjectUri": "s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/input/runtime-config/phase5-policy.conf",
+        "hdfsPath": "hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/input/runtime-config/phase5-policy.conf"
+      }
+    ],
+    "graphObjectCount": 23,
+    "configurationObjectCount": 2,
+    "totalInputObjectCount": 25,
+    "graphBytes": 34976,
+    "graphRows": 257,
+    "configurationBytes": 289947,
+    "totalInputBytes": 324923
+  },
+  "runtime": {
+    "artifacts": [
+      {
+        "sourceLocalPath": "docs/agent-runs/phase-06/source25-20261021/bundle/source25-bundle.jar",
+        "destinationS3Uri": "s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/runtime/source25-bundle.jar",
+        "bytes": 9938589,
+        "sha256": "05f683b7c60abb1d4a65355b659afd3a9a763186b53eb871fd7b7ba354562595",
+        "purpose": "spark-submit application jar"
+      },
+      {
+        "sourceLocalPath": "target/phase6-source25-build/source-hash-inventory-after.json",
+        "destinationS3Uri": "s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/runtime/source-hash-inventory-after.json",
+        "bytes": 27003,
+        "sha256": "04109bdec5e5f50452a5771bc56458c83a89e0c3df45b163765d557ca7b03602",
+        "purpose": "Phase6Main buildHash input"
+      },
+      {
+        "sourceLocalPath": "target/phase6-runtime/custom-spark-3.5.7-yarn-layout-sanitized-20261020T5/custom-spark-3.5.7-scala2.13-yarn.tgz",
+        "destinationS3Uri": "s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/runtime/custom-spark-3.5.7-scala2.13-yarn.tgz",
+        "bytes": 216881427,
+        "sha256": "825b578c63e7feb57a31f78232d9e23a7663e4d2fd31de60b6fd6bc3cc5c728b",
+        "purpose": "custom Spark distribution"
+      },
+      {
+        "sourceLocalPath": "target/phase6-runtime/custom-spark-3.5.7-yarn-layout-rootzip-20261020T/spark-yarn-jars-3.5.7-scala2.13.zip",
+        "destinationS3Uri": "s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/runtime/spark-yarn-jars-3.5.7-scala2.13.zip",
+        "bytes": 231989229,
+        "sha256": "42b6c92f8b181d36b127ccb2112867ff8841a057000e834344636f1035e4ed27",
+        "purpose": "YARN Spark archive; staged to HDFS spark-yarn-archive.zip"
+      },
+      {
+        "sourceLocalPath": "target/phase6-runtime/custom-spark-3.5.7-yarn-layout-sanitized-20261020T5/jdk/OpenJDK17U-jdk_x64_linux_hotspot_17.0.20.1_1.tar.gz",
+        "destinationS3Uri": "s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/runtime/jdk/OpenJDK17U-jdk_x64_linux_hotspot_17.0.20.1_1.tar.gz",
+        "bytes": 193252603,
+        "sha256": "3808d1d15e3ec6bd5b84057fb5d84c33d8a1536a258146bcea2e603fc726e08e",
+        "purpose": "custom JDK 17 distribution"
+      }
+    ],
+    "codeRootLocal": "modules/spark/src/main",
+    "codeRootSha256": "f8e3aed6c043878de5e5b4e2029c691c91b33ba2f785507e919362f11730eb6c",
+    "codeRootHashProvenance": "Computed deterministically over the six exact source files in runtime-code-root.zip using Phase6IO.sha256Path local-driver semantics after Spark --archives extraction on Linux: relative file path bytes followed by each file contents, sorted; no runtime observation claimed.",
+    "appJarS3Uri": "s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/runtime/source25-bundle.jar",
+    "configS3Uri": "s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/input/phase6-config-hdfs.json",
+    "configSha256": "5ad6be65eeaf00749fa1c1cd5938c4c64c74931c9827653acfa8e78468a9dffc",
+    "codeFiles": [
+      {
+        "sourceLocalPath": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\modules\\spark\\src\\main\\scala\\edu\\uic\\scholarchain\\spark\\Phase6Algorithms.scala",
+        "relativePath": "scala/edu/uic/scholarchain/spark/Phase6Algorithms.scala",
+        "bytes": 20348,
+        "sha256": "9ef80175e341ff594a850f7c750c1b169fe93a23ee22cf22c6700fbc7dae6dc8"
+      },
+      {
+        "sourceLocalPath": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\modules\\spark\\src\\main\\scala\\edu\\uic\\scholarchain\\spark\\Phase6Integrity.scala",
+        "relativePath": "scala/edu/uic/scholarchain/spark/Phase6Integrity.scala",
+        "bytes": 1546,
+        "sha256": "9c065f67c9a65ce7b22acb1357bc31f161ef5d1ec0dd06898da3a0377c33937f"
+      },
+      {
+        "sourceLocalPath": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\modules\\spark\\src\\main\\scala\\edu\\uic\\scholarchain\\spark\\Phase6IO.scala",
+        "relativePath": "scala/edu/uic/scholarchain/spark/Phase6IO.scala",
+        "bytes": 21338,
+        "sha256": "f8ba379507b1a0319028396627d4abc5f263ec0cc04e4458cc5379fdf9cd0c7d"
+      },
+      {
+        "sourceLocalPath": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\modules\\spark\\src\\main\\scala\\edu\\uic\\scholarchain\\spark\\Phase6Main.scala",
+        "relativePath": "scala/edu/uic/scholarchain/spark/Phase6Main.scala",
+        "bytes": 41917,
+        "sha256": "6a2d71bd5934bcb2c8c9cc98a89edf9bb3ecea3d2019781313bb1c8de6830e04"
+      },
+      {
+        "sourceLocalPath": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\modules\\spark\\src\\main\\scala\\edu\\uic\\scholarchain\\spark\\Phase6Model.scala",
+        "relativePath": "scala/edu/uic/scholarchain/spark/Phase6Model.scala",
+        "bytes": 4684,
+        "sha256": "e3953db016ae3a6a56bea88d2576e510213b42249fcdd181896a16c955d7d440"
+      },
+      {
+        "sourceLocalPath": "C:\\Users\\shaza\\GitHub\\UIC\\CS 441\\ScholarChain\\modules\\spark\\src\\main\\scala\\edu\\uic\\scholarchain\\spark\\Phase6Queries.scala",
+        "relativePath": "scala/edu/uic/scholarchain/spark/Phase6Queries.scala",
+        "bytes": 24122,
+        "sha256": "4f954783b744e2f9aff2820c0c647efe90c1c2ecef3ab3ac663424b332c579be"
+      }
+    ],
+    "codeArchive": {
+      "sourceLocalPath": "experiments/phase6/ohio-candidate-20261112/runtime-code-root.zip",
+      "destinationS3Uri": "s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/runtime/code-root.zip",
+      "bytes": 25307,
+      "sha256": "ee86751422de7a153dd9479da5cedbeb19d9fec7ad562954ec20379be84b0cb8",
+      "archiveLocalization": "Spark --archives ...#code",
+      "hdfsPath": "hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/runtime/code-root.zip"
+    },
+    "codeRootExecutionPath": "code (Spark --archives localized work directory)",
+    "codeRootHdfs": null
+  },
+  "hdfs": {
+    "graphRoot": "hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/input/schema_version=1",
+    "resolution": "hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/input/runtime-config/source-decisions.json",
+    "policy": "hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/input/runtime-config/phase5-policy.conf",
+    "buildManifest": "hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/runtime/source-hash-inventory-after.json",
+    "runtimeCode": "hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/runtime/code-root.zip (localized #code)",
+    "yarnArchive": "hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/runtime/spark-yarn-archive.zip",
+    "checkpoint": "hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/checkpoints",
+    "output": "hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/output",
+    "eventLog": "hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/logs/spark-events",
+    "forbiddenSchemes": [
+      "s3a",
+      "s3n"
+    ],
+    "codeRoot": null
+  },
+  "hashes": {
+    "sourceManifest": "0e22419a61c66b4974bf6fdf6651dcef8a1fe05a048dba91b7ac6fa4f89e5a16",
+    "resolution": "e16c80963c11c7bbf5d350d383bc1bea08f7d8ee8aefda3499682e53caa851b0",
+    "policy": "5b8b0c9f2aae0dd7cdf915d7840eb20abc62cba9b845128aabe632862cbc3ed3",
+    "code": "f8e3aed6c043878de5e5b4e2029c691c91b33ba2f785507e919362f11730eb6c",
+    "build": "04109bdec5e5f50452a5771bc56458c83a89e0c3df45b163765d557ca7b03602"
+  },
+  "sealing": {
+    "deterministicLocalHashesCanBeSealed": true,
+    "versionIds": null,
+    "actualObjectVersions": null,
+    "publicationFreezeReadback": null,
+    "immutableDeploymentManifestSha256": null,
+    "reason": "Version-dependent closure requires actual publication/readback; no invented S3 VersionIds or observed hashes.",
+    "localDeterministicCodeHash": "f8e3aed6c043878de5e5b4e2029c691c91b33ba2f785507e919362f11730eb6c",
+    "codeArchiveSha256": "ee86751422de7a153dd9479da5cedbeb19d9fec7ad562954ec20379be84b0cb8",
+    "localConfigSha256": "5ad6be65eeaf00749fa1c1cd5938c4c64c74931c9827653acfa8e78468a9dffc"
+  },
+  "requires": [
+    "final clean-source commit provenance remains external and must match this exact source payload before publication/execution",
+    "source/runtime/input objects staged byte-identically; verify remote readback before submission",
+    "final config/staging/YARN plan hashes included in the immutable deployment manifest after bytes are frozen",
+    "publication and first billable run under explicitly authorized scope"
+  ]
+}

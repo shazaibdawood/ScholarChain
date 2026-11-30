@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "runId": "run-12345678-1234-4234-8234-123456789abc",
+  "snapshot": "synthetic-phase4-v1",
+  "observedAt": "2026-01-01T00:00:00Z",
+  "sources": {
+    "dblp": {
+      "path": "/repo/tests/phase4/fixtures/dblp.xml",
+      "sidecar": "/repo/tests/phase4/fixtures/dblp.sidecar.json"
+    },
+    "openalex": {
+      "path": "/repo/tests/phase4/fixtures/openalex.json",
+      "sidecar": "/repo/tests/phase4/fixtures/openalex.sidecar.json"
+    },
+    "crossref": {
+      "path": "/repo/tests/phase4/fixtures/crossref.json",
+      "sidecar": "/repo/tests/phase4/fixtures/crossref.sidecar.json"
+    },
+    "orcid": {
+      "path": "/repo/tests/phase4/fixtures/orcid.json",
+      "sidecar": "/repo/tests/phase4/fixtures/orcid.sidecar.json"
+    }
+  }
+}

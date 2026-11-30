@@ -1,0 +1,232 @@
+{
+  "approval": {
+    "committedManifestRequired": true,
+    "human": "NOT_APPROVED",
+    "substantiveExecution": "REFUSE"
+  },
+  "bindings": {
+    "artifactHashes": "PENDING exact committed job, source, transformed-data, image and index hashes",
+    "datasetSnapshot": "bounded-371e65562601f337 only; tiny accepted sample is not scale corpus; full corpus/index PENDING",
+    "identityPolicy": "phase5-provisional-v4 frozen policy and Resolution.scala source bytes referenced; deployed binding PENDING",
+    "model": "sentence-transformers/all-MiniLM-L6-v2 is accepted Phase13 local CPU reference only; deployed settings/model PENDING; generation model PENDING",
+    "prompt": "versioned query-planner-v1 and answer-synthesis-v1 bytes referenced and hashed; deployed binding PENDING",
+    "retrieval": "SemanticIngestion and S3 Vectors source contracts referenced; graph/fusion/index runtime identities PENDING"
+  },
+  "classification": "LOCAL",
+  "collectors": [
+    "offline-manifest-contract-validator",
+    "future owner-reviewed collector PENDING; no substantive A-F runner established"
+  ],
+  "cost": {
+    "actualBilling": "not available without independent billing record",
+    "estimate": "PENDING region/prices/resource quantities/duration",
+    "maximum": "PENDING separate human-approved spend limit"
+  },
+  "evidence": {
+    "actualBilling": "separate billing evidence only; never infer from estimate",
+    "costEstimate": "PENDING approved region, price source, resources and duration",
+    "missingData": "retain explicitly; stop interpretation when required metric is absent",
+    "multiHostClockOffsetAndUncertainty": "measure and approve bounds before cross-host comparison",
+    "requiredMetrics": [
+      "sqs_depth",
+      "embedding_worker_desired_tasks",
+      "embedding_worker_running_tasks",
+      "logical_chunks",
+      "physical_attempts",
+      "throughput_chunks_per_second",
+      "retries",
+      "drain_seconds",
+      "dead_letter_count",
+      "estimated_cost"
+    ],
+    "schema": "scholarchain-phase15-observation-v1",
+    "utcAndMonotonic": true
+  },
+  "executionGate": {
+    "committedManifestRequired": true,
+    "humanApproval": "NOT_APPROVED",
+    "receiptMustBind": "committed manifest Git blob, source commit/tree, exact inputs, config and artifact hashes; post-commit receipt avoids self-hash",
+    "substantiveExecution": "REFUSE"
+  },
+  "experimentId": "phase15-C-embedding-backlog",
+  "futureRegion": "PENDING: exact approved AWS Region",
+  "inputs": [
+    {
+      "gitTextReferenceBinding": {
+        "baselineCommit": "6addf125cceada8a12565105b7ef22ce6ebb698e",
+        "baselinePath": "datasets/phase6/source-manifest.json",
+        "baselineTree": "37c6a2686ed0f3b0713b7be86a20ecc4d4de2662",
+        "canonicalSha256": "0e22419a61c66b4974bf6fdf6651dcef8a1fe05a048dba91b7ac6fa4f89e5a16",
+        "gitBlobOid": "fbd3fd071e9e9aea25b1dec1e9cae6b6f71aa816",
+        "gitMode": "100644",
+        "normalization": "CRLF_TO_LF_ONLY",
+        "rawEvidenceEncoding": "BASE64_SINGLE_LINE",
+        "rawEvidencePath": "experiments/phase15/reference-evidence/source-manifest-phase6-crlf.json.base64.txt",
+        "schema": "scholarchain.phase15-git-text-reference-binding.v1"
+      },
+      "path": "datasets/phase6/source-manifest.json",
+      "sha256": "de314129c14e0c1afa56e1d04592ec0b0e4f6342e6dec25bb40c73673cc9b4f0",
+      "status": "REFERENCE_ONLY",
+      "use": "accepted dataset lineage; bounded-371e65562601f337 reference only"
+    },
+    {
+      "gitTextReferenceBinding": {
+        "baselineCommit": "6addf125cceada8a12565105b7ef22ce6ebb698e",
+        "baselinePath": "reports/experiments/phase5-supplement-20261101/frozen-policy.json",
+        "baselineTree": "37c6a2686ed0f3b0713b7be86a20ecc4d4de2662",
+        "canonicalSha256": "7b6768f22733f271d3809910b58cbf49709564a3fef6232f35598c29ce0455a5",
+        "gitBlobOid": "eb05a4c59f619ca581fc3b3017fb33ed9bd927e3",
+        "gitMode": "100644",
+        "normalization": "CRLF_TO_LF_ONLY",
+        "rawEvidenceEncoding": "BASE64_SINGLE_LINE",
+        "rawEvidencePath": "experiments/phase15/reference-evidence/frozen-policy-phase5-crlf.json.base64.txt",
+        "schema": "scholarchain.phase15-git-text-reference-binding.v1"
+      },
+      "path": "reports/experiments/phase5-supplement-20261101/frozen-policy.json",
+      "sha256": "d5d75ed1afefbf3c48f3314878fd6999782a1e0d50c125b4fce59b062ea94ba4",
+      "status": "REFERENCE_ONLY",
+      "use": "accepted frozen identity-policy artifact; reference only"
+    },
+    {
+      "gitTextReferenceBinding": {
+        "baselineCommit": "6addf125cceada8a12565105b7ef22ce6ebb698e",
+        "baselinePath": "modules/entity-resolution/src/main/scala/edu/uic/scholarchain/entityresolution/Resolution.scala",
+        "baselineTree": "37c6a2686ed0f3b0713b7be86a20ecc4d4de2662",
+        "canonicalSha256": "8aa21dde3f5356b0e53066a1f2474eb4129c7200fc5471995b60e98454cce530",
+        "gitBlobOid": "acaf27868db00a824350335d39ddc42c58ad2d29",
+        "gitMode": "100644",
+        "normalization": "CRLF_TO_LF_ONLY",
+        "rawEvidenceEncoding": "BASE64_SINGLE_LINE",
+        "rawEvidencePath": "experiments/phase15/reference-evidence/Resolution-phase6-crlf.scala.base64.txt",
+        "schema": "scholarchain.phase15-git-text-reference-binding.v1"
+      },
+      "path": "modules/entity-resolution/src/main/scala/edu/uic/scholarchain/entityresolution/Resolution.scala",
+      "sha256": "8aeaa202b4c6d6740608e6fbe242411036b1c62359dcef2c65d61a8208526284",
+      "status": "REFERENCE_ONLY",
+      "use": "canonical identity-resolution implementation bytes"
+    },
+    {
+      "path": "modules/storage/src/main/scala/edu/uic/scholarchain/storage/SemanticIngestion.scala",
+      "sha256": "ed8990c21cf259eca10fff12dc38eff69ab89352526373e573ff7c5ec16c73bc",
+      "status": "REFERENCE_ONLY",
+      "use": "semantic ingestion/retrieval interface bytes"
+    },
+    {
+      "path": "modules/storage/src/main/scala/edu/uic/scholarchain/storage/Vectors.scala",
+      "sha256": "9c3800c2b42e39ae3425c4e46d01c2b7b857b4ea5319ea1b72bac0489d16a01b",
+      "status": "REFERENCE_ONLY",
+      "use": "S3 Vectors transport/adapter/retrieval interface bytes"
+    },
+    {
+      "path": "modules/rag/src/main/scala/edu/uic/scholarchain/rag/QueryPlannerAgent.scala",
+      "sha256": "9752f811dcc2d6eb35b591596d076cbb0c635d213cd47037f6ce6fe25e18ad04",
+      "status": "REFERENCE_ONLY",
+      "use": "query-planner source interface bytes"
+    },
+    {
+      "path": "modules/services/src/main/scala/edu/uic/scholarchain/services/QueryApplicationService.scala",
+      "sha256": "fa895b09cf5377182ef3dc7b3e0d1fea4e799022b8f2c5e87709aca39f63e4a0",
+      "status": "REFERENCE_ONLY",
+      "use": "query composition source interface bytes"
+    },
+    {
+      "path": "prompts/runtime/query-planner-v1.md",
+      "sha256": "17a82915ea7ab489d20307c25ea424f45d521769d987dd26a3f159a89c883aad",
+      "status": "REFERENCE_ONLY",
+      "use": "versioned query-planner prompt source bytes"
+    },
+    {
+      "path": "prompts/runtime/answer-synthesis-v1.md",
+      "sha256": "5251ff19d0557f5ce35d8594b49421f027647375f6ada708e34f739109665571",
+      "status": "REFERENCE_ONLY",
+      "use": "versioned answer-synthesis prompt source bytes"
+    },
+    {
+      "path": "prompts/schemas/query-plan-v1.json",
+      "sha256": "b41d0a45565cb3cc7e6c4a64014cfc55ac6ee5bc1da07a731d99d9932cb54668",
+      "status": "REFERENCE_ONLY",
+      "use": "versioned query-plan schema bytes"
+    },
+    {
+      "path": "PENDING_RUNTIME_DATASET_INPUT",
+      "sha256": "PENDING: exact approved runtime snapshot digest",
+      "status": "PENDING_VERIFIED_INPUT",
+      "use": "resolve and approve exact runtime input before any substantive run"
+    },
+    {
+      "path": "experiments/phase15/reference-evidence/source-manifest-phase6-crlf.json.base64.txt",
+      "sha256": "6a3b2b28a7813ab8602bf0653ae84523ac53e2423b60aedfe7545706762625aa",
+      "status": "REFERENCE_ONLY",
+      "use": "verbatim CRLF reference evidence for the v2 Git-tree-bound line-ending equivalence"
+    },
+    {
+      "path": "experiments/phase15/reference-evidence/frozen-policy-phase5-crlf.json.base64.txt",
+      "sha256": "36ccfd2cd13510b1c997c74fa704c275b98b4930f8943011bf18ee693eb45caf",
+      "status": "REFERENCE_ONLY",
+      "use": "verbatim CRLF source evidence for v2 Git-tree-bound text reference reports/experiments/phase5-supplement-20261101/frozen-policy.json"
+    },
+    {
+      "path": "experiments/phase15/reference-evidence/Resolution-phase6-crlf.scala.base64.txt",
+      "sha256": "18d1708b144383f4d54e34e568d94470d1a776859c4428b44dab247fe47dab50",
+      "status": "REFERENCE_ONLY",
+      "use": "verbatim CRLF source evidence for v2 Git-tree-bound text reference modules/entity-resolution/src/main/scala/edu/uic/scholarchain/entityresolution/Resolution.scala"
+    }
+  ],
+  "intendedExecution": "CLOUD_FUTURE_ONLY",
+  "limits": {
+    "maxFailures": 0,
+    "maxMemoryMiB": 256,
+    "maxOutputBytes": 1048576,
+    "maxRequests": 100,
+    "wallSeconds": 600
+  },
+  "parameters": {
+    "concurrency": [
+      1
+    ],
+    "details": {
+      "chunkCount": 100,
+      "chunkSetHash": "PENDING approved chunk set digest",
+      "completion": "two successive zero depth and zero active worker samples",
+      "queue": "SQS backlog",
+      "workerPolicy": "PENDING infra-owned backlog-per-task target and max"
+    },
+    "duration_seconds": 60,
+    "question": "For fixed text chunks, how do queue depth and embedding-worker count relate to throughput, retries and complete drain?",
+    "repetitions": 3,
+    "request_mix": "not applicable; batch or controlled input",
+    "seed": 15015,
+    "warmup_seconds": 10
+  },
+  "rawOutput": {
+    "attemptId": "PENDING unique UUID per attempt; retain partial and failed outputs",
+    "overwrite": false,
+    "root": "reports/experiments/phase15/raw",
+    "runId": "PENDING assigned after separate approval"
+  },
+  "region": "LOCAL",
+  "schemaVersion": "scholarchain-phase15-manifest-v2",
+  "source": {
+    "acceptedBaseline": {
+      "commit": "6addf125cceada8a12565105b7ef22ce6ebb698e",
+      "parent": "c8324f77a040684fd08fbb4cf178abc09703bb00",
+      "tree": "37c6a2686ed0f3b0713b7be86a20ecc4d4de2662"
+    },
+    "commit": "6addf125cceada8a12565105b7ef22ce6ebb698e",
+    "executionSource": "PENDING_COMMITTED_RUN_SOURCE",
+    "manifestPath": "experiments/phase15/manifests/phase15-C-embedding-backlog.json",
+    "parent": "c8324f77a040684fd08fbb4cf178abc09703bb00",
+    "status": "REFERENCE_ONLY",
+    "tree": "37c6a2686ed0f3b0713b7be86a20ecc4d4de2662"
+  },
+  "stopConditions": [
+    "missing approval or source/input receipt",
+    "manifest blob/source/input/config drift",
+    "wall/request/output/memory/failure limit reached",
+    "invalid timestamp or excessive clock uncertainty",
+    "required metric missing, duplicated, reset or wrong units",
+    "unexpected resource/data effect or sensitive log content",
+    "uncertain outcome: preserve attempt and stop"
+  ],
+  "version": 1
+}

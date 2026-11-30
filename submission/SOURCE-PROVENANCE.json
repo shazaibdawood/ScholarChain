@@ -1,0 +1,25 @@
+{
+  "credentialScreening": "Bounded lexical screening and contextual review classified three matches as synthetic test inputs. This is not a proof of absence. Live auth/state data are not publication inputs; synthetic test fixtures remain source fixtures.",
+  "excludedPrefixes": [
+    "docs/agent-runs/",
+    "reports/"
+  ],
+  "excludedReason": "Private execution/review histories and report artifacts require separate selection; no Git history or untracked data is exported.",
+  "limitations": [
+    "This is a filtered source snapshot, not the original complete Git tree.",
+    "Original qualification belongs to the stated original commit; no fresh build/test pass is asserted for this filtered export.",
+    "Historical evidence links may name development-machine paths. Selected safe evidence and final report/video are separate submission additions."
+  ],
+  "originalFiles": 984,
+  "originalSourceArchiveSha256": "6c408941220ae594edcc5b0e112980e4f2be295801ba435be3d181c24106643c",
+  "originalSourceBytes": 22828967,
+  "preservedSourceFileManifest": "source-manifest.json",
+  "publicationDocumentationDelta": [
+    "README.md",
+    "SUBMISSION-STATUS.md",
+    "submission/"
+  ],
+  "qualifiedSourceCommit": "463d6a7beeee4b522de26031c022d5bb4d80a67a",
+  "qualifiedSourceTree": "3d5cd51abef17c50aff03b4e1183b4210dd3cdb5",
+  "schema": "scholarchain.public-source-provenance.v1"
+}

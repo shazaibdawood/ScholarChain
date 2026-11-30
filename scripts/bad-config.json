@@ -1,0 +1,1 @@
+{"runId":"r","snapshot":"s","dblpInput":"s3://bucket/a","outputRoot":"s3://bucket/o","partitions":1,"maxInputBytes":100,"maxRecords":99}

@@ -1,0 +1,24 @@
+{
+  "recordType": "evidence-only-recollection-not-raw",
+  "scope": "Preservation of prior local Terraform initialization and first failed plan attempt. No command rerun; no chat logs, conversation storage, auth caches, or credentials read.",
+  "initialCachedProviderInit": {
+    "commandAvailableFromTaskSummary": "terraform -chdir=infra/terraform/phase6-ohio-candidate-20261112 init -backend=false -lockfile=readonly -plugin-dir ../phase6/.terraform/providers",
+    "exitCodeAvailableFromTaskSummary": 0,
+    "resultAvailableFromTaskSummary": "Initialization succeeded from the already-present cached AWS provider; no provider download/install reported.",
+    "rawStdout": "unavailable in current context",
+    "exactTimestamp": "unavailable in current context",
+    "provenance": "recollection from this agent's task summary; not a raw command receipt"
+  },
+  "initialPlanBeforeCredentialProcessBridge": {
+    "exactArgv": "unavailable in current context; do not reconstruct",
+    "exitCode": "unavailable in current context",
+    "errorSummary": "The provider could not read the AWS CLI login and fell back to the unreachable local EC2 instance metadata endpoint.",
+    "rawStdout": "unavailable in current context",
+    "rawStderr": "unavailable in current context",
+    "exactTimestamp": "unavailable in current context",
+    "provenance": "recollection from this agent's task summary; not a raw command receipt",
+    "note": "The later successful credential_process plan is separately recorded and does not replace or recreate this failure receipt."
+  },
+  "noCommandsRerun": true,
+  "receiptCreatedAtUtc": "2026-11-12T08:55:26Z"
+}

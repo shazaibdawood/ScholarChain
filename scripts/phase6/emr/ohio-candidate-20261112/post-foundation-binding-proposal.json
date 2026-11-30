@@ -1,0 +1,162 @@
+{
+  "recordType": "Phase 6 post-foundation binding proposal",
+  "status": "local preparation only; no publication, cluster, or cleanup authorization",
+  "sourceEvidence": {
+    "executionOutcome": "C:/Users/shaza/AppData/Local/Temp/s6r1-foundation-retry1-release-evidence-20261112/execution-outcome.json",
+    "entrypointStatus": "FOUNDATION_APPLY_SUCCEEDED",
+    "resourcesAdded": 22,
+    "resourcesChanged": 0,
+    "resourcesDestroyed": 0,
+    "statePathPreservedUnchanged": "C:/Users/shaza/AppData/Local/Temp/s6r1/source/infra/terraform/phase6-ohio-candidate-20261112/terraform.tfstate",
+    "stateSha256": "24f1aefcf126ef33ac417725bd559fa0d628c65c42e41204e914ae265c72d93e",
+    "stateSerial": 23,
+    "stateLineage": "93c5c00c-df9b-02c5-9a82-05a987fd55f3"
+  },
+  "confirmedFoundationBindings": {
+    "accountId": "001531385091",
+    "region": "us-east-2",
+    "availabilityZone": "us-east-2a",
+    "bucket": "scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001",
+    "bucketOwner": "001531385091",
+    "vpcId": "vpc-0257ee1662016fb1a",
+    "subnetId": "subnet-01e1d5e6ef73ae477",
+    "routeTableId": "rtb-02551cdfb0d850181",
+    "s3GatewayEndpointId": "vpce-0c0b09aba79ccf51a",
+    "primarySecurityGroupId": "sg-0f85a696d42ec0e60",
+    "coreSecurityGroupId": "sg-0bc0cce7bb6920f36",
+    "serviceRoleArn": "arn:aws:iam::001531385091:role/scholarchain-p6-ohio-p6s25-ohio-1112-service",
+    "ec2InstanceProfileName": "scholarchain-p6-ohio-p6s25-ohio-1112-ec2",
+    "initialBucketObjects": 0,
+    "initialBucketVersions": 0,
+    "initialBucketDeleteMarkers": 0,
+    "initialEmrClusters": 0,
+    "bucketVersioning": "Enabled",
+    "bucketEncryption": "AES256",
+    "publicAccessBlock": {
+      "blockPublicAcls": true,
+      "blockPublicPolicy": true,
+      "ignorePublicAcls": true,
+      "restrictPublicBuckets": true
+    }
+  },
+  "proposedRunBindings": {
+    "runId": "p6s25-ohio-1112",
+    "runtimePrefix": "runs/p6s25-ohio-1112/runtime/",
+    "inputPrefix": "runs/p6s25-ohio-1112/input/",
+    "outputPrefix": "runs/p6s25-ohio-1112/output/",
+    "logPrefix": "runs/p6s25-ohio-1112/logs/",
+    "runtimeUriRoot": "s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/runtime/",
+    "inputUriRoot": "s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/input/",
+    "outputUriRoot": "s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/output/",
+    "logUriRoot": "s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/logs/",
+    "inputMode": "acquired",
+    "maxInputBytes": 1000000,
+    "maxRecords": 1000
+  },
+  "sourceAndRuntimeProvenance": {
+    "buildProvenancePath": "C:/Users/shaza/AppData/Local/Temp/s6-next-proposal-20261112/build/build-provenance.json",
+    "sourceHeadAtInspection": "f803c11baeb4d91a6e11f86818f6b800a4ebcb7f",
+    "cleanSourceCommitExists": false,
+    "cleanSourceCandidateTestedSnapshotSha256": "1361ac9cb267a86ff05153b73f7051876a5f9a08e3fb37dbbcfcd61f4bbc24c7",
+    "cleanSourceCandidateSnapshotManifestSha256": "835d27332c82285d7939905c20111a154d3bc7bdfe0c019ecf408fecf13bfc04",
+    "acceptedClosureBindingCount": 152,
+    "historicalInventoryFiles": 115,
+    "historicalInventoryMatches": 113,
+    "expectedPostNormalCheckerOverrides": [
+      "tests/phase6/test_verify_native_outputs.py",
+      "tests/phase6/verify_native_outputs.py"
+    ],
+    "materialArtifacts": [
+      {"role": "application-bundle", "path": "docs/agent-runs/phase-06/source25-20261021/bundle/source25-bundle.jar", "bytes": 9938589, "sha256": "05f683b7c60abb1d4a65355b659afd3a9a763186b53eb871fd7b7ba354562595"},
+      {"role": "build-manifest", "path": "target/phase6-source25-build/source-hash-inventory-after.json", "bytes": 27003, "sha256": "04109bdec5e5f50452a5771bc56458c83a89e0c3df45b163765d557ca7b03602"},
+      {"role": "runtime-artifact", "path": "target/phase6-runtime/custom-spark-3.5.7-yarn-layout-sanitized-20261020T5/custom-spark-3.5.7-scala2.13-yarn.tgz", "bytes": 216881427, "sha256": "825b578c63e7feb57a31f78232d9e23a7663e4d2fd31de60b6fd6bc3cc5c728b"},
+      {"role": "runtime-artifact", "path": "target/phase6-runtime/custom-spark-3.5.7-yarn-layout-rootzip-20261020T/spark-yarn-jars-3.5.7-scala2.13.zip", "bytes": 231989229, "sha256": "42b6c92f8b181d36b127ccb2112867ff8841a057000e834344636f1035e4ed27"},
+      {"role": "runtime-artifact", "path": "target/phase6-runtime/custom-spark-3.5.7-yarn-layout-sanitized-20261020T5/jdk/OpenJDK17U-jdk_x64_linux_hotspot_17.0.20.1_1.tar.gz", "bytes": 193252603, "sha256": "3808d1d15e3ec6bd5b84057fb5d84c33d8a1536a258146bcea2e603fc726e08e"}
+    ],
+    "runtimeCompatibility": "Not demonstrated on EMR/YARN; local artifact byte bindings are not runtime compatibility evidence"
+  },
+  "executionProposal": {
+    "emrRelease": "emr-7.14.0",
+    "emrApplications": ["Hadoop"],
+    "customRuntime": {
+      "spark": "3.5.7",
+      "scala": "2.13",
+      "hadoop": "3.4.2",
+      "jdk": "17.0.20.1+1",
+      "s3aAllowed": false,
+      "managedSparkUsed": false
+    },
+    "primaryInstanceType": "m5.xlarge",
+    "primaryInstanceCount": 1,
+    "coreInstanceType": "m5.xlarge",
+    "coreInstanceCount": 1,
+    "maxVcpus": 8,
+    "rootGiBPerNode": 30,
+    "gp3GiBPerNode": 32,
+    "totalGp3GiB": 124,
+    "maximumPublicIpv4Addresses": 2,
+    "managedScaling": false,
+    "spot": false,
+    "automaticApplicationRetries": false,
+    "firstBillableAttemptDeadlineMinutes": 60,
+    "terminationTailSensitivityMinutes": 15,
+    "watchdogEpoch": "record before first billable action; never reset at cluster ready or step start",
+    "maximumRunOutputFiles": 10000,
+    "maximumRunEvidenceBytes": 2147483648,
+    "hdfsListingMaximumEntries": 20000,
+    "hdfsListingMaximumBytes": 8388608,
+    "noTerraformPublicationIamAdditionsProposed": true
+  },
+  "cleanupProposal": {
+    "onlyAfter": [
+      "verified terminal cluster state",
+      "complete available success or failure evidence exported and full-byte read back",
+      "exact approved freeze handling",
+      "reviewed exact prefix/version/delete-marker/multipart inventory"
+    ],
+    "scope": "only the concrete run prefixes above and exact Terraform-owned resource IDs after an independently reviewed destroy plan",
+    "bucketForceDestroy": false,
+    "preserveSharedServiceLinkedRoles": true,
+    "potentialEmrCreatedSharedRole": "arn:aws:iam::001531385091:role/aws-service-role/elasticmapreduce.amazonaws.com/AWSServiceRoleForEMRCleanup",
+    "priorReadiness": "not found by exact-name read; EMR may create on first cluster; not part of 22 applied foundation resources",
+    "requireResidualInventory": true
+  },
+  "notBoundAndRequiredBeforePublication": [
+    "final source/build/runtime/custom-runtime compatibility approval and exact artifact hashes from current owner reports",
+    "final acquired-input selection, source provenance and per-object bytes/hashes",
+    "final eleven-job application configuration and job contract hashes from current owner reports",
+    "publication writer principal ARN and its exact permissions",
+    "freeze operator principal ARN, final policy bytes/hash, and policy-administration scope",
+    "execution principal ARN and exact approved permission scope",
+    "final object key list, sizes, SHA-256 values, and per-object S3 VersionIds",
+    "version-bound stage manifest bytes/hash and runtime operational-package bindings",
+    "complete immutable publication manifest bytes/hash",
+    "effective freeze, lifecycle, policy, and versioning readback evidence",
+    "approved watchdog/evidence-export executable hashes and final exported object inventory",
+    "actual cluster ID, YARN application IDs, job metrics, terminal-state evidence, and cleanup residual inventory"
+  ],
+  "costEvidence": {
+    "datedPriceBasis": "paid-readiness-20261112/pricing-and-controls.md",
+    "estimatedOneAttemptWithTailAndAllowancesUsd": 1.27,
+    "proposedHumanApprovalEnvelopeUsd": 5.0,
+    "isBillingCap": false,
+    "monthlyProjectLimitUsd": 20,
+    "threeEarlyCostControls": "human-reported enabled; not independently verified or changed",
+    "creditsSubtracted": false,
+    "pricesRequireRefreshBeforeAnyLaterApproval": true
+  },
+  "permissions": {
+    "cloudCallsPerformedByThisPreparation": 0,
+    "additionalIamActionsProposedByThisRecord": [],
+    "existingFoundationEc2RunScopedActions": [
+      "s3:GetObject",
+      "s3:GetObjectVersion",
+      "s3:PutObject",
+      "s3:AbortMultipartUpload",
+      "s3:GetBucketVersioning",
+      "s3:ListBucket"
+    ],
+    "humanApprovalRequiredForEachFutureCloudScope": true
+  },
+  "phase7": "out of scope"
+}

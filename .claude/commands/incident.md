@@ -1,0 +1,2 @@
+# /incident
+Responsible: incident-responder. Inputs: symptom, timestamps, logs, environment. Bounds: read-only diagnosis plus a rollback/restart/scale action only when a human authorization names the exact bounded scope, duration, and command. No autonomous scaling is implied. Approvals: human for any mutation, data, security, destructive, or costly action. Verify evidence; on uncertainty stop and escalate; produce an incident report with one prevention item.

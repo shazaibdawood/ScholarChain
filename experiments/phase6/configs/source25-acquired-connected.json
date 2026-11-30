@@ -1,0 +1,30 @@
+{
+  "nativeGraphRoot": "C:/Users/shaza/GitHub/UIC/CS 441/ScholarChain/docs/agent-runs/phase-04/local-output/acquired/run=run-c241111a-9085-4764-a348-bbf951506d2f/snapshot=bounded-371e65562601f337/graph-export/schema_version=1",
+  "resolutionPath": "C:/Users/shaza/GitHub/UIC/CS 441/ScholarChain/docs/agent-runs/phase-06/continuation-native-20261020/source-resolution/source-decisions.json",
+  "outputRoot": "injected-by-bounded-runner",
+  "startYear": 1900,
+  "endYear": 2024,
+  "runId": "run-7d0441a3-7834-4b4d-8b4f-9c1afe623473",
+  "sourceSnapshot": "bounded-371e65562601f337",
+  "policyVersion": "phase5-provisional-v4",
+  "policyPath": "C:/Users/shaza/GitHub/UIC/CS 441/ScholarChain/modules/entity-resolution/src/main/resources/phase5-policy.conf",
+  "codeRoot": "C:/Users/shaza/GitHub/UIC/CS 441/ScholarChain/modules/spark/src/main",
+  "buildPath": "C:/Users/shaza/GitHub/UIC/CS 441/ScholarChain/target/phase6-source25-build/source-hash-inventory-after.json",
+  "partitions": 2,
+  "maxComponentIterations": 20,
+  "maxCommunityIterations": 10,
+  "maxKCoreIterations": 20,
+  "maxPathHops": 4,
+  "maxFrontierRows": 10000,
+  "checkpointDir": "injected-by-bounded-runner",
+  "missingYearPolicy": "exclude-temporal-retain-lineage",
+  "windows": [
+    {"label":"inclusive1900-2000","startYear":1900,"endYear":2000},
+    {"label":"inclusive2001-2024","startYear":2001,"endYear":2024}
+  ],
+  "selectedQueries": [
+    {"source":"researcher:scholarchain:phase6:9e5aee963177db90f61e1e50f0439724d09068109b8cd9f5c477d9a73783bf85","target":"researcher:scholarchain:phase6:9e5aee963177db90f61e1e50f0439724d09068109b8cd9f5c477d9a73783bf85"},
+    {"source":"researcher:scholarchain:phase6:9e5aee963177db90f61e1e50f0439724d09068109b8cd9f5c477d9a73783bf85","target":"researcher:scholarchain:phase6:a88fa662d771fe2dbb8e3c8385cd3adfa6123b50cda727d5feab382e3ef0dc75"},
+    {"source":"researcher:scholarchain:phase6:64d55ed0b7a9d598d806c640940a630eb3cfe2a6f395642f476dba46759f03c5","target":"researcher:scholarchain:phase6:b96d29a3e2ffd85ee80f3e234c0119975eaed359d71b7f07d2c16db1983a1a40"}
+  ]
+}

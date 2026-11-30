@@ -1,0 +1,58 @@
+[
+  {
+    "id": "passrole-candidate-service-role",
+    "startedAtLocal": "2026-11-12T01:58:33.4231477-06:00",
+    "argv": [
+      "aws",
+      "iam",
+      "simulate-principal-policy",
+      "--policy-source-arn",
+      "arn:aws:iam::001531385091:role/managed/AccountFullAccessRole",
+      "--action-names",
+      "iam:PassRole",
+      "--resource-arns",
+      "arn:aws:iam::001531385091:role/scholarchain-p6-ohio-p6s25-ohio-1112-service",
+      "--context-entries",
+      "ContextKeyName=iam:PassedToService,ContextKeyValues=elasticmapreduce.amazonaws.com,ContextKeyType=string",
+      "--query",
+      "EvaluationResults[].{action:EvalActionName,decision:EvalDecision,organizations:OrganizationsDecisionDetail.AllowedByOrganizations}",
+      "--profile",
+      "scholarchain-readiness",
+      "--region",
+      "us-east-2",
+      "--no-cli-pager",
+      "--output",
+      "json"
+    ],
+    "exitCode": 0,
+    "cliOutput": "[\r\n    {\r\n        \"action\": \"iam:PassRole\",\r\n        \"decision\": \"allowed\",\r\n        \"organizations\": true\r\n    }\r\n]"
+  },
+  {
+    "id": "passrole-candidate-ec2-role",
+    "startedAtLocal": "2026-11-12T01:58:34.6181652-06:00",
+    "argv": [
+      "aws",
+      "iam",
+      "simulate-principal-policy",
+      "--policy-source-arn",
+      "arn:aws:iam::001531385091:role/managed/AccountFullAccessRole",
+      "--action-names",
+      "iam:PassRole",
+      "--resource-arns",
+      "arn:aws:iam::001531385091:role/scholarchain-p6-ohio-p6s25-ohio-1112-ec2",
+      "--context-entries",
+      "ContextKeyName=iam:PassedToService,ContextKeyValues=ec2.amazonaws.com,ContextKeyType=string",
+      "--query",
+      "EvaluationResults[].{action:EvalActionName,decision:EvalDecision,organizations:OrganizationsDecisionDetail.AllowedByOrganizations}",
+      "--profile",
+      "scholarchain-readiness",
+      "--region",
+      "us-east-2",
+      "--no-cli-pager",
+      "--output",
+      "json"
+    ],
+    "exitCode": 0,
+    "cliOutput": "[\r\n    {\r\n        \"action\": \"iam:PassRole\",\r\n        \"decision\": \"allowed\",\r\n        \"organizations\": true\r\n    }\r\n]"
+  }
+]

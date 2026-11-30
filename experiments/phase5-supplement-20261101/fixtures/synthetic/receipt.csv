@@ -1,0 +1,10 @@
+pair_id,split,category,left_id,right_id,annotation_status,human_choice,human_rationale,reviewer_identity,reviewed_at
+work:synthetic:w1,final_evaluation,work,work:src:w1,work:src:w2,reviewed,same entity,Synthetic fixture only,fixture-reviewer,2026-11-01
+work:synthetic:w2,final_evaluation,work,work:src:w3,work:src:w4,reviewed,different entity,Synthetic fixture only,fixture-reviewer,2026-11-01
+work:synthetic:w3,final_evaluation,work,work:src:w5,work:src:w6,reviewed,same entity,Synthetic fixture only,fixture-reviewer,2026-11-01
+work:synthetic:w4,final_evaluation,work,work:src:w7,work:src:w8,reviewed,different entity,Synthetic fixture only,fixture-reviewer,2026-11-01
+work:synthetic:w5,final_evaluation,work,work:src:w9,work:src:w10,reviewed,different entity,Synthetic fixture only,fixture-reviewer,2026-11-01
+work:synthetic:w6,final_evaluation,work,work:src:w11,work:src:w12,reviewed,same entity,Synthetic fixture only,fixture-reviewer,2026-11-01
+work:synthetic:w7,final_evaluation,work,work:src:w13,work:src:w14,reviewed,insufficient evidence,Synthetic fixture only,fixture-reviewer,2026-11-01
+researcher:synthetic:r1,final_evaluation,researcher,researcher:src:r1,researcher:src:r2,reviewed,same entity,Synthetic fixture only,fixture-reviewer,2026-11-01
+researcher:synthetic:r2,final_evaluation,researcher,researcher:src:r3,researcher:src:r4,reviewed,different entity,Synthetic fixture only,fixture-reviewer,2026-11-01

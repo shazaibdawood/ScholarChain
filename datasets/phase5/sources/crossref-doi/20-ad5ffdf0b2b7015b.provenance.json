@@ -1,0 +1,30 @@
+{
+  "ordinal": 20,
+  "doi": "https://doi.org/10.1103/physrevb.37.785",
+  "source_url": "https://api.crossref.org/works/https%3A%2F%2Fdoi.org%2F10.1103%2Fphysrevb.37.785",
+  "retrieved_at": "2026-10-19T05:23:46.068627+00:00",
+  "response_headers": {
+    "date": "Mon, 19 Oct 2026 05:23:46 GMT",
+    "content-type": "application/json",
+    "transfer-encoding": "chunked",
+    "connection": "close",
+    "access-control-expose-headers": "Link",
+    "access-control-allow-headers": "X-Requested-With, Accept, Accept-Encoding, Accept-Charset, Accept-Language, Accept-Ranges, Cache-Control",
+    "access-control-allow-origin": "*",
+    "server": "Jetty(9.4.40.v20210413)",
+    "x-rate-limit-limit": "1",
+    "x-rate-limit-interval": "1s",
+    "x-concurrency-limit": "1",
+    "x-api-pool": "public-array",
+    "permissions-policy": "interest-cohort=()",
+    "strict-transport-security": "max-age=31536000;"
+  },
+  "raw_bytes": 4650,
+  "raw_sha256": "6ddea1387a30b61667e15a6be42f8eaa53dff14acf60cd54fb63c4f501af4ccd",
+  "transformed_sha256": "9cc01f556b4e2c22176e5560253e5991028571740be64d1fd44bdccf30a1b291",
+  "transformed_bytes": 4727,
+  "openalex_source_id": "https://openalex.org/W2023271753",
+  "transformation_lineage": "raw Crossref DOI response -> message record envelope; no fields inferred",
+  "license_or_terms": "Crossref metadata terms; public bibliographic metadata only",
+  "elapsed_seconds": 0.13
+}

@@ -1,0 +1,24 @@
+{
+  "capturedAtLocal": "2026-11-12T01:47:55-06:00",
+  "scope": "AWS CLI availability and explicit-profile STS identity only; authenticated work stopped at expired session",
+  "tool": {
+    "command": "Get-Command aws -ErrorAction SilentlyContinue | Select-Object Name,Source",
+    "exitCode": 0,
+    "result": {"name": "aws.exe", "source": "C:\\Users\\shaza\\AppData\\Local\\Programs\\Amazon\\AWSCLIV2\\aws.exe"}
+  },
+  "profileAvailability": {
+    "command": "aws configure list-profiles",
+    "exitCode": 0,
+    "sanitizedStdout": "scholarchain-readiness",
+    "note": "Only profile names were queried; no credential/cache values or configuration contents were read."
+  },
+  "firstAuthenticatedCall": {
+    "command": "aws sts get-caller-identity --profile scholarchain-readiness --region us-east-2 --no-cli-pager --output json",
+    "exitCode": 1,
+    "sanitizedStderr": "aws: [ERROR]: Your session has expired. Please reauthenticate using 'aws login'.",
+    "identityVerified": false,
+    "nextAction": "Human refresh of the existing profile via aws login; then retry this STS identity call before any other authenticated call."
+  },
+  "noOtherAwsApiCalls": true,
+  "noCredentialOrCacheContentsRead": true
+}

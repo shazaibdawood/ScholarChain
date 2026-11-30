@@ -1,0 +1,9 @@
+{"pair_id":"work:synthetic:w1","split":"final_evaluation","category":"work","left_id":"work:src:w1","right_id":"work:src:w2"}
+{"pair_id":"work:synthetic:w2","split":"final_evaluation","category":"work","left_id":"work:src:w3","right_id":"work:src:w4"}
+{"pair_id":"work:synthetic:w3","split":"final_evaluation","category":"work","left_id":"work:src:w5","right_id":"work:src:w6"}
+{"pair_id":"work:synthetic:w4","split":"final_evaluation","category":"work","left_id":"work:src:w7","right_id":"work:src:w8"}
+{"pair_id":"work:synthetic:w5","split":"final_evaluation","category":"work","left_id":"work:src:w9","right_id":"work:src:w10"}
+{"pair_id":"work:synthetic:w6","split":"final_evaluation","category":"work","left_id":"work:src:w11","right_id":"work:src:w12"}
+{"pair_id":"work:synthetic:w7","split":"final_evaluation","category":"work","left_id":"work:src:w13","right_id":"work:src:w14"}
+{"pair_id":"researcher:synthetic:r1","split":"final_evaluation","category":"researcher","left_id":"researcher:src:r1","right_id":"researcher:src:r2"}
+{"pair_id":"researcher:synthetic:r2","split":"final_evaluation","category":"researcher","left_id":"researcher:src:r3","right_id":"researcher:src:r4"}

@@ -1,0 +1,1043 @@
+{
+  "$id": "scholarchain-phase15-manifest-v2",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "approval": {
+      "additionalProperties": false,
+      "properties": {
+        "committedManifestRequired": {
+          "const": true
+        },
+        "human": {
+          "const": "NOT_APPROVED"
+        },
+        "substantiveExecution": {
+          "const": "REFUSE"
+        }
+      },
+      "required": [
+        "human",
+        "committedManifestRequired",
+        "substantiveExecution"
+      ],
+      "type": "object"
+    },
+    "bindings": {
+      "additionalProperties": false,
+      "properties": {
+        "artifactHashes": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "datasetSnapshot": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "identityPolicy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "retrieval": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        }
+      },
+      "required": [
+        "datasetSnapshot",
+        "artifactHashes",
+        "model",
+        "prompt",
+        "retrieval",
+        "identityPolicy"
+      ],
+      "type": "object"
+    },
+    "classification": {
+      "const": "LOCAL"
+    },
+    "collectors": {
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2048
+      },
+      "maxItems": 100,
+      "minItems": 1,
+      "type": "array"
+    },
+    "cost": {
+      "additionalProperties": false,
+      "properties": {
+        "actualBilling": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "estimate": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "maximum": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        }
+      },
+      "required": [
+        "estimate",
+        "maximum",
+        "actualBilling"
+      ],
+      "type": "object"
+    },
+    "evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "actualBilling": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "costEstimate": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "missingData": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "multiHostClockOffsetAndUncertainty": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "requiredMetrics": {
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "maxItems": 100,
+          "minItems": 1,
+          "type": "array"
+        },
+        "schema": {
+          "const": "scholarchain-phase15-observation-v1"
+        },
+        "utcAndMonotonic": {
+          "const": true
+        }
+      },
+      "required": [
+        "schema",
+        "utcAndMonotonic",
+        "multiHostClockOffsetAndUncertainty",
+        "missingData",
+        "requiredMetrics",
+        "costEstimate",
+        "actualBilling"
+      ],
+      "type": "object"
+    },
+    "executionGate": {
+      "additionalProperties": false,
+      "properties": {
+        "committedManifestRequired": {
+          "const": true
+        },
+        "humanApproval": {
+          "const": "NOT_APPROVED"
+        },
+        "receiptMustBind": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "substantiveExecution": {
+          "const": "REFUSE"
+        }
+      },
+      "required": [
+        "committedManifestRequired",
+        "receiptMustBind",
+        "humanApproval",
+        "substantiveExecution"
+      ],
+      "type": "object"
+    },
+    "experimentId": {
+      "enum": [
+        "phase15-A-baseline",
+        "phase15-B-burst",
+        "phase15-C-embedding-backlog",
+        "phase15-D-query-load",
+        "phase15-E-retrieval-modes",
+        "phase15-F-failure-recovery"
+      ]
+    },
+    "futureRegion": {
+      "const": "PENDING: exact approved AWS Region"
+    },
+    "inputs": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "gitTextReferenceBinding": {
+            "additionalProperties": false,
+            "properties": {
+              "schema": {
+                "const": "scholarchain.phase15-git-text-reference-binding.v1"
+              },
+              "normalization": {
+                "const": "CRLF_TO_LF_ONLY"
+              },
+              "canonicalSha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "gitBlobOid": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "gitMode": {
+                "const": "100644"
+              },
+              "baselineCommit": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "baselineTree": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "baselinePath": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048
+              },
+              "rawEvidencePath": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048
+              },
+              "rawEvidenceEncoding": {
+                "const": "BASE64_SINGLE_LINE"
+              }
+            },
+            "required": [
+              "schema",
+              "normalization",
+              "canonicalSha256",
+              "gitBlobOid",
+              "gitMode",
+              "baselineCommit",
+              "baselineTree",
+              "baselinePath",
+              "rawEvidencePath",
+              "rawEvidenceEncoding"
+            ],
+            "type": "object"
+          },
+          "sha256": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "status": {
+            "enum": [
+              "REFERENCE_ONLY",
+              "PENDING_VERIFIED_INPUT"
+            ]
+          },
+          "use": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          }
+        },
+        "required": [
+          "path",
+          "sha256",
+          "status",
+          "use"
+        ],
+        "type": "object"
+      },
+      "maxItems": 100,
+      "minItems": 2,
+      "type": "array"
+    },
+    "intendedExecution": {
+      "const": "CLOUD_FUTURE_ONLY"
+    },
+    "limits": {
+      "additionalProperties": false,
+      "properties": {
+        "maxFailures": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "maxMemoryMiB": {
+          "maximum": 1024,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "maxOutputBytes": {
+          "maximum": 16777216,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "maxRequests": {
+          "maximum": 10000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "wallSeconds": {
+          "maximum": 3600,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "wallSeconds",
+        "maxRequests",
+        "maxOutputBytes",
+        "maxMemoryMiB",
+        "maxFailures"
+      ],
+      "type": "object"
+    },
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "concurrency": {
+          "items": {
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "maxItems": 4,
+          "minItems": 1,
+          "type": "array"
+        },
+        "details": {
+          "type": "object"
+        },
+        "duration_seconds": {
+          "maximum": 3600,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "repetitions": {
+          "maximum": 10,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "request_mix": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "seed": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "warmup_seconds": {
+          "maximum": 300,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "question",
+        "seed",
+        "repetitions",
+        "warmup_seconds",
+        "duration_seconds",
+        "concurrency",
+        "request_mix",
+        "details"
+      ],
+      "type": "object"
+    },
+    "rawOutput": {
+      "additionalProperties": false,
+      "properties": {
+        "attemptId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "overwrite": {
+          "const": false
+        },
+        "root": {
+          "const": "reports/experiments/phase15/raw"
+        },
+        "runId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        }
+      },
+      "required": [
+        "root",
+        "overwrite",
+        "runId",
+        "attemptId"
+      ],
+      "type": "object"
+    },
+    "region": {
+      "const": "LOCAL"
+    },
+    "schemaVersion": {
+      "enum": [
+        "scholarchain-phase15-manifest-v1",
+        "scholarchain-phase15-manifest-v2"
+      ]
+    },
+    "source": {
+      "additionalProperties": false,
+      "properties": {
+        "acceptedBaseline": {
+          "additionalProperties": false,
+          "properties": {
+            "commit": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            },
+            "parent": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            },
+            "tree": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            }
+          },
+          "required": [
+            "commit",
+            "parent",
+            "tree"
+          ],
+          "type": "object"
+        },
+        "commit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "executionSource": {
+          "const": "PENDING_COMMITTED_RUN_SOURCE"
+        },
+        "manifestPath": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "parent": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "status": {
+          "const": "REFERENCE_ONLY"
+        },
+        "tree": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        }
+      },
+      "required": [
+        "commit",
+        "parent",
+        "tree",
+        "status",
+        "manifestPath",
+        "acceptedBaseline",
+        "executionSource"
+      ],
+      "type": "object"
+    },
+    "stopConditions": {
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2048
+      },
+      "maxItems": 100,
+      "minItems": 1,
+      "type": "array"
+    },
+    "version": {
+      "const": 1
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "experimentId",
+    "version",
+    "classification",
+    "intendedExecution",
+    "source",
+    "inputs",
+    "bindings",
+    "parameters",
+    "limits",
+    "approval",
+    "region",
+    "rawOutput",
+    "evidence",
+    "collectors",
+    "cost",
+    "stopConditions",
+    "executionGate",
+    "futureRegion"
+  ],
+  "type": "object",
+  "oneOf": [
+    {
+      "properties": {
+        "experimentId": {
+          "const": "phase15-A-baseline"
+        },
+        "parameters": {
+          "properties": {
+            "details": {
+              "additionalProperties": false,
+              "properties": {
+                "corpusSnapshot": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "minimumCapacity": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "shuffleUnit": {
+                  "const": "bytes"
+                },
+                "taskMetrics": {
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2048
+                  },
+                  "maxItems": 100,
+                  "minItems": 1,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "corpusSnapshot",
+                "minimumCapacity",
+                "taskMetrics",
+                "shuffleUnit"
+              ],
+              "type": "object"
+            }
+          }
+        }
+      },
+      "required": [
+        "experimentId",
+        "parameters"
+      ]
+    },
+    {
+      "properties": {
+        "experimentId": {
+          "const": "phase15-B-burst"
+        },
+        "parameters": {
+          "properties": {
+            "details": {
+              "additionalProperties": false,
+              "properties": {
+                "capacityFields": {
+                  "items": {
+                    "enum": [
+                      "requested",
+                      "desired",
+                      "provisioned",
+                      "running",
+                      "released"
+                    ]
+                  },
+                  "maxItems": 5,
+                  "minItems": 5,
+                  "type": "array"
+                },
+                "inputChange": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "scaleInEvidence": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "scalingPolicy": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                }
+              },
+              "required": [
+                "inputChange",
+                "scalingPolicy",
+                "capacityFields",
+                "scaleInEvidence"
+              ],
+              "type": "object"
+            }
+          }
+        }
+      },
+      "required": [
+        "experimentId",
+        "parameters"
+      ]
+    },
+    {
+      "properties": {
+        "experimentId": {
+          "const": "phase15-C-embedding-backlog"
+        },
+        "parameters": {
+          "properties": {
+            "details": {
+              "additionalProperties": false,
+              "properties": {
+                "chunkCount": {
+                  "maximum": 1000,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "chunkSetHash": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "completion": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "queue": {
+                  "const": "SQS backlog"
+                },
+                "workerPolicy": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                }
+              },
+              "required": [
+                "chunkCount",
+                "chunkSetHash",
+                "queue",
+                "workerPolicy",
+                "completion"
+              ],
+              "type": "object"
+            }
+          }
+        }
+      },
+      "required": [
+        "experimentId",
+        "parameters"
+      ]
+    },
+    {
+      "properties": {
+        "experimentId": {
+          "const": "phase15-D-query-load"
+        },
+        "parameters": {
+          "properties": {
+            "details": {
+              "additionalProperties": false,
+              "properties": {
+                "concurrency": {
+                  "items": {
+                    "maximum": 100,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "type": "array"
+                },
+                "populations": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "querySetHash": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "requestMix": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                }
+              },
+              "required": [
+                "concurrency",
+                "querySetHash",
+                "requestMix",
+                "populations"
+              ],
+              "type": "object"
+            }
+          }
+        }
+      },
+      "required": [
+        "experimentId",
+        "parameters"
+      ]
+    },
+    {
+      "properties": {
+        "experimentId": {
+          "const": "phase15-E-retrieval-modes"
+        },
+        "parameters": {
+          "properties": {
+            "details": {
+              "additionalProperties": false,
+              "properties": {
+                "cacheStrata": {
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2048
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": "array"
+                },
+                "corpusSnapshot": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "modelAndIndex": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "modes": {
+                  "items": {
+                    "enum": [
+                      "graph-only",
+                      "s3-vectors-only",
+                      "fused"
+                    ]
+                  },
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "type": "array"
+                },
+                "openSearch": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "order": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "quality": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "querySetHash": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                }
+              },
+              "required": [
+                "modes",
+                "querySetHash",
+                "corpusSnapshot",
+                "modelAndIndex",
+                "order",
+                "cacheStrata",
+                "quality",
+                "openSearch"
+              ],
+              "type": "object"
+            }
+          }
+        }
+      },
+      "required": [
+        "experimentId",
+        "parameters"
+      ]
+    },
+    {
+      "properties": {
+        "experimentId": {
+          "const": "phase15-F-failure-recovery"
+        },
+        "parameters": {
+          "properties": {
+            "details": {
+              "additionalProperties": false,
+              "properties": {
+                "abortConditions": {
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2048
+                  },
+                  "maxItems": 100,
+                  "minItems": 4,
+                  "type": "array"
+                },
+                "cleanupOwner": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "faultKind": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "injectionCount": {
+                  "maximum": 1,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "injectorOwner": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "maximumDurationSeconds": {
+                  "maximum": 5,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "recoveryChecks": {
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2048
+                  },
+                  "maxItems": 100,
+                  "minItems": 1,
+                  "type": "array"
+                },
+                "retries": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "stateMutation": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "targetDeploymentId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "targetOwner": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "expectedPhysicalReceivesMaximum": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                },
+                "expectedControlRequests": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 2
+                },
+                "expectedPoisonAppends": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1
+                },
+                "maximumObservationSeconds": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 600
+                },
+                "pollLimit": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                },
+                "logicalPoisonFailureBudget": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1
+                },
+                "queueName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "queueGroupId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "poisonMessageId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "runId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "deduplicationId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "sentinelBusinessKey": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "sentinelSemantics": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "humanApproval": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "sourceReferences": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "path": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 2048
+                      },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$",
+                        "minLength": 64,
+                        "maxLength": 64
+                      },
+                      "citation": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 2048
+                      }
+                    },
+                    "required": [
+                      "path",
+                      "sha256",
+                      "citation"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "faultKind",
+                "targetOwner",
+                "injectorOwner",
+                "targetDeploymentId",
+                "injectionCount",
+                "maximumDurationSeconds",
+                "stateMutation",
+                "retries",
+                "recoveryChecks",
+                "abortConditions",
+                "cleanupOwner",
+                "expectedPhysicalReceivesMaximum",
+                "expectedControlRequests",
+                "expectedPoisonAppends",
+                "maximumObservationSeconds",
+                "pollLimit",
+                "logicalPoisonFailureBudget",
+                "queueName",
+                "queueGroupId",
+                "poisonMessageId",
+                "runId",
+                "deduplicationId",
+                "sentinelBusinessKey",
+                "sentinelSemantics",
+                "humanApproval",
+                "sourceReferences"
+              ],
+              "type": "object"
+            }
+          }
+        }
+      },
+      "required": [
+        "experimentId",
+        "parameters"
+      ]
+    }
+  ]
+}

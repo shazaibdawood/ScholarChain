@@ -1,0 +1,31 @@
+{
+  "dataset": "openalex",
+  "deliberate_prefix": false,
+  "output_bytes": 17504,
+  "output_sha256": "ed49dba0e2274ec71a290c074e2c9659541c1b974bf989dd46a8fe1b94795617",
+  "parameters": {
+    "compressed_max_bytes": 262144,
+    "decompressed_max_bytes": 1048576,
+    "record_max": 4,
+    "refresh": false,
+    "url": "https://api.openalex.org/works?per-page=4&select=id,doi,title,publication_year,authorships,topics,primary_location"
+  },
+  "raw_bytes": 18428,
+  "raw_sha256": "e0920d12c7fb6a1871ab757551b4501f28b589f12a9c6f019b73f063c856009e",
+  "records": 4,
+  "retrieved_at": "2026-10-19T00:05:16.989117+00:00",
+  "runId": "372d3249-913c-475e-b2b4-3b095ea2d09b",
+  "schema_version": "openalex-bounded-v2",
+  "source_headers": {
+    "content-type": "application/json"
+  },
+  "source_record_ids": [
+    "https://openalex.org/W3038568908",
+    "https://openalex.org/W1775749144",
+    "https://openalex.org/W2128635872",
+    "https://openalex.org/W2100837269"
+  ],
+  "source_url": "https://api.openalex.org/works?per-page=4&select=id,doi,title,publication_year,authorships,topics,primary_location",
+  "transformation_lineage": "official response -> bounded status/range/content/size/schema validation -> source-native projection; DBLP HTTP range gzip prefix -> complete records wrapper",
+  "source_descriptor_reason": "Bounded validated source-native response; no upstream snapshot digest is asserted."
+}

@@ -1,0 +1,36 @@
+{
+  "dataset": "dblp",
+  "deliberate_prefix": true,
+  "omitted_record_offsets": [],
+  "output_bytes": 1469,
+  "output_sha256": "a9af062bee2c78de18b821b93a06d710c7c9d4ff4128cf54a7f73393b2acff66",
+  "parameters": {
+    "compressed_max_bytes": 16384,
+    "decompressed_max_bytes": 1048576,
+    "rate_delay_seconds": 2.0,
+    "record_max": 4,
+    "refresh": false,
+    "url": "https://dblp.org/xml/dblp.xml.gz"
+  },
+  "raw_bytes": 16384,
+  "raw_sha256": "ea8241451f69d0f689e9c26472a570e335e6a3cf63891c38cbb872983ecfb99b",
+  "records": 4,
+  "retrieved_at": "2026-10-19T00:12:44.302100+00:00",
+  "runId": "11d52e0c-4cf9-4c40-8f0a-5f1b27ed951f",
+  "schema_version": "dblp-bounded-v2",
+  "source_headers": {
+    "content-range": "bytes 0-16383/1113534355",
+    "content-type": "application/x-gzip",
+    "etag": "\"425f2f93-65e25e77abbf1\"",
+    "last-modified": "Sun, 18 Oct 2026 23:39:10 GMT"
+  },
+  "source_record_ids": [
+    "reference/vision/X14bd",
+    "reference/vision/Singh14",
+    "reference/vision/X14ii",
+    "reference/vision/X14m"
+  ],
+  "source_url": "https://dblp.org/xml/dblp.xml.gz",
+  "transformation_lineage": "official response -> bounded status/range/content/size/schema validation -> source-native projection; DBLP HTTP range gzip prefix -> complete records wrapper",
+  "source_descriptor_reason": "DBLP output consists of complete publication records found in the bounded prefix; no upstream whole-snapshot digest was available."
+}

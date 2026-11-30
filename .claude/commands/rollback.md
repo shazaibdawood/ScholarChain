@@ -1,0 +1,2 @@
+# /rollback
+Responsible: deploy-engineer with incident-responder evidence. Inputs: incident, approved release, rollback script. Bounds: approved environment/script only. Approvals: explicit human approval naming the environment, script and bounds (or an existing human-authored emergency authorization with those exact bounds). Verify health and smoke; on failure stop, preserve output, and escalate data/security effects.

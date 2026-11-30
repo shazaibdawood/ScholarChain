@@ -1,0 +1,1 @@
+{"message": {"items": [{"DOI": "10.5555/fixture.1", "title": ["Crossref conflicting title"], "published": {"date-parts": [[2025]]}, "author": [{"given": "Common", "family": "Name"}]}, {"DOI": "10.5555/fixture.2", "title": ["Crossref unique"], "published": {"date-parts": [[2025]]}, "author": [{"given": "Ada", "family": "Lovelace"}]}]}}

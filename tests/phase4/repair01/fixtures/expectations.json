@@ -1,0 +1,25 @@
+{
+  "runId": "run-12345678-1234-4234-8234-123456789abc",
+  "snapshot": "synthetic-repair01-v1",
+  "policyVersion": "phase4-bounded-v1",
+  "featureVersion": "phase4-features-v1",
+  "teamWarningThreshold": 4,
+  "teams": {
+    "work:dblp:repair/team12": {
+      "authors": 12,
+      "pairs": 66,
+      "year": 2022
+    },
+    "work:dblp:repair/team20": {
+      "authors": 20,
+      "pairs": 190,
+      "year": 2023
+    }
+  },
+  "rejects": {
+    "missingKey": 3,
+    "schemaFailure": 5,
+    "malformedEnvelope": 1,
+    "total": 8
+  }
+}

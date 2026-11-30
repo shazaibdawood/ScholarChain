@@ -1,0 +1,3 @@
+# Phase 11 safe review packets
+
+These local successor HTML files are generated from the immutable Phase 5 packet templates by `python datasets/phase5/phase11-safe/build_safe_packets.py` from the repository root. The generator writes only `review.html` and `supplement-review.html` in this directory. It fails when its expected helper, storage-key, or download boundaries do not match. Re-running deterministically writes LF line endings. Do not edit generated HTML; preserve the historical source packets and their evidence unchanged. Review annotations that spreadsheet software could interpret as formulas must be exported as JSON, which preserves their original values.

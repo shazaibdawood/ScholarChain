@@ -1,0 +1,15 @@
+{
+  "schema_version": "phase5-supplement-split-v1",
+  "pairs_sha256": "66793d19358d7fa51d0caec928f9d6e63b5a8e3308585b6d2a52177092aa0f2d",
+  "split": "supplement_diagnostic",
+  "records": 24,
+  "work_records": 8,
+  "researcher_records": 16,
+  "training_records": 0,
+  "development_records": 0,
+  "holdout_records": 0,
+  "representative_claim": false,
+  "tuning_permitted": false,
+  "independence_claim": "none; linked source contexts and convenience acquisition",
+  "anchor_use_max": 2
+}

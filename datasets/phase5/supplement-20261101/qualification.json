@@ -1,0 +1,8 @@
+{
+  "schema_version": "phase5-supplement-qualification-v1",
+  "pairs_sha256": "66793d19358d7fa51d0caec928f9d6e63b5a8e3308585b6d2a52177092aa0f2d",
+  "eligible_pairs": 24,
+  "excluded_pairs": 0,
+  "rule": "all selected source-context pairs qualify for human annotation; no pair is excluded from this diagnostic supplement",
+  "not_a_holdout": true
+}

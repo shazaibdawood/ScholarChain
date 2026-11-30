@@ -1,0 +1,11 @@
+**
+!Dockerfile
+!verify_tool_closure.py
+!verify_d1_request.py
+!verify_build_inputs.py
+!source/
+!source/**
+!tools/
+!tools/**
+!validation/
+!validation/**

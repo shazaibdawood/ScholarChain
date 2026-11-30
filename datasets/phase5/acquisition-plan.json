@@ -1,0 +1,19 @@
+{
+  "plan_version": "phase5-crossref-doi-v1",
+  "created_before_requests": true,
+  "purpose": "Cross-source work positives for human review",
+  "source": "https://api.crossref.org/works/{doi}",
+  "selection": "First 24 distinct OpenAlex works with non-empty DOI from frozen sources/openalex.json, preserving source order",
+  "max_requests": 24,
+  "max_bytes_per_response": 2097152,
+  "request_timeout_seconds": 30,
+  "total_timeout_seconds": 1200,
+  "rate_delay_seconds": 1.0,
+  "credentials": false,
+  "paid_endpoint": false,
+  "raw_response_storage": "datasets/phase5/sources/crossref-doi/raw/{ordinal}-{doi}.json",
+  "metadata_storage": "datasets/phase5/sources/crossref-doi/{ordinal}-{doi}.provenance.json",
+  "raw_checksum": "sha256(raw response bytes)",
+  "transformed_checksum": "sha256(canonical selected record envelope)",
+  "no_openalex_requests": true
+}

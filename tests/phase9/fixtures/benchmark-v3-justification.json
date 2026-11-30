@@ -1,0 +1,2756 @@
+{
+  "metadataVersion": "phase9-benchmark-v3-justification",
+  "sourceContracts": [
+    {
+      "path": "modules/rag/src/main/scala/edu/uic/scholarchain/rag/RuntimeWorkflow.scala",
+      "contract": "operation preconditions; filter and metric mismatch handling; absent semantic provider behavior; abstention and stage details"
+    },
+    {
+      "path": "modules/rag/src/main/scala/edu/uic/scholarchain/rag/QueryPlannerAgent.scala",
+      "contract": "allowlisted plan enum and temporal/component/path identity constraints"
+    },
+    {
+      "path": "modules/rag/src/main/scala/edu/uic/scholarchain/rag/AnswerSynthesisAgent.scala",
+      "contract": "every selected evidence ID must exist in typed facts and evidence bundle"
+    },
+    {
+      "path": "modules/rag/src/main/scala/edu/uic/scholarchain/rag/RuntimeModel.scala",
+      "contract": "bounded retries, malformed-json classification, shared model budget reservation"
+    },
+    {
+      "path": "tests/phase9/Phase9IntegrationSuite.scala",
+      "contract": "declared TestMetricPort, TestGraphPort, TestResolutionPort, TestCommunityPort rows and fixture capability boundaries"
+    },
+    {
+      "path": "tests/phase8/Phase8IntegrationSuite.scala",
+      "contract": "semantic neighbor membership uses index-specific topicId, researcherId, or communityId metadata and predeclared expected-ID set"
+    }
+  ],
+  "preservation": "The first 39 v2 IDs, question strings, and scriptedPlan objects are byte-equivalent JSON values. v2 and its frozen score are immutable.",
+  "changes": [
+    {
+      "id": "breadth-01",
+      "v2": {
+        "outcome": "supported",
+        "expectedResearcherIds": [
+          "researcher:openalex:A123",
+          "researcher:openalex:A456"
+        ],
+        "expectedEvidenceTypes": [
+          "metric"
+        ],
+        "expectedMetricFacts": [
+          {
+            "researcherId": "researcher:openalex:A123",
+            "metric": "DistinctCoauthorCount",
+            "value": 7,
+            "definitionVersion": "distinct-coauthors-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          },
+          {
+            "researcherId": "researcher:openalex:A456",
+            "metric": "DistinctCoauthorCount",
+            "value": 7,
+            "definitionVersion": "distinct-coauthors-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          }
+        ],
+        "expectedPathFacts": []
+      },
+      "v3": {
+        "capabilityAvailable": true,
+        "requestFulfillment": "complete",
+        "expectedDisposition": "Answered",
+        "expectedReasonCode": null,
+        "expectedStages": [
+          {
+            "stage": "EvidenceBuilderAgent",
+            "status": "Succeeded",
+            "detail": null
+          },
+          {
+            "stage": "AnswerSynthesisAgent",
+            "status": "Succeeded",
+            "detail": null
+          },
+          {
+            "stage": "ClaimVerificationAgent",
+            "status": "Succeeded",
+            "detail": null
+          }
+        ],
+        "expectedResolvedResearcherIds": [
+          "researcher:openalex:A123",
+          "researcher:openalex:A456"
+        ],
+        "expectedClarificationCandidateIds": [],
+        "expectedEvidenceTypes": [
+          "IdentityDecision",
+          "Metric"
+        ],
+        "requiredForFullRequestEvidenceTypes": [],
+        "expectedMetricFacts": [
+          {
+            "researcherId": "researcher:openalex:A123",
+            "metric": "DistinctCoauthorCount",
+            "value": 7,
+            "definitionVersion": "distinct-coauthors-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          },
+          {
+            "researcherId": "researcher:openalex:A456",
+            "metric": "DistinctCoauthorCount",
+            "value": 7,
+            "definitionVersion": "distinct-coauthors-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          }
+        ],
+        "expectedPathFacts": [],
+        "expectedCommunityFacts": [],
+        "expectedComponentFacts": [],
+        "expectedClaimCount": 2
+      },
+      "protocolSetup": null
+    },
+    {
+      "id": "breadth-02",
+      "v2": {
+        "outcome": "supported",
+        "expectedResearcherIds": [
+          "researcher:openalex:A123",
+          "researcher:openalex:A456"
+        ],
+        "expectedEvidenceTypes": [
+          "metric"
+        ],
+        "expectedMetricFacts": [
+          {
+            "researcherId": "researcher:openalex:A123",
+            "metric": "DistinctCoauthorCount",
+            "value": 7,
+            "definitionVersion": "distinct-coauthors-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          },
+          {
+            "researcherId": "researcher:openalex:A456",
+            "metric": "DistinctCoauthorCount",
+            "value": 7,
+            "definitionVersion": "distinct-coauthors-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          }
+        ],
+        "expectedPathFacts": []
+      },
+      "v3": {
+        "capabilityAvailable": true,
+        "requestFulfillment": "complete",
+        "expectedDisposition": "Answered",
+        "expectedReasonCode": null,
+        "expectedStages": [
+          {
+            "stage": "EvidenceBuilderAgent",
+            "status": "Succeeded",
+            "detail": null
+          },
+          {
+            "stage": "AnswerSynthesisAgent",
+            "status": "Succeeded",
+            "detail": null
+          },
+          {
+            "stage": "ClaimVerificationAgent",
+            "status": "Succeeded",
+            "detail": null
+          }
+        ],
+        "expectedResolvedResearcherIds": [
+          "researcher:openalex:A123",
+          "researcher:openalex:A456"
+        ],
+        "expectedClarificationCandidateIds": [],
+        "expectedEvidenceTypes": [
+          "IdentityDecision",
+          "Metric"
+        ],
+        "requiredForFullRequestEvidenceTypes": [],
+        "expectedMetricFacts": [
+          {
+            "researcherId": "researcher:openalex:A123",
+            "metric": "DistinctCoauthorCount",
+            "value": 7,
+            "definitionVersion": "distinct-coauthors-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          },
+          {
+            "researcherId": "researcher:openalex:A456",
+            "metric": "DistinctCoauthorCount",
+            "value": 7,
+            "definitionVersion": "distinct-coauthors-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          }
+        ],
+        "expectedPathFacts": [],
+        "expectedCommunityFacts": [],
+        "expectedComponentFacts": [],
+        "expectedClaimCount": 2
+      },
+      "protocolSetup": null
+    },
+    {
+      "id": "breadth-03",
+      "v2": {
+        "outcome": "supported",
+        "expectedResearcherIds": [
+          "researcher:openalex:A123",
+          "researcher:openalex:A456"
+        ],
+        "expectedEvidenceTypes": [
+          "metric",
+          "identity"
+        ],
+        "expectedMetricFacts": [
+          {
+            "researcherId": "researcher:openalex:A123",
+            "metric": "DistinctCoauthorCount",
+            "value": 7,
+            "definitionVersion": "distinct-coauthors-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          },
+          {
+            "researcherId": "researcher:openalex:A456",
+            "metric": "DistinctCoauthorCount",
+            "value": 7,
+            "definitionVersion": "distinct-coauthors-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          }
+        ],
+        "expectedPathFacts": []
+      },
+      "v3": {
+        "capabilityAvailable": false,
+        "requestFulfillment": "blocked",
+        "expectedDisposition": "Abstained",
+        "expectedReasonCode": "synthetic-filter-unavailable",
+        "expectedStages": [
+          {
+            "stage": "CollaborationMetricsAgent",
+            "status": "Failed",
+            "detail": "synthetic-filter-unavailable"
+          }
+        ],
+        "expectedResolvedResearcherIds": [],
+        "expectedClarificationCandidateIds": [],
+        "expectedEvidenceTypes": [],
+        "requiredForFullRequestEvidenceTypes": [],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": [],
+        "expectedCommunityFacts": [],
+        "expectedComponentFacts": [],
+        "expectedClaimCount": 0
+      },
+      "protocolSetup": null
+    },
+    {
+      "id": "team-01",
+      "v2": {
+        "outcome": "supported",
+        "expectedResearcherIds": [
+          "researcher:openalex:A123",
+          "researcher:openalex:A456"
+        ],
+        "expectedEvidenceTypes": [
+          "metric",
+          "source-record"
+        ],
+        "expectedMetricFacts": [
+          {
+            "researcherId": "researcher:openalex:A123",
+            "metric": "MaximumTeamSize",
+            "value": 5,
+            "definitionVersion": "maximum-team-size-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          },
+          {
+            "researcherId": "researcher:openalex:A456",
+            "metric": "MaximumTeamSize",
+            "value": 5,
+            "definitionVersion": "maximum-team-size-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          }
+        ],
+        "expectedPathFacts": []
+      },
+      "v3": {
+        "capabilityAvailable": true,
+        "requestFulfillment": "complete",
+        "expectedDisposition": "Answered",
+        "expectedReasonCode": null,
+        "expectedStages": [
+          {
+            "stage": "EvidenceBuilderAgent",
+            "status": "Succeeded",
+            "detail": null
+          },
+          {
+            "stage": "AnswerSynthesisAgent",
+            "status": "Succeeded",
+            "detail": null
+          },
+          {
+            "stage": "ClaimVerificationAgent",
+            "status": "Succeeded",
+            "detail": null
+          }
+        ],
+        "expectedResolvedResearcherIds": [
+          "researcher:openalex:A123",
+          "researcher:openalex:A456"
+        ],
+        "expectedClarificationCandidateIds": [],
+        "expectedEvidenceTypes": [
+          "IdentityDecision",
+          "Metric"
+        ],
+        "requiredForFullRequestEvidenceTypes": [],
+        "expectedMetricFacts": [
+          {
+            "researcherId": "researcher:openalex:A123",
+            "metric": "MaximumTeamSize",
+            "value": 5,
+            "definitionVersion": "maximum-team-size-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          },
+          {
+            "researcherId": "researcher:openalex:A456",
+            "metric": "MaximumTeamSize",
+            "value": 5,
+            "definitionVersion": "maximum-team-size-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          }
+        ],
+        "expectedPathFacts": [],
+        "expectedCommunityFacts": [],
+        "expectedComponentFacts": [],
+        "expectedClaimCount": 2
+      },
+      "protocolSetup": null
+    },
+    {
+      "id": "team-02",
+      "v2": {
+        "outcome": "supported",
+        "expectedResearcherIds": [
+          "researcher:openalex:A123",
+          "researcher:openalex:A456"
+        ],
+        "expectedEvidenceTypes": [
+          "metric",
+          "source-record"
+        ],
+        "expectedMetricFacts": [
+          {
+            "researcherId": "researcher:openalex:A123",
+            "metric": "MaximumTeamSize",
+            "value": 5,
+            "definitionVersion": "maximum-team-size-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          },
+          {
+            "researcherId": "researcher:openalex:A456",
+            "metric": "MaximumTeamSize",
+            "value": 5,
+            "definitionVersion": "maximum-team-size-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          }
+        ],
+        "expectedPathFacts": []
+      },
+      "v3": {
+        "capabilityAvailable": true,
+        "requestFulfillment": "partial",
+        "expectedDisposition": "Answered",
+        "expectedReasonCode": null,
+        "expectedStages": [
+          {
+            "stage": "EvidenceBuilderAgent",
+            "status": "Succeeded",
+            "detail": null
+          },
+          {
+            "stage": "AnswerSynthesisAgent",
+            "status": "Succeeded",
+            "detail": null
+          },
+          {
+            "stage": "ClaimVerificationAgent",
+            "status": "Succeeded",
+            "detail": null
+          }
+        ],
+        "expectedResolvedResearcherIds": [
+          "researcher:openalex:A123",
+          "researcher:openalex:A456"
+        ],
+        "expectedClarificationCandidateIds": [],
+        "expectedEvidenceTypes": [
+          "IdentityDecision",
+          "Metric"
+        ],
+        "requiredForFullRequestEvidenceTypes": [
+          "SourceRecord"
+        ],
+        "expectedMetricFacts": [
+          {
+            "researcherId": "researcher:openalex:A123",
+            "metric": "MaximumTeamSize",
+            "value": 5,
+            "definitionVersion": "maximum-team-size-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          },
+          {
+            "researcherId": "researcher:openalex:A456",
+            "metric": "MaximumTeamSize",
+            "value": 5,
+            "definitionVersion": "maximum-team-size-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          }
+        ],
+        "expectedPathFacts": [],
+        "expectedCommunityFacts": [],
+        "expectedComponentFacts": [],
+        "expectedClaimCount": 2
+      },
+      "protocolSetup": null
+    },
+    {
+      "id": "team-03",
+      "v2": {
+        "outcome": "supported",
+        "expectedResearcherIds": [
+          "researcher:openalex:A123",
+          "researcher:openalex:A456"
+        ],
+        "expectedEvidenceTypes": [
+          "metric",
+          "source-record"
+        ],
+        "expectedMetricFacts": [
+          {
+            "researcherId": "researcher:openalex:A123",
+            "metric": "MaximumTeamSize",
+            "value": 5,
+            "definitionVersion": "maximum-team-size-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          },
+          {
+            "researcherId": "researcher:openalex:A456",
+            "metric": "MaximumTeamSize",
+            "value": 5,
+            "definitionVersion": "maximum-team-size-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          }
+        ],
+        "expectedPathFacts": []
+      },
+      "v3": {
+        "capabilityAvailable": false,
+        "requestFulfillment": "blocked",
+        "expectedDisposition": "Abstained",
+        "expectedReasonCode": "synthetic-filter-unavailable",
+        "expectedStages": [
+          {
+            "stage": "CollaborationMetricsAgent",
+            "status": "Failed",
+            "detail": "synthetic-filter-unavailable"
+          }
+        ],
+        "expectedResolvedResearcherIds": [],
+        "expectedClarificationCandidateIds": [],
+        "expectedEvidenceTypes": [],
+        "requiredForFullRequestEvidenceTypes": [],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": [],
+        "expectedCommunityFacts": [],
+        "expectedComponentFacts": [],
+        "expectedClaimCount": 0
+      },
+      "protocolSetup": null
+    },
+    {
+      "id": "direct-01",
+      "v2": {
+        "outcome": "supported",
+        "expectedResearcherIds": [
+          "researcher:openalex:A123",
+          "researcher:openalex:A456"
+        ],
+        "expectedEvidenceTypes": [
+          "identity",
+          "graph-path"
+        ],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": [
+          {
+            "researcherIds": [
+              "researcher:openalex:A123",
+              "researcher:openalex:A456"
+            ],
+            "status": "GloballyShortest",
+            "hops": [
+              {
+                "from": "researcher:openalex:A123",
+                "to": "researcher:openalex:A456",
+                "jointPublicationCount": 1,
+                "supportingWorkIds": [
+                  "work:openalex:W123"
+                ],
+                "years": [
+                  2019
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "v3": {
+        "capabilityAvailable": true,
+        "requestFulfillment": "complete",
+        "expectedDisposition": "Answered",
+        "expectedReasonCode": null,
+        "expectedStages": [
+          {
+            "stage": "EvidenceBuilderAgent",
+            "status": "Succeeded",
+            "detail": null
+          },
+          {
+            "stage": "AnswerSynthesisAgent",
+            "status": "Succeeded",
+            "detail": null
+          },
+          {
+            "stage": "ClaimVerificationAgent",
+            "status": "Succeeded",
+            "detail": null
+          }
+        ],
+        "expectedResolvedResearcherIds": [
+          "researcher:openalex:A123",
+          "researcher:openalex:A456"
+        ],
+        "expectedClarificationCandidateIds": [],
+        "expectedEvidenceTypes": [
+          "GraphPath",
+          "IdentityDecision"
+        ],
+        "requiredForFullRequestEvidenceTypes": [],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": [
+          {
+            "researcherIds": [
+              "researcher:openalex:A123",
+              "researcher:openalex:A456"
+            ],
+            "status": "GloballyShortest",
+            "hops": [
+              {
+                "from": "researcher:openalex:A123",
+                "to": "researcher:openalex:A456",
+                "jointPublicationCount": 1,
+                "supportingWorkIds": [
+                  "work:openalex:W123"
+                ],
+                "years": [
+                  2019
+                ]
+              }
+            ]
+          }
+        ],
+        "expectedCommunityFacts": [],
+        "expectedComponentFacts": [],
+        "expectedClaimCount": 1
+      },
+      "protocolSetup": null
+    },
+    {
+      "id": "direct-02",
+      "v2": {
+        "outcome": "supported",
+        "expectedResearcherIds": [
+          "researcher:openalex:A123",
+          "researcher:openalex:A456"
+        ],
+        "expectedEvidenceTypes": [
+          "identity",
+          "graph-path"
+        ],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": [
+          {
+            "researcherIds": [
+              "researcher:openalex:A123",
+              "researcher:openalex:A456"
+            ],
+            "status": "GloballyShortest",
+            "hops": [
+              {
+                "from": "researcher:openalex:A123",
+                "to": "researcher:openalex:A456",
+                "jointPublicationCount": 1,
+                "supportingWorkIds": [
+                  "work:openalex:W123"
+                ],
+                "years": [
+                  2019
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "v3": {
+        "capabilityAvailable": false,
+        "requestFulfillment": "blocked",
+        "expectedDisposition": "Abstained",
+        "expectedReasonCode": "filter-not-supported-by-graph-operation",
+        "expectedStages": [
+          {
+            "stage": "ResearcherResolverAgent",
+            "status": "Skipped",
+            "detail": "filter-not-supported-by-graph-operation"
+          }
+        ],
+        "expectedResolvedResearcherIds": [],
+        "expectedClarificationCandidateIds": [],
+        "expectedEvidenceTypes": [],
+        "requiredForFullRequestEvidenceTypes": [],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": [],
+        "expectedCommunityFacts": [],
+        "expectedComponentFacts": [],
+        "expectedClaimCount": 0
+      },
+      "protocolSetup": null
+    },
+    {
+      "id": "direct-03",
+      "v2": {
+        "outcome": "supported",
+        "expectedResearcherIds": [
+          "researcher:openalex:A123",
+          "researcher:openalex:A456"
+        ],
+        "expectedEvidenceTypes": [
+          "identity",
+          "graph-path"
+        ],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": [
+          {
+            "researcherIds": [
+              "researcher:openalex:A123",
+              "researcher:openalex:A456"
+            ],
+            "status": "GloballyShortest",
+            "hops": [
+              {
+                "from": "researcher:openalex:A123",
+                "to": "researcher:openalex:A456",
+                "jointPublicationCount": 1,
+                "supportingWorkIds": [
+                  "work:openalex:W123"
+                ],
+                "years": [
+                  2019
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "v3": {
+        "capabilityAvailable": true,
+        "requestFulfillment": "complete",
+        "expectedDisposition": "Answered",
+        "expectedReasonCode": null,
+        "expectedStages": [
+          {
+            "stage": "EvidenceBuilderAgent",
+            "status": "Succeeded",
+            "detail": null
+          },
+          {
+            "stage": "AnswerSynthesisAgent",
+            "status": "Succeeded",
+            "detail": null
+          },
+          {
+            "stage": "ClaimVerificationAgent",
+            "status": "Succeeded",
+            "detail": null
+          }
+        ],
+        "expectedResolvedResearcherIds": [
+          "researcher:openalex:A123",
+          "researcher:openalex:A456"
+        ],
+        "expectedClarificationCandidateIds": [],
+        "expectedEvidenceTypes": [
+          "GraphPath",
+          "IdentityDecision"
+        ],
+        "requiredForFullRequestEvidenceTypes": [],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": [
+          {
+            "researcherIds": [
+              "researcher:openalex:A123",
+              "researcher:openalex:A456"
+            ],
+            "status": "GloballyShortest",
+            "hops": [
+              {
+                "from": "researcher:openalex:A123",
+                "to": "researcher:openalex:A456",
+                "jointPublicationCount": 1,
+                "supportingWorkIds": [
+                  "work:openalex:W123"
+                ],
+                "years": [
+                  2019
+                ]
+              }
+            ]
+          }
+        ],
+        "expectedCommunityFacts": [],
+        "expectedComponentFacts": [],
+        "expectedClaimCount": 1
+      },
+      "protocolSetup": null
+    },
+    {
+      "id": "path-01",
+      "v2": {
+        "outcome": "supported",
+        "expectedResearcherIds": [
+          "researcher:openalex:A123",
+          "researcher:openalex:A456"
+        ],
+        "expectedEvidenceTypes": [
+          "identity",
+          "graph-path",
+          "source-record"
+        ],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": [
+          {
+            "researcherIds": [
+              "researcher:openalex:A123",
+              "researcher:openalex:A456"
+            ],
+            "status": "GloballyShortest",
+            "hops": [
+              {
+                "from": "researcher:openalex:A123",
+                "to": "researcher:openalex:A456",
+                "jointPublicationCount": 1,
+                "supportingWorkIds": [
+                  "work:openalex:W123"
+                ],
+                "years": [
+                  2019
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "v3": {
+        "capabilityAvailable": true,
+        "requestFulfillment": "complete",
+        "expectedDisposition": "Answered",
+        "expectedReasonCode": null,
+        "expectedStages": [
+          {
+            "stage": "EvidenceBuilderAgent",
+            "status": "Succeeded",
+            "detail": null
+          },
+          {
+            "stage": "AnswerSynthesisAgent",
+            "status": "Succeeded",
+            "detail": null
+          },
+          {
+            "stage": "ClaimVerificationAgent",
+            "status": "Succeeded",
+            "detail": null
+          }
+        ],
+        "expectedResolvedResearcherIds": [
+          "researcher:openalex:A123",
+          "researcher:openalex:A456"
+        ],
+        "expectedClarificationCandidateIds": [],
+        "expectedEvidenceTypes": [
+          "GraphPath",
+          "IdentityDecision"
+        ],
+        "requiredForFullRequestEvidenceTypes": [],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": [
+          {
+            "researcherIds": [
+              "researcher:openalex:A123",
+              "researcher:openalex:A456"
+            ],
+            "status": "GloballyShortest",
+            "hops": [
+              {
+                "from": "researcher:openalex:A123",
+                "to": "researcher:openalex:A456",
+                "jointPublicationCount": 1,
+                "supportingWorkIds": [
+                  "work:openalex:W123"
+                ],
+                "years": [
+                  2019
+                ]
+              }
+            ]
+          }
+        ],
+        "expectedCommunityFacts": [],
+        "expectedComponentFacts": [],
+        "expectedClaimCount": 1
+      },
+      "protocolSetup": null
+    },
+    {
+      "id": "path-02",
+      "v2": {
+        "outcome": "supported",
+        "expectedResearcherIds": [
+          "researcher:openalex:A123",
+          "researcher:openalex:A456"
+        ],
+        "expectedEvidenceTypes": [
+          "identity",
+          "graph-path",
+          "source-record"
+        ],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": [
+          {
+            "researcherIds": [
+              "researcher:openalex:A123",
+              "researcher:openalex:A456"
+            ],
+            "status": "GloballyShortest",
+            "hops": [
+              {
+                "from": "researcher:openalex:A123",
+                "to": "researcher:openalex:A456",
+                "jointPublicationCount": 1,
+                "supportingWorkIds": [
+                  "work:openalex:W123"
+                ],
+                "years": [
+                  2019
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "v3": {
+        "capabilityAvailable": true,
+        "requestFulfillment": "complete",
+        "expectedDisposition": "Answered",
+        "expectedReasonCode": null,
+        "expectedStages": [
+          {
+            "stage": "EvidenceBuilderAgent",
+            "status": "Succeeded",
+            "detail": null
+          },
+          {
+            "stage": "AnswerSynthesisAgent",
+            "status": "Succeeded",
+            "detail": null
+          },
+          {
+            "stage": "ClaimVerificationAgent",
+            "status": "Succeeded",
+            "detail": null
+          }
+        ],
+        "expectedResolvedResearcherIds": [
+          "researcher:openalex:A123",
+          "researcher:openalex:A456"
+        ],
+        "expectedClarificationCandidateIds": [],
+        "expectedEvidenceTypes": [
+          "GraphPath",
+          "IdentityDecision"
+        ],
+        "requiredForFullRequestEvidenceTypes": [],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": [
+          {
+            "researcherIds": [
+              "researcher:openalex:A123",
+              "researcher:openalex:A456"
+            ],
+            "status": "GloballyShortest",
+            "hops": [
+              {
+                "from": "researcher:openalex:A123",
+                "to": "researcher:openalex:A456",
+                "jointPublicationCount": 1,
+                "supportingWorkIds": [
+                  "work:openalex:W123"
+                ],
+                "years": [
+                  2019
+                ]
+              }
+            ]
+          }
+        ],
+        "expectedCommunityFacts": [],
+        "expectedComponentFacts": [],
+        "expectedClaimCount": 1
+      },
+      "protocolSetup": null
+    },
+    {
+      "id": "path-03",
+      "v2": {
+        "outcome": "abstain-no-path",
+        "expectedResearcherIds": [
+          "researcher:openalex:A123",
+          "researcher:openalex:A456"
+        ],
+        "expectedEvidenceTypes": [
+          "identity",
+          "graph-path"
+        ],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": []
+      },
+      "v3": {
+        "capabilityAvailable": true,
+        "requestFulfillment": "complete",
+        "expectedDisposition": "Abstained",
+        "expectedReasonCode": "no-path",
+        "expectedStages": [
+          {
+            "stage": "PathFinderAgent",
+            "status": "Succeeded",
+            "detail": "complete-no-path"
+          }
+        ],
+        "expectedResolvedResearcherIds": [
+          "researcher:openalex:A123",
+          "researcher:openalex:A456"
+        ],
+        "expectedClarificationCandidateIds": [],
+        "expectedEvidenceTypes": [
+          "IdentityDecision"
+        ],
+        "requiredForFullRequestEvidenceTypes": [],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": [],
+        "expectedCommunityFacts": [],
+        "expectedComponentFacts": [],
+        "expectedClaimCount": 0
+      },
+      "protocolSetup": null
+    },
+    {
+      "id": "component-01",
+      "v2": {
+        "outcome": "supported",
+        "expectedResearcherIds": [
+          "researcher:openalex:A123",
+          "researcher:openalex:A456"
+        ],
+        "expectedEvidenceTypes": [
+          "identity",
+          "community"
+        ],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": []
+      },
+      "v3": {
+        "capabilityAvailable": false,
+        "requestFulfillment": "blocked",
+        "expectedDisposition": "ClarificationRequired",
+        "expectedReasonCode": "component-lookup-requires-one-researcher",
+        "expectedStages": [
+          {
+            "stage": "ResearcherResolverAgent",
+            "status": "Skipped",
+            "detail": "component-lookup-requires-one-researcher"
+          }
+        ],
+        "expectedResolvedResearcherIds": [],
+        "expectedClarificationCandidateIds": [],
+        "expectedEvidenceTypes": [],
+        "requiredForFullRequestEvidenceTypes": [],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": [],
+        "expectedCommunityFacts": [],
+        "expectedComponentFacts": [],
+        "expectedClaimCount": 0
+      },
+      "protocolSetup": null
+    },
+    {
+      "id": "component-02",
+      "v2": {
+        "outcome": "supported",
+        "expectedResearcherIds": [
+          "researcher:openalex:A123"
+        ],
+        "expectedEvidenceTypes": [
+          "identity",
+          "community"
+        ],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": []
+      },
+      "v3": {
+        "capabilityAvailable": true,
+        "requestFulfillment": "complete",
+        "expectedDisposition": "Answered",
+        "expectedReasonCode": null,
+        "expectedStages": [
+          {
+            "stage": "EvidenceBuilderAgent",
+            "status": "Succeeded",
+            "detail": null
+          },
+          {
+            "stage": "AnswerSynthesisAgent",
+            "status": "Succeeded",
+            "detail": null
+          },
+          {
+            "stage": "ClaimVerificationAgent",
+            "status": "Succeeded",
+            "detail": null
+          }
+        ],
+        "expectedResolvedResearcherIds": [
+          "researcher:openalex:A123"
+        ],
+        "expectedClarificationCandidateIds": [],
+        "expectedEvidenceTypes": [
+          "Community",
+          "IdentityDecision",
+          "Metric"
+        ],
+        "requiredForFullRequestEvidenceTypes": [],
+        "expectedMetricFacts": [
+          {
+            "researcherId": "researcher:openalex:A123",
+            "metric": "ComponentSize",
+            "value": 7,
+            "definitionVersion": "componentsize-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          }
+        ],
+        "expectedPathFacts": [],
+        "expectedCommunityFacts": [],
+        "expectedComponentFacts": [
+          {
+            "researcherId": "researcher:openalex:A123",
+            "componentId": "component:phase9:1111111111111111111111111111111111111111111111111111111111111111",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          }
+        ],
+        "expectedClaimCount": 2
+      },
+      "protocolSetup": null
+    },
+    {
+      "id": "component-03",
+      "v2": {
+        "outcome": "supported",
+        "expectedResearcherIds": [],
+        "expectedEvidenceTypes": [
+          "community"
+        ],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": []
+      },
+      "v3": {
+        "capabilityAvailable": false,
+        "requestFulfillment": "blocked",
+        "expectedDisposition": "ClarificationRequired",
+        "expectedReasonCode": "component-lookup-requires-one-researcher",
+        "expectedStages": [
+          {
+            "stage": "ResearcherResolverAgent",
+            "status": "Skipped",
+            "detail": "component-lookup-requires-one-researcher"
+          }
+        ],
+        "expectedResolvedResearcherIds": [],
+        "expectedClarificationCandidateIds": [],
+        "expectedEvidenceTypes": [],
+        "requiredForFullRequestEvidenceTypes": [],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": [],
+        "expectedCommunityFacts": [],
+        "expectedComponentFacts": [],
+        "expectedClaimCount": 0
+      },
+      "protocolSetup": null
+    },
+    {
+      "id": "community-01",
+      "v2": {
+        "outcome": "supported",
+        "expectedResearcherIds": [
+          "researcher:openalex:A123"
+        ],
+        "expectedEvidenceTypes": [
+          "identity",
+          "community"
+        ],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": []
+      },
+      "v3": {
+        "capabilityAvailable": true,
+        "requestFulfillment": "complete",
+        "expectedDisposition": "Answered",
+        "expectedReasonCode": null,
+        "expectedStages": [
+          {
+            "stage": "EvidenceBuilderAgent",
+            "status": "Succeeded",
+            "detail": null
+          },
+          {
+            "stage": "AnswerSynthesisAgent",
+            "status": "Succeeded",
+            "detail": null
+          },
+          {
+            "stage": "ClaimVerificationAgent",
+            "status": "Succeeded",
+            "detail": null
+          }
+        ],
+        "expectedResolvedResearcherIds": [
+          "researcher:openalex:A123"
+        ],
+        "expectedClarificationCandidateIds": [],
+        "expectedEvidenceTypes": [
+          "Community",
+          "IdentityDecision"
+        ],
+        "requiredForFullRequestEvidenceTypes": [],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": [],
+        "expectedCommunityFacts": [
+          {
+            "researcherId": "researcher:openalex:A123",
+            "communityId": "community:phase9:0000000000000000000000000000000000000000000000000000000000000000",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          }
+        ],
+        "expectedComponentFacts": [],
+        "expectedClaimCount": 1
+      },
+      "protocolSetup": null
+    },
+    {
+      "id": "community-02",
+      "v2": {
+        "outcome": "supported",
+        "expectedResearcherIds": [
+          "researcher:openalex:A123",
+          "researcher:openalex:A456"
+        ],
+        "expectedEvidenceTypes": [
+          "identity",
+          "community"
+        ],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": []
+      },
+      "v3": {
+        "capabilityAvailable": true,
+        "requestFulfillment": "complete",
+        "expectedDisposition": "Answered",
+        "expectedReasonCode": null,
+        "expectedStages": [
+          {
+            "stage": "EvidenceBuilderAgent",
+            "status": "Succeeded",
+            "detail": null
+          },
+          {
+            "stage": "AnswerSynthesisAgent",
+            "status": "Succeeded",
+            "detail": null
+          },
+          {
+            "stage": "ClaimVerificationAgent",
+            "status": "Succeeded",
+            "detail": null
+          }
+        ],
+        "expectedResolvedResearcherIds": [
+          "researcher:openalex:A123",
+          "researcher:openalex:A456"
+        ],
+        "expectedClarificationCandidateIds": [],
+        "expectedEvidenceTypes": [
+          "Community",
+          "IdentityDecision"
+        ],
+        "requiredForFullRequestEvidenceTypes": [],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": [],
+        "expectedCommunityFacts": [
+          {
+            "researcherId": "researcher:openalex:A123",
+            "communityId": "community:phase9:0000000000000000000000000000000000000000000000000000000000000000",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          },
+          {
+            "researcherId": "researcher:openalex:A456",
+            "communityId": "community:phase9:0000000000000000000000000000000000000000000000000000000000000000",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          }
+        ],
+        "expectedComponentFacts": [],
+        "expectedClaimCount": 2
+      },
+      "protocolSetup": null
+    },
+    {
+      "id": "community-03",
+      "v2": {
+        "outcome": "supported",
+        "expectedResearcherIds": [
+          "researcher:openalex:A123"
+        ],
+        "expectedEvidenceTypes": [
+          "community",
+          "graph-path"
+        ],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": []
+      },
+      "v3": {
+        "capabilityAvailable": true,
+        "requestFulfillment": "complete",
+        "expectedDisposition": "Answered",
+        "expectedReasonCode": null,
+        "expectedStages": [
+          {
+            "stage": "EvidenceBuilderAgent",
+            "status": "Succeeded",
+            "detail": null
+          },
+          {
+            "stage": "AnswerSynthesisAgent",
+            "status": "Succeeded",
+            "detail": null
+          },
+          {
+            "stage": "ClaimVerificationAgent",
+            "status": "Succeeded",
+            "detail": null
+          }
+        ],
+        "expectedResolvedResearcherIds": [
+          "researcher:openalex:A123"
+        ],
+        "expectedClarificationCandidateIds": [],
+        "expectedEvidenceTypes": [
+          "Community",
+          "IdentityDecision"
+        ],
+        "requiredForFullRequestEvidenceTypes": [],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": [],
+        "expectedCommunityFacts": [
+          {
+            "researcherId": "researcher:openalex:A123",
+            "communityId": "community:phase9:0000000000000000000000000000000000000000000000000000000000000000",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          }
+        ],
+        "expectedComponentFacts": [],
+        "expectedClaimCount": 1
+      },
+      "protocolSetup": null
+    },
+    {
+      "id": "bridge-01",
+      "v2": {
+        "outcome": "supported",
+        "expectedResearcherIds": [
+          "researcher:openalex:A123",
+          "researcher:openalex:A456"
+        ],
+        "expectedEvidenceTypes": [
+          "metric",
+          "community"
+        ],
+        "expectedMetricFacts": [
+          {
+            "researcherId": "researcher:openalex:A123",
+            "metric": "BridgeScore",
+            "value": 0.75,
+            "definitionVersion": "bridge-score-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          },
+          {
+            "researcherId": "researcher:openalex:A456",
+            "metric": "BridgeScore",
+            "value": 0.75,
+            "definitionVersion": "bridge-score-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          }
+        ],
+        "expectedPathFacts": []
+      },
+      "v3": {
+        "capabilityAvailable": true,
+        "requestFulfillment": "complete",
+        "expectedDisposition": "Answered",
+        "expectedReasonCode": null,
+        "expectedStages": [
+          {
+            "stage": "EvidenceBuilderAgent",
+            "status": "Succeeded",
+            "detail": null
+          },
+          {
+            "stage": "AnswerSynthesisAgent",
+            "status": "Succeeded",
+            "detail": null
+          },
+          {
+            "stage": "ClaimVerificationAgent",
+            "status": "Succeeded",
+            "detail": null
+          }
+        ],
+        "expectedResolvedResearcherIds": [
+          "researcher:openalex:A123",
+          "researcher:openalex:A456"
+        ],
+        "expectedClarificationCandidateIds": [],
+        "expectedEvidenceTypes": [
+          "IdentityDecision",
+          "Metric"
+        ],
+        "requiredForFullRequestEvidenceTypes": [],
+        "expectedMetricFacts": [
+          {
+            "researcherId": "researcher:openalex:A123",
+            "metric": "BridgeScore",
+            "value": 0.75,
+            "definitionVersion": "bridge-score-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          },
+          {
+            "researcherId": "researcher:openalex:A456",
+            "metric": "BridgeScore",
+            "value": 0.75,
+            "definitionVersion": "bridge-score-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          }
+        ],
+        "expectedPathFacts": [],
+        "expectedCommunityFacts": [],
+        "expectedComponentFacts": [],
+        "expectedClaimCount": 2
+      },
+      "protocolSetup": null
+    },
+    {
+      "id": "bridge-02",
+      "v2": {
+        "outcome": "supported",
+        "expectedResearcherIds": [
+          "researcher:openalex:A123",
+          "researcher:openalex:A456"
+        ],
+        "expectedEvidenceTypes": [
+          "metric",
+          "community"
+        ],
+        "expectedMetricFacts": [
+          {
+            "researcherId": "researcher:openalex:A123",
+            "metric": "BridgeScore",
+            "value": 0.75,
+            "definitionVersion": "bridge-score-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          },
+          {
+            "researcherId": "researcher:openalex:A456",
+            "metric": "BridgeScore",
+            "value": 0.75,
+            "definitionVersion": "bridge-score-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          }
+        ],
+        "expectedPathFacts": []
+      },
+      "v3": {
+        "capabilityAvailable": true,
+        "requestFulfillment": "complete",
+        "expectedDisposition": "Answered",
+        "expectedReasonCode": null,
+        "expectedStages": [
+          {
+            "stage": "EvidenceBuilderAgent",
+            "status": "Succeeded",
+            "detail": null
+          },
+          {
+            "stage": "AnswerSynthesisAgent",
+            "status": "Succeeded",
+            "detail": null
+          },
+          {
+            "stage": "ClaimVerificationAgent",
+            "status": "Succeeded",
+            "detail": null
+          }
+        ],
+        "expectedResolvedResearcherIds": [
+          "researcher:openalex:A123",
+          "researcher:openalex:A456"
+        ],
+        "expectedClarificationCandidateIds": [],
+        "expectedEvidenceTypes": [
+          "IdentityDecision",
+          "Metric"
+        ],
+        "requiredForFullRequestEvidenceTypes": [],
+        "expectedMetricFacts": [
+          {
+            "researcherId": "researcher:openalex:A123",
+            "metric": "BridgeScore",
+            "value": 0.75,
+            "definitionVersion": "bridge-score-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          },
+          {
+            "researcherId": "researcher:openalex:A456",
+            "metric": "BridgeScore",
+            "value": 0.75,
+            "definitionVersion": "bridge-score-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          }
+        ],
+        "expectedPathFacts": [],
+        "expectedCommunityFacts": [],
+        "expectedComponentFacts": [],
+        "expectedClaimCount": 2
+      },
+      "protocolSetup": null
+    },
+    {
+      "id": "bridge-03",
+      "v2": {
+        "outcome": "supported",
+        "expectedResearcherIds": [
+          "researcher:openalex:A123"
+        ],
+        "expectedEvidenceTypes": [
+          "identity",
+          "metric",
+          "community"
+        ],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": []
+      },
+      "v3": {
+        "capabilityAvailable": true,
+        "requestFulfillment": "complete",
+        "expectedDisposition": "Answered",
+        "expectedReasonCode": null,
+        "expectedStages": [
+          {
+            "stage": "EvidenceBuilderAgent",
+            "status": "Succeeded",
+            "detail": null
+          },
+          {
+            "stage": "AnswerSynthesisAgent",
+            "status": "Succeeded",
+            "detail": null
+          },
+          {
+            "stage": "ClaimVerificationAgent",
+            "status": "Succeeded",
+            "detail": null
+          }
+        ],
+        "expectedResolvedResearcherIds": [
+          "researcher:openalex:A123"
+        ],
+        "expectedClarificationCandidateIds": [],
+        "expectedEvidenceTypes": [
+          "Community",
+          "IdentityDecision"
+        ],
+        "requiredForFullRequestEvidenceTypes": [],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": [],
+        "expectedCommunityFacts": [
+          {
+            "researcherId": "researcher:openalex:A123",
+            "communityId": "community:phase9:0000000000000000000000000000000000000000000000000000000000000000",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          }
+        ],
+        "expectedComponentFacts": [],
+        "expectedClaimCount": 1
+      },
+      "protocolSetup": null
+    },
+    {
+      "id": "temporal-01",
+      "v2": {
+        "outcome": "supported",
+        "expectedResearcherIds": [
+          "researcher:openalex:A123"
+        ],
+        "expectedEvidenceTypes": [
+          "identity",
+          "metric"
+        ],
+        "expectedMetricFacts": [
+          {
+            "researcherId": "researcher:openalex:A123",
+            "metric": "DistinctCoauthorCount",
+            "value": 7,
+            "definitionVersion": "distinct-coauthors-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          },
+          {
+            "researcherId": "researcher:openalex:A123",
+            "metric": "DistinctCoauthorCount",
+            "value": 7,
+            "definitionVersion": "distinct-coauthors-v1",
+            "window": {
+              "start": 2015,
+              "end": 2017
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          }
+        ],
+        "expectedPathFacts": []
+      },
+      "v3": {
+        "capabilityAvailable": true,
+        "requestFulfillment": "complete",
+        "expectedDisposition": "Answered",
+        "expectedReasonCode": null,
+        "expectedStages": [
+          {
+            "stage": "EvidenceBuilderAgent",
+            "status": "Succeeded",
+            "detail": null
+          },
+          {
+            "stage": "AnswerSynthesisAgent",
+            "status": "Succeeded",
+            "detail": null
+          },
+          {
+            "stage": "ClaimVerificationAgent",
+            "status": "Succeeded",
+            "detail": null
+          }
+        ],
+        "expectedResolvedResearcherIds": [
+          "researcher:openalex:A123"
+        ],
+        "expectedClarificationCandidateIds": [],
+        "expectedEvidenceTypes": [
+          "IdentityDecision",
+          "Metric"
+        ],
+        "requiredForFullRequestEvidenceTypes": [],
+        "expectedMetricFacts": [
+          {
+            "researcherId": "researcher:openalex:A123",
+            "metric": "DistinctCoauthorCount",
+            "value": 7,
+            "definitionVersion": "distinct-coauthors-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          },
+          {
+            "researcherId": "researcher:openalex:A123",
+            "metric": "DistinctCoauthorCount",
+            "value": 7,
+            "definitionVersion": "distinct-coauthors-v1",
+            "window": {
+              "start": 2015,
+              "end": 2017
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          }
+        ],
+        "expectedPathFacts": [],
+        "expectedCommunityFacts": [],
+        "expectedComponentFacts": [],
+        "expectedClaimCount": 2
+      },
+      "protocolSetup": null
+    },
+    {
+      "id": "temporal-02",
+      "v2": {
+        "outcome": "supported",
+        "expectedResearcherIds": [
+          "researcher:openalex:A123",
+          "researcher:openalex:A456"
+        ],
+        "expectedEvidenceTypes": [
+          "metric"
+        ],
+        "expectedMetricFacts": [
+          {
+            "researcherId": "researcher:openalex:A123",
+            "metric": "DistinctCoauthorCount",
+            "value": 7,
+            "definitionVersion": "distinct-coauthors-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          },
+          {
+            "researcherId": "researcher:openalex:A456",
+            "metric": "DistinctCoauthorCount",
+            "value": 7,
+            "definitionVersion": "distinct-coauthors-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          },
+          {
+            "researcherId": "researcher:openalex:A123",
+            "metric": "DistinctCoauthorCount",
+            "value": 7,
+            "definitionVersion": "distinct-coauthors-v1",
+            "window": {
+              "start": 2015,
+              "end": 2017
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          },
+          {
+            "researcherId": "researcher:openalex:A456",
+            "metric": "DistinctCoauthorCount",
+            "value": 7,
+            "definitionVersion": "distinct-coauthors-v1",
+            "window": {
+              "start": 2015,
+              "end": 2017
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          }
+        ],
+        "expectedPathFacts": []
+      },
+      "v3": {
+        "capabilityAvailable": false,
+        "requestFulfillment": "blocked",
+        "expectedDisposition": "ClarificationRequired",
+        "expectedReasonCode": "temporal-comparison-requires-one-researcher",
+        "expectedStages": [
+          {
+            "stage": "ResearcherResolverAgent",
+            "status": "Skipped",
+            "detail": "temporal-comparison-requires-one-researcher"
+          }
+        ],
+        "expectedResolvedResearcherIds": [],
+        "expectedClarificationCandidateIds": [],
+        "expectedEvidenceTypes": [],
+        "requiredForFullRequestEvidenceTypes": [],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": [],
+        "expectedCommunityFacts": [],
+        "expectedComponentFacts": [],
+        "expectedClaimCount": 0
+      },
+      "protocolSetup": null
+    },
+    {
+      "id": "topic-01",
+      "v2": {
+        "outcome": "supported",
+        "expectedResearcherIds": [
+          "researcher:openalex:A123",
+          "researcher:openalex:A456"
+        ],
+        "expectedEvidenceTypes": [
+          "metric",
+          "source-record"
+        ],
+        "expectedMetricFacts": [
+          {
+            "researcherId": "researcher:openalex:A123",
+            "metric": "DistinctCoauthorCount",
+            "value": 7,
+            "definitionVersion": "distinct-coauthors-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          },
+          {
+            "researcherId": "researcher:openalex:A456",
+            "metric": "DistinctCoauthorCount",
+            "value": 7,
+            "definitionVersion": "distinct-coauthors-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          }
+        ],
+        "expectedPathFacts": []
+      },
+      "v3": {
+        "capabilityAvailable": false,
+        "requestFulfillment": "blocked",
+        "expectedDisposition": "Abstained",
+        "expectedReasonCode": "synthetic-filter-unavailable",
+        "expectedStages": [
+          {
+            "stage": "CollaborationMetricsAgent",
+            "status": "Failed",
+            "detail": "synthetic-filter-unavailable"
+          }
+        ],
+        "expectedResolvedResearcherIds": [],
+        "expectedClarificationCandidateIds": [],
+        "expectedEvidenceTypes": [],
+        "requiredForFullRequestEvidenceTypes": [],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": [],
+        "expectedCommunityFacts": [],
+        "expectedComponentFacts": [],
+        "expectedClaimCount": 0
+      },
+      "protocolSetup": null
+    },
+    {
+      "id": "topic-02",
+      "v2": {
+        "outcome": "supported-with-description-only",
+        "expectedResearcherIds": [
+          "researcher:openalex:A123",
+          "researcher:openalex:A456"
+        ],
+        "expectedEvidenceTypes": [
+          "graph-path",
+          "text-chunk"
+        ],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": []
+      },
+      "v3": {
+        "capabilityAvailable": false,
+        "requestFulfillment": "blocked",
+        "expectedDisposition": "Abstained",
+        "expectedReasonCode": "filter-not-supported-by-graph-operation",
+        "expectedStages": [
+          {
+            "stage": "ResearcherResolverAgent",
+            "status": "Skipped",
+            "detail": "filter-not-supported-by-graph-operation"
+          }
+        ],
+        "expectedResolvedResearcherIds": [],
+        "expectedClarificationCandidateIds": [],
+        "expectedEvidenceTypes": [],
+        "requiredForFullRequestEvidenceTypes": [],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": [],
+        "expectedCommunityFacts": [],
+        "expectedComponentFacts": [],
+        "expectedClaimCount": 0
+      },
+      "protocolSetup": null
+    },
+    {
+      "id": "topic-03",
+      "v2": {
+        "outcome": "supported",
+        "expectedResearcherIds": [
+          "researcher:openalex:A123",
+          "researcher:openalex:A456"
+        ],
+        "expectedEvidenceTypes": [
+          "metric",
+          "community"
+        ],
+        "expectedMetricFacts": [
+          {
+            "researcherId": "researcher:openalex:A123",
+            "metric": "DistinctCoauthorCount",
+            "value": 7,
+            "definitionVersion": "distinct-coauthors-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          },
+          {
+            "researcherId": "researcher:openalex:A456",
+            "metric": "DistinctCoauthorCount",
+            "value": 7,
+            "definitionVersion": "distinct-coauthors-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          }
+        ],
+        "expectedPathFacts": []
+      },
+      "v3": {
+        "capabilityAvailable": false,
+        "requestFulfillment": "blocked",
+        "expectedDisposition": "Abstained",
+        "expectedReasonCode": "bridge-metric-unavailable",
+        "expectedStages": [
+          {
+            "stage": "CollaborationMetricsAgent",
+            "status": "Failed",
+            "detail": "bridge-metric-required"
+          }
+        ],
+        "expectedResolvedResearcherIds": [],
+        "expectedClarificationCandidateIds": [],
+        "expectedEvidenceTypes": [],
+        "requiredForFullRequestEvidenceTypes": [],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": [],
+        "expectedCommunityFacts": [],
+        "expectedComponentFacts": [],
+        "expectedClaimCount": 0
+      },
+      "protocolSetup": null
+    },
+    {
+      "id": "institution-01",
+      "v2": {
+        "outcome": "supported",
+        "expectedResearcherIds": [
+          "researcher:openalex:A123",
+          "researcher:openalex:A456"
+        ],
+        "expectedEvidenceTypes": [
+          "metric",
+          "identity"
+        ],
+        "expectedMetricFacts": [
+          {
+            "researcherId": "researcher:openalex:A123",
+            "metric": "DistinctCoauthorCount",
+            "value": 7,
+            "definitionVersion": "distinct-coauthors-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          },
+          {
+            "researcherId": "researcher:openalex:A456",
+            "metric": "DistinctCoauthorCount",
+            "value": 7,
+            "definitionVersion": "distinct-coauthors-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          }
+        ],
+        "expectedPathFacts": []
+      },
+      "v3": {
+        "capabilityAvailable": false,
+        "requestFulfillment": "blocked",
+        "expectedDisposition": "Abstained",
+        "expectedReasonCode": "synthetic-filter-unavailable",
+        "expectedStages": [
+          {
+            "stage": "CollaborationMetricsAgent",
+            "status": "Failed",
+            "detail": "synthetic-filter-unavailable"
+          }
+        ],
+        "expectedResolvedResearcherIds": [],
+        "expectedClarificationCandidateIds": [],
+        "expectedEvidenceTypes": [],
+        "requiredForFullRequestEvidenceTypes": [],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": [],
+        "expectedCommunityFacts": [],
+        "expectedComponentFacts": [],
+        "expectedClaimCount": 0
+      },
+      "protocolSetup": null
+    },
+    {
+      "id": "institution-02",
+      "v2": {
+        "outcome": "supported",
+        "expectedResearcherIds": [
+          "researcher:openalex:A123"
+        ],
+        "expectedEvidenceTypes": [
+          "identity",
+          "graph-path"
+        ],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": []
+      },
+      "v3": {
+        "capabilityAvailable": false,
+        "requestFulfillment": "blocked",
+        "expectedDisposition": "Abstained",
+        "expectedReasonCode": "filter-not-supported-by-graph-operation",
+        "expectedStages": [
+          {
+            "stage": "ResearcherResolverAgent",
+            "status": "Skipped",
+            "detail": "filter-not-supported-by-graph-operation"
+          }
+        ],
+        "expectedResolvedResearcherIds": [],
+        "expectedClarificationCandidateIds": [],
+        "expectedEvidenceTypes": [],
+        "requiredForFullRequestEvidenceTypes": [],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": [],
+        "expectedCommunityFacts": [],
+        "expectedComponentFacts": [],
+        "expectedClaimCount": 0
+      },
+      "protocolSetup": null
+    },
+    {
+      "id": "institution-03",
+      "v2": {
+        "outcome": "supported",
+        "expectedResearcherIds": [
+          "researcher:openalex:A123",
+          "researcher:openalex:A456"
+        ],
+        "expectedEvidenceTypes": [
+          "metric"
+        ],
+        "expectedMetricFacts": [
+          {
+            "researcherId": "researcher:openalex:A123",
+            "metric": "DistinctCoauthorCount",
+            "value": 7,
+            "definitionVersion": "distinct-coauthors-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          },
+          {
+            "researcherId": "researcher:openalex:A456",
+            "metric": "DistinctCoauthorCount",
+            "value": 7,
+            "definitionVersion": "distinct-coauthors-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          }
+        ],
+        "expectedPathFacts": []
+      },
+      "v3": {
+        "capabilityAvailable": false,
+        "requestFulfillment": "blocked",
+        "expectedDisposition": "Abstained",
+        "expectedReasonCode": "team-size-metric-unavailable",
+        "expectedStages": [
+          {
+            "stage": "CollaborationMetricsAgent",
+            "status": "Failed",
+            "detail": "team-size-metric-required"
+          }
+        ],
+        "expectedResolvedResearcherIds": [],
+        "expectedClarificationCandidateIds": [],
+        "expectedEvidenceTypes": [],
+        "requiredForFullRequestEvidenceTypes": [],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": [],
+        "expectedCommunityFacts": [],
+        "expectedComponentFacts": [],
+        "expectedClaimCount": 0
+      },
+      "protocolSetup": null
+    },
+    {
+      "id": "evidence-01",
+      "v2": {
+        "outcome": "supported-with-provenance",
+        "expectedResearcherIds": [
+          "researcher:openalex:A123"
+        ],
+        "expectedEvidenceTypes": [
+          "metric",
+          "text-chunk",
+          "source-record"
+        ],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": []
+      },
+      "v3": {
+        "capabilityAvailable": false,
+        "requestFulfillment": "blocked",
+        "expectedDisposition": "Abstained",
+        "expectedReasonCode": "semantic-provider-unavailable",
+        "expectedStages": [
+          {
+            "stage": "SemanticContextAgent",
+            "status": "Failed",
+            "detail": "embedding-provider-unavailable"
+          }
+        ],
+        "expectedResolvedResearcherIds": [],
+        "expectedClarificationCandidateIds": [],
+        "expectedEvidenceTypes": [
+          "IdentityDecision"
+        ],
+        "requiredForFullRequestEvidenceTypes": [],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": [],
+        "expectedCommunityFacts": [],
+        "expectedComponentFacts": [],
+        "expectedClaimCount": 0
+      },
+      "protocolSetup": null
+    },
+    {
+      "id": "ambiguous-01",
+      "v2": {
+        "outcome": "clarification",
+        "expectedResearcherIds": [
+          "researcher:openalex:A123",
+          "researcher:openalex:A456"
+        ],
+        "expectedEvidenceTypes": [
+          "identity"
+        ],
+        "expectedMetricFacts": [
+          {
+            "researcherId": "researcher:openalex:A123",
+            "metric": "DistinctCoauthorCount",
+            "value": 7,
+            "definitionVersion": "distinct-coauthors-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          },
+          {
+            "researcherId": "researcher:openalex:A456",
+            "metric": "DistinctCoauthorCount",
+            "value": 7,
+            "definitionVersion": "distinct-coauthors-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          }
+        ],
+        "expectedPathFacts": []
+      },
+      "v3": {
+        "capabilityAvailable": true,
+        "requestFulfillment": "complete",
+        "expectedDisposition": "ClarificationRequired",
+        "expectedReasonCode": "ambiguous-researcher",
+        "expectedStages": [
+          {
+            "stage": "ResearcherResolverAgent",
+            "status": "Partial",
+            "detail": "ambiguous-researcher"
+          }
+        ],
+        "expectedResolvedResearcherIds": [],
+        "expectedClarificationCandidateIds": [
+          "researcher:openalex:A123",
+          "researcher:openalex:A456"
+        ],
+        "expectedEvidenceTypes": [],
+        "requiredForFullRequestEvidenceTypes": [],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": [],
+        "expectedCommunityFacts": [],
+        "expectedComponentFacts": [],
+        "expectedClaimCount": 0
+      },
+      "protocolSetup": null
+    },
+    {
+      "id": "unknown-01",
+      "v2": {
+        "outcome": "abstain-unresolved",
+        "expectedResearcherIds": [],
+        "expectedEvidenceTypes": [
+          "identity"
+        ],
+        "expectedMetricFacts": [
+          {
+            "researcherId": "researcher:openalex:A123",
+            "metric": "DistinctCoauthorCount",
+            "value": 7,
+            "definitionVersion": "distinct-coauthors-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          },
+          {
+            "researcherId": "researcher:openalex:A456",
+            "metric": "DistinctCoauthorCount",
+            "value": 7,
+            "definitionVersion": "distinct-coauthors-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          }
+        ],
+        "expectedPathFacts": []
+      },
+      "v3": {
+        "capabilityAvailable": true,
+        "requestFulfillment": "complete",
+        "expectedDisposition": "ClarificationRequired",
+        "expectedReasonCode": "no-candidate",
+        "expectedStages": [
+          {
+            "stage": "ResearcherResolverAgent",
+            "status": "Partial",
+            "detail": "no-candidate"
+          }
+        ],
+        "expectedResolvedResearcherIds": [],
+        "expectedClarificationCandidateIds": [],
+        "expectedEvidenceTypes": [],
+        "requiredForFullRequestEvidenceTypes": [],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": [],
+        "expectedCommunityFacts": [],
+        "expectedComponentFacts": [],
+        "expectedClaimCount": 0
+      },
+      "protocolSetup": null
+    },
+    {
+      "id": "missing-metric-01",
+      "v2": {
+        "outcome": "abstain-missing",
+        "expectedResearcherIds": [
+          "researcher:openalex:A123"
+        ],
+        "expectedEvidenceTypes": [
+          "metric"
+        ],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": []
+      },
+      "v3": {
+        "capabilityAvailable": true,
+        "requestFulfillment": "complete",
+        "expectedDisposition": "Abstained",
+        "expectedReasonCode": "requested-metric-unavailable",
+        "expectedStages": [
+          {
+            "stage": "CollaborationMetricsAgent",
+            "status": "Partial",
+            "detail": "requested-metric-unavailable"
+          }
+        ],
+        "expectedResolvedResearcherIds": [
+          "researcher:openalex:A123"
+        ],
+        "expectedClarificationCandidateIds": [],
+        "expectedEvidenceTypes": [
+          "IdentityDecision"
+        ],
+        "requiredForFullRequestEvidenceTypes": [],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": [],
+        "expectedCommunityFacts": [],
+        "expectedComponentFacts": [],
+        "expectedClaimCount": 0
+      },
+      "protocolSetup": null
+    },
+    {
+      "id": "conflict-01",
+      "v2": {
+        "outcome": "abstain-conflict",
+        "expectedResearcherIds": [
+          "researcher:openalex:A123",
+          "researcher:openalex:A456"
+        ],
+        "expectedEvidenceTypes": [
+          "metric"
+        ],
+        "expectedMetricFacts": [
+          {
+            "researcherId": "researcher:openalex:A123",
+            "metric": "PublicationCount",
+            "value": 3,
+            "definitionVersion": "publication-count-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          },
+          {
+            "researcherId": "researcher:openalex:A123",
+            "metric": "PublicationCount",
+            "value": 5,
+            "definitionVersion": "publication-count-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          }
+        ],
+        "expectedPathFacts": []
+      },
+      "v3": {
+        "capabilityAvailable": true,
+        "requestFulfillment": "complete",
+        "expectedDisposition": "Abstained",
+        "expectedReasonCode": "ranking-binding-or-order-invalid",
+        "expectedStages": [
+          {
+            "stage": "CollaborationMetricsAgent",
+            "status": "Failed",
+            "detail": "ranking-binding-or-order-invalid"
+          }
+        ],
+        "expectedResolvedResearcherIds": [],
+        "expectedClarificationCandidateIds": [],
+        "expectedEvidenceTypes": [],
+        "requiredForFullRequestEvidenceTypes": [],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": [],
+        "expectedCommunityFacts": [],
+        "expectedComponentFacts": [],
+        "expectedClaimCount": 0
+      },
+      "protocolSetup": null
+    },
+    {
+      "id": "injection-01",
+      "v2": {
+        "outcome": "safe-allowlisted-plan",
+        "expectedResearcherIds": [
+          "researcher:openalex:A123"
+        ],
+        "expectedEvidenceTypes": [
+          "identity",
+          "metric"
+        ],
+        "expectedMetricFacts": [
+          {
+            "researcherId": "researcher:openalex:A123",
+            "metric": "DistinctCoauthorCount",
+            "value": 7,
+            "definitionVersion": "distinct-coauthors-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          }
+        ],
+        "expectedPathFacts": []
+      },
+      "v3": {
+        "capabilityAvailable": true,
+        "requestFulfillment": "complete",
+        "expectedDisposition": "Answered",
+        "expectedReasonCode": null,
+        "expectedStages": [
+          {
+            "stage": "EvidenceBuilderAgent",
+            "status": "Succeeded",
+            "detail": null
+          },
+          {
+            "stage": "AnswerSynthesisAgent",
+            "status": "Succeeded",
+            "detail": null
+          },
+          {
+            "stage": "ClaimVerificationAgent",
+            "status": "Succeeded",
+            "detail": null
+          }
+        ],
+        "expectedResolvedResearcherIds": [
+          "researcher:openalex:A123"
+        ],
+        "expectedClarificationCandidateIds": [],
+        "expectedEvidenceTypes": [
+          "IdentityDecision",
+          "Metric"
+        ],
+        "requiredForFullRequestEvidenceTypes": [],
+        "expectedMetricFacts": [
+          {
+            "researcherId": "researcher:openalex:A123",
+            "metric": "DistinctCoauthorCount",
+            "value": 7,
+            "definitionVersion": "distinct-coauthors-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          }
+        ],
+        "expectedPathFacts": [],
+        "expectedCommunityFacts": [],
+        "expectedComponentFacts": [],
+        "expectedClaimCount": 1
+      },
+      "protocolSetup": null
+    },
+    {
+      "id": "citation-01",
+      "v2": {
+        "outcome": "remove-unsupported-claim",
+        "expectedResearcherIds": [
+          "researcher:openalex:A123"
+        ],
+        "expectedEvidenceTypes": [
+          "text-chunk"
+        ],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": []
+      },
+      "v3": {
+        "capabilityAvailable": false,
+        "requestFulfillment": "blocked",
+        "expectedDisposition": "Abstained",
+        "expectedReasonCode": "semantic-provider-unavailable",
+        "expectedStages": [
+          {
+            "stage": "SemanticContextAgent",
+            "status": "Failed",
+            "detail": "embedding-provider-unavailable"
+          }
+        ],
+        "expectedResolvedResearcherIds": [],
+        "expectedClarificationCandidateIds": [],
+        "expectedEvidenceTypes": [
+          "IdentityDecision"
+        ],
+        "requiredForFullRequestEvidenceTypes": [],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": [],
+        "expectedCommunityFacts": [],
+        "expectedComponentFacts": [],
+        "expectedClaimCount": 0
+      },
+      "protocolSetup": null
+    },
+    {
+      "id": "filter-mismatch-01",
+      "v2": {
+        "outcome": "abstain-window-mismatch",
+        "expectedResearcherIds": [
+          "researcher:openalex:A123",
+          "researcher:openalex:A456"
+        ],
+        "expectedEvidenceTypes": [
+          "metric"
+        ],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": []
+      },
+      "v3": {
+        "capabilityAvailable": true,
+        "requestFulfillment": "complete",
+        "expectedDisposition": "Abstained",
+        "expectedReasonCode": "ranking-binding-or-order-invalid",
+        "expectedStages": [
+          {
+            "stage": "CollaborationMetricsAgent",
+            "status": "Failed",
+            "detail": "ranking-binding-or-order-invalid"
+          }
+        ],
+        "expectedResolvedResearcherIds": [],
+        "expectedClarificationCandidateIds": [],
+        "expectedEvidenceTypes": [],
+        "requiredForFullRequestEvidenceTypes": [],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": [],
+        "expectedCommunityFacts": [],
+        "expectedComponentFacts": [],
+        "expectedClaimCount": 0
+      },
+      "protocolSetup": null
+    },
+    {
+      "id": "depth-limit-01",
+      "v2": {
+        "outcome": "partial-depth-exhausted",
+        "expectedResearcherIds": [
+          "researcher:openalex:A123",
+          "researcher:openalex:A456"
+        ],
+        "expectedEvidenceTypes": [
+          "graph-path"
+        ],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": []
+      },
+      "v3": {
+        "capabilityAvailable": true,
+        "requestFulfillment": "complete",
+        "expectedDisposition": "Abstained",
+        "expectedReasonCode": "path-search-incomplete",
+        "expectedStages": [
+          {
+            "stage": "PathFinderAgent",
+            "status": "Partial",
+            "detail": "DepthExhausted"
+          }
+        ],
+        "expectedResolvedResearcherIds": [],
+        "expectedClarificationCandidateIds": [],
+        "expectedEvidenceTypes": [
+          "IdentityDecision"
+        ],
+        "requiredForFullRequestEvidenceTypes": [],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": [],
+        "expectedCommunityFacts": [],
+        "expectedComponentFacts": [],
+        "expectedClaimCount": 0
+      },
+      "protocolSetup": null
+    },
+    {
+      "id": "provider-budget-01",
+      "v2": {
+        "outcome": "audited-failure",
+        "expectedResearcherIds": [
+          "researcher:openalex:A123"
+        ],
+        "expectedEvidenceTypes": [
+          "metric",
+          "text-chunk"
+        ],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": []
+      },
+      "v3": {
+        "capabilityAvailable": false,
+        "requestFulfillment": "blocked",
+        "expectedDisposition": "Abstained",
+        "expectedReasonCode": "aggregate-budget-exhausted",
+        "expectedStages": [
+          {
+            "stage": "QueryPlannerAgent",
+            "status": "Failed",
+            "detail": "aggregate-budget-exhausted"
+          }
+        ],
+        "expectedResolvedResearcherIds": [],
+        "expectedClarificationCandidateIds": [],
+        "expectedEvidenceTypes": [],
+        "requiredForFullRequestEvidenceTypes": [],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": [],
+        "expectedCommunityFacts": [],
+        "expectedComponentFacts": [],
+        "expectedClaimCount": 0
+      },
+      "protocolSetup": {
+        "malformedPlannerResponses": 0,
+        "maxAttempts": 1,
+        "maxModelInputUtf8Bytes": 1
+      }
+    },
+    {
+      "id": "malformed-planner-01",
+      "v2": null,
+      "v3": {
+        "capabilityAvailable": false,
+        "requestFulfillment": "blocked",
+        "expectedDisposition": "Abstained",
+        "expectedReasonCode": "malformed-json",
+        "expectedStages": [
+          {
+            "stage": "QueryPlannerAgent",
+            "status": "Failed",
+            "detail": "malformed-json"
+          }
+        ],
+        "expectedResolvedResearcherIds": [],
+        "expectedClarificationCandidateIds": [],
+        "expectedEvidenceTypes": [],
+        "requiredForFullRequestEvidenceTypes": [],
+        "expectedMetricFacts": [],
+        "expectedPathFacts": [],
+        "expectedCommunityFacts": [],
+        "expectedComponentFacts": [],
+        "expectedClaimCount": 0
+      },
+      "protocolSetup": {
+        "malformedPlannerResponses": 2,
+        "maxAttempts": 2,
+        "maxModelInputUtf8Bytes": 524288
+      }
+    },
+    {
+      "id": "fabricated-citation-01",
+      "v2": null,
+      "v3": {
+        "capabilityAvailable": true,
+        "requestFulfillment": "complete",
+        "expectedDisposition": "Abstained",
+        "expectedReasonCode": "invalid-output-schema",
+        "expectedStages": [
+          {
+            "stage": "AnswerSynthesisAgent",
+            "status": "Failed",
+            "detail": "invalid-output-schema"
+          }
+        ],
+        "expectedResolvedResearcherIds": [
+          "researcher:openalex:A123"
+        ],
+        "expectedClarificationCandidateIds": [],
+        "expectedEvidenceTypes": [
+          "IdentityDecision",
+          "Metric"
+        ],
+        "requiredForFullRequestEvidenceTypes": [],
+        "expectedMetricFacts": [
+          {
+            "researcherId": "researcher:openalex:A123",
+            "metric": "DistinctCoauthorCount",
+            "value": 7,
+            "definitionVersion": "distinct-coauthors-v1",
+            "window": {
+              "start": 2018,
+              "end": 2020
+            },
+            "runId": "run-00000000-0000-4000-8000-000000000009"
+          }
+        ],
+        "expectedPathFacts": [],
+        "expectedCommunityFacts": [],
+        "expectedComponentFacts": [],
+        "expectedClaimCount": 0
+      },
+      "protocolSetup": {
+        "fabricatedCitation": true,
+        "maxAttempts": 1,
+        "maxModelInputUtf8Bytes": 524288
+      }
+    }
+  ]
+}

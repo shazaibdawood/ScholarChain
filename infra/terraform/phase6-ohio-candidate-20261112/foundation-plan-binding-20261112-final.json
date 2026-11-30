@@ -1,0 +1,66 @@
+{
+  "capturedAtUtc": "2026-11-12T08:49:55Z",
+  "terraformVersion": "1.17.0",
+  "planFile": "foundation-20261112-final.tfplan",
+  "planSha256": "8e837fed5012832fda4969004dd0e6dfc19f745921bf0eb270d0ab48cfaf3f9c",
+  "planExitCode": 0,
+  "planResourceActions": "22 create, 0 update, 0 delete",
+  "region": "us-east-2",
+  "availabilityZone": "us-east-2a",
+  "enableCluster": false,
+  "plannedEmrClusterCount": 0,
+  "planCommand": "terraform plan -input=false -refresh=false -lock=false -no-color -var-file ohio-readiness-20261112.tfvars -out foundation-20261112-final.tfplan",
+  "planOutput": "foundation-plan-final.txt",
+  "showJsonCommand": "terraform show -json foundation-20261112-final.tfplan",
+  "showJsonFile": "foundation-20261112-final.json",
+  "environmentNames": [
+    "AWS_EC2_METADATA_DISABLED",
+    "AWS_MAX_ATTEMPTS",
+    "AWS_RETRY_MODE"
+  ],
+  "environmentValuesRecorded": false,
+  "terraformAwsProfile": "scholarchain-readiness",
+  "credentialProcessStdoutRecorded": false,
+  "terraformPlannedDataSource": "aws_availability_zones.available",
+  "noApply": true,
+  "noRemoteState": true,
+  "noCloudMutations": true,
+  "initialPrepolicyPlan": "foundation-20261112-prepolicy.tfplan (superseded after adding exact-bucket s3:GetBucketVersioning and candidate execution wiring)",
+  "configurationSha256": {
+    "infra/terraform/phase6-ohio-candidate-20261112/.terraform.lock.hcl": "625bd2cdad3e1bd2c337217630e4c2ddcd3fba8c5ab918dbeb331444820efa26",
+    "infra/terraform/phase6-ohio-candidate-20261112/main.tf": "a73e764af6191b4eba610778060992802978f52bddee2e8ea66f2af869028a84",
+    "infra/terraform/phase6-ohio-candidate-20261112/variables.tf": "e656744a6c7be9c3a6912e165386efa4bd6366cfffaa0f64968db44206f778fb",
+    "infra/terraform/phase6-ohio-candidate-20261112/outputs.tf": "1fe4f267a653b6e90e07c2a73e65c522dad4fad67f430a25b8a16e8278386c64",
+    "infra/terraform/phase6-ohio-candidate-20261112/versions.tf": "0267978efd617b85631f6648a67142653558307abfc90b27efb4cdf63d4920c5",
+    "infra/terraform/phase6-ohio-candidate-20261112/ohio-readiness-20261112.tfvars": "ddd893d129a9393afcdf6026ef575bcb34ef96e6a48855b2dc93e582d3f916f7",
+    "infra/terraform/phase6-ohio-candidate-20261112/terraform-aws-login.config": "8eb8864ca9cef43e2fa3ba6046c80351e7cb5461709c50b8efd26cfd20948ef2",
+    "scripts/phase6/emr/ohio-candidate-20261112/bootstrap.sh": "818ce4a3942955becd666dacb044c3a0c8aa5bb73cdc843188c6c884c54e2cec",
+    "scripts/phase6/emr/ohio-candidate-20261112/verify_publication.py": "4f9ad596a75023b418c788be8d883e8df6e72cba39ba0a2764a01489e7949fcb",
+    "scripts/phase6/emr/ohio-candidate-20261112/build_hdfs_stage_manifest.py": "cff4d292fac885ea6cf80d254e5534ae3fd8bed43984b8cfdc2d3f1ab735dace",
+    "scripts/phase6/emr/ohio-candidate-20261112/stage_hdfs_bundle.py": "016ccb89a0b25d610af96683a8e60adca5c6bfa65aa651690c4383ba880ec64d",
+    "scripts/phase6/emr/ohio-candidate-20261112/export_hdfs_evidence.py": "e2f1eb8a3af820c85ddc1bf95da7451cea9e8450cdef79b026aad91a23669ee2",
+    "scripts/phase6/emr/ohio-candidate-20261112/submit_yarn_smoke_with_evidence.sh": "b9288b37d60b1ef3a7359b969f35dc1d5866e40f7af18237a5fa96612bf466a4",
+    "scripts/phase6/emr/ohio-candidate-20261112/test_hdfs_exporter_contract.py": "fe7f0e44f017706f3ea95be5c2c43711e53029aca9fdf3ca178c001c31fbf216"
+  },
+  "cloudPathsEnabled": false,
+  "candidateBootstrapEntryPoint": "scripts/phase6/emr/ohio-candidate-20261112/bootstrap.sh (same original six-argument Terraform interface)",
+  "candidateStepEntryPoint": "/opt/scholarchain-phase6/bin/submit_yarn_smoke_with_evidence.sh",
+  "hadoopListingCommand": "hdfs dfs -find <path> -print (bounded listing; no unsupported -type predicate)",
+  "versionedPublicationRequiredRoles": [
+    "hdfs-stage-manifest",
+    "hdfs-stage-tool",
+    "hdfs-evidence-exporter",
+    "hdfs-submit-wrapper"
+  ],
+  "s3ResourceCreates": 4,
+  "s3VersioningResource": "aws_s3_bucket_versioning.run status=Enabled",
+  "supersededPlans": [
+    "foundation-20261112-prepolicy.tfplan",
+    "foundation-20261112-preversioning.tfplan"
+  ],
+  "initialNoOutputPlanFiles": [
+    "foundation-plan-initial-noout-20261112.json",
+    "foundation-plan-initial-noout-20261112.txt",
+    "foundation-plan-initial-noout-summary-20261112.json"
+  ]
+}

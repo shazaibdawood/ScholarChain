@@ -1,0 +1,14 @@
+{
+  "schema_version": "phase5-adjudication-cases-v1",
+  "created_before_generation": true,
+  "max_cases": 3,
+  "purpose": "bounded inference probes only; not gold labels, development, or calibration",
+  "inputs": [
+    "datasets/phase5/sources/openalex.json",
+    "datasets/phase5/sources/crossref-doi/*.json"
+  ],
+  "max_http_requests": 0,
+  "human_fields_excluded": true,
+  "selection": "same DOI context, plausible author-name overlap, and inspectable affiliation/coauthor evidence; preserve missing fields",
+  "output": "datasets/phase5/adjudication-cases/cases.jsonl"
+}

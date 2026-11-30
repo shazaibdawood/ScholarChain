@@ -1,0 +1,116 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(*)",
+      "Bash(git status)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(bash -n *)",
+      "Bash(sbt check)",
+      "Bash(sbt test)",
+      "Bash(terraform fmt -check *)",
+      "Bash(terraform validate *)",
+      "Bash(terraform plan *)"
+    ],
+    "deny": [
+      "Write(./CLAUDE.md)",
+      "Write(CLAUDE.md)",
+      "Edit(./CLAUDE.md)",
+      "Edit(CLAUDE.md)",
+      "Write(./docs/agents.md)",
+      "Write(docs/agents.md)",
+      "Edit(./docs/agents.md)",
+      "Edit(docs/agents.md)",
+      "Write(./.mcp.json)",
+      "Write(.mcp.json)",
+      "Edit(./.mcp.json)",
+      "Edit(.mcp.json)",
+      "Write(./.claude/**)",
+      "Write(.claude/**)",
+      "Edit(./.claude/**)",
+      "Edit(.claude/**)",
+      "apply_patch(*)",
+      "Bash(terraform * apply *)",
+      "Bash(terraform * destroy *)",
+      "Bash(git * push *--force*)",
+      "Bash(git * push *--force-with-lease*)",
+      "Bash(git * push * -f *)",
+      "Bash(aws * s3 * rm *)",
+      "Bash(aws * s3api * delete-*)",
+      "Bash(aws * s3vectors * delete*)",
+      "Bash(aws * dynamodb * delete*)",
+      "Bash(aws * neptune * delete*)",
+      "Bash(aws * ecr * delete*)",
+      "Bash(aws * kms * schedule-key-deletion*)",
+      "Bash(aws * emr * terminate*)",
+      "Bash(aws * emr * modify*)",
+      "Bash(aws * ecs * update-service*)",
+      "Bash(aws * cloudformation * delete-*)",
+      "Read(./.env*)",
+      "Read(.env*)",
+      "Read(./secrets/**)",
+      "Read(secrets/**)",
+      "Read(**/*.pem)",
+      "Read(**/*.key)",
+      "Read(**/*private*key*)",
+      "Read(**/*credentials*)",
+      "MCP(aws*delete*)",
+      "MCP(aws*terminate*)",
+      "MCP(aws*scale*)",
+      "MCP(terraform*apply*)",
+      "MCP(terraform*destroy*)",
+      "Write(AGENTS.md)",
+      "Write(./AGENTS.md)",
+      "Write(.codex/**)",
+      "Write(./.codex/**)",
+      "Edit(AGENTS.md)",
+      "Edit(./AGENTS.md)",
+      "Edit(.codex/**)",
+      "Edit(./.codex/**)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^.*$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".claude/hooks/guard-dangerous.sh",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "^(Edit|Write|apply_patch)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".claude/hooks/format-scala.sh",
+            "timeout": 120
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "^.*$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".claude/hooks/verify-tests-ran.sh",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": ".claude/hooks/validate-agent-files.sh",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  },
+  "status": "Prepared declarative controls; runtime identity, tool aliases, and enforcement remain unverified until human ratification and a fresh session."
+}

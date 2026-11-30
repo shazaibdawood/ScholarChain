@@ -1,0 +1,25 @@
+# Illustrative course settings only; account ID is synthetic.
+account_id  = "123456789012"
+environment = "course"
+region      = "us-east-2"
+azs         = ["us-east-2a", "us-east-2b"]
+
+# Phase 11 baseline only; replace with the accepted full source revision later.
+git_sha = "d68194b694961cc2d278c928c822d9d0236a789d"
+# Optional only while runtime services remain disabled; use the exact reviewed OCI manifest digest.
+# runtime_image_digest = "sha256:<64 lowercase hex characters from the reviewed release record>"
+
+# Representative enabled resources belong only in offline provider-mocked tests.
+# This example deliberately keeps every optional service disabled.
+enable_emr                 = false
+enable_neptune             = false
+enable_nat                 = false
+enable_interface_endpoints = false
+enable_runtime_services    = false
+deletion_protection        = true
+secret_arns                = {}
+
+emr_bootstrap_uri                 = ""
+emr_bootstrap_sha256              = ""
+emr_bootstrap_publication_receipt = ""
+emr_tls_certificate_s3_uri        = ""

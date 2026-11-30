@@ -1,0 +1,126 @@
+{
+  "record_type": "phase16_frozen_accepted_evidence_index",
+  "scope": "explicitly listed accepted handoffs, human decisions, evaluation outputs, and baseline only",
+  "sources": [
+    {
+      "path": "docs/agent-runs/phase-05/final-human-acceptance-01/human-acceptance.md",
+      "sha256": "41bb8fc59711922918e6fa0c9a5ea99f3613c899fb7ffdfc40d15003cd17e0bf",
+      "bytes": 3452
+    },
+    {
+      "path": "docs/agent-runs/phase-05/final-human-acceptance-01/package-review-01-inputs.zip",
+      "sha256": "b7a8cdb4f4742dac09fe5ea863f9c3a41b613736f9f9cae6fd4fc14a682eb0ef",
+      "bytes": 189745
+    },
+    {
+      "path": "docs/agent-runs/phase-05/supplement-human-acceptance-20261102/HANDOFF.md",
+      "sha256": "2bcb4d754d5bc6ad53f9022e15187b2044eeb91d4c202113b6230308be0448af",
+      "bytes": 2033
+    },
+    {
+      "path": "reports/experiments/phase5-human-evaluation-01/EVALUATION.md",
+      "sha256": "d48fb8ae4bed0907c5482c67b8a9c14acf4e7ef61aacd48e9491a83c7a69d971",
+      "bytes": 12313
+    },
+    {
+      "path": "reports/experiments/phase5-human-evaluation-01/evaluation-report-01.json",
+      "sha256": "714b89c2630b25bbde15e9c3797374f8009ad32102359672b45b953e6847ed39",
+      "bytes": 10032
+    },
+    {
+      "path": "reports/experiments/phase5-human-evaluation-01/reviewed-joined-ledger.json",
+      "sha256": "211196b4394df7c49b876bf339a4db4bb133b6c33ad40e7f6ec0d5c8bc30aa74",
+      "bytes": 557117
+    },
+    {
+      "path": "reports/experiments/phase5-human-evaluation-01/import-accounting.json",
+      "sha256": "4183124dbcef879705b0055fcba1d85154797678f840dab352f0aebd103d09aa",
+      "bytes": 2338
+    },
+    {
+      "path": "reports/experiments/phase5-supplement-human-evaluation-20261102/EVALUATION-01.md",
+      "sha256": "170d382158ea9faa3162f5291144f9041040254a9736cbcf31da27bed93cd425",
+      "bytes": 19842
+    },
+    {
+      "path": "reports/experiments/phase5-supplement-human-evaluation-20261102/evaluation-01.json",
+      "sha256": "4842c31961ac489a5b0eff35b61627e699da2a65d26ecd1dda7f697798938dbb",
+      "bytes": 70286
+    },
+    {
+      "path": "docs/agent-runs/phase-08/local-20261115/HANDOFF.md",
+      "sha256": "3c3f17bf13ba38c11ae27d396f5be82def2903100f73cf1c3e30907b01e2048e",
+      "bytes": 12518
+    },
+    {
+      "path": "docs/agent-runs/phase-09/local-20261116/HANDOFF.md",
+      "sha256": "3624e94373560d49a1f6152e33fcc24d89393841bb55b4352bafa39d3534de29",
+      "bytes": 7733
+    },
+    {
+      "path": "docs/agent-runs/phase-09/local-20261116/benchmark-results.md",
+      "sha256": "63d2804da36703e3e4573c6f939192d6b6ea31ba3d9027d12632fcc9a1db1894",
+      "bytes": 2905
+    },
+    {
+      "path": "docs/agent-runs/phase-09/local-20261116/benchmark-results.json",
+      "sha256": "3ac9d3bd4dc7aa634455276ff19f545a9ab01ae204eb29c3ca8d212aa4dd7348",
+      "bytes": 1771
+    },
+    {
+      "path": "docs/agent-runs/phase-13/production-local-20261120/HANDOFF.md",
+      "sha256": "0ca1dc0ad3c326b8c9584bf2c0fcf0e860072ce0ed7de37e6eac0517917cd213",
+      "bytes": 5898
+    },
+    {
+      "path": "docs/agent-runs/phase-13/production-local-20261120/production-deferred-gates.md",
+      "sha256": "6af2b925a1bef699f8040c03a222e147e8c128992b0d9cda4f15081ec0404af0",
+      "bytes": 3590
+    },
+    {
+      "path": "docs/agent-runs/phase-14/local-20261121/HANDOFF.md",
+      "sha256": "ebd93923780c0914291e34507d04c108bebfb1f8c5ace2daa961adab6ed90fbf",
+      "bytes": 3888
+    },
+    {
+      "path": "docs/agent-runs/phase-14/local-20261121/fresh-versus-reused.md",
+      "sha256": "08f724909d33e66e36f307108bf10715e4f612bb87e747b26177961e76b02d31",
+      "bytes": 3335
+    },
+    {
+      "path": "docs/agent-runs/phase-14/local-20261121/human-approval-and-persistence.json",
+      "sha256": "15db7c239cadf01106c24641ff72188ca906b0063ec301bd229a52d3f644d068",
+      "bytes": 2229
+    },
+    {
+      "path": "docs/agent-runs/phase-15/local-20261121/HANDOFF.md",
+      "sha256": "8559bfbda546780040eeeabe5ee31b62fdfd87689e9c15726adc8059a700c962",
+      "bytes": 4244
+    },
+    {
+      "path": "docs/agent-runs/phase-15/local-20261121/collector-load-reducer-plot-contracts.md",
+      "sha256": "b9c0d9e71779800a402e06fdfb092665ee0761c50817daf5652bfa3d37f5a428",
+      "bytes": 2646
+    },
+    {
+      "path": "docs/agent-runs/phase-15/local-20261121/fresh-versus-reused.md",
+      "sha256": "88f9bf68826d7a791167d6115140fedc0efd068b3fc04d3d0a618aeea2d45b1e",
+      "bytes": 2929
+    },
+    {
+      "path": "docs/agent-runs/phase-15/local-20261121/human-approval-and-persistence.json",
+      "sha256": "a672a309caccd9bdb3c2d55fa7a7a689907efbf969f8c3682c86c837138a9e79",
+      "bytes": 2366
+    },
+    {
+      "path": "docs/agent-runs/phase-16/local-20261121/baseline.json",
+      "sha256": "0ab8961a6f64ffe7d1934b6f5bd4817fc7b9828784b9f8017f5f3ffbfa76b37b",
+      "bytes": 319
+    },
+    {
+      "path": "docs/agent-runs/phase-16/local-20261121/preservation-before.json",
+      "sha256": "69ce540367d817c0412f0a3cd93ba13989133babf96b1c9fa14a8b4537ed23cd",
+      "bytes": 1787961
+    }
+  ]
+}

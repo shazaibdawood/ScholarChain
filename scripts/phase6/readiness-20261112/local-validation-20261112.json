@@ -1,0 +1,67 @@
+{
+  "receiptCreatedAtUtc": "2026-11-12T08:49:55Z",
+  "historicalFailures": [
+    {
+      "command": "bash -n scripts/phase6/emr/ohio-candidate-20261112/submit_yarn_smoke_with_evidence.sh",
+      "exitCode": 2,
+      "rawOutput": "scripts/phase6/emr/ohio-candidate-20261112/submit_yarn_smoke_with_evidence.sh: line 87: syntax error: unexpected end of file",
+      "observedTimestamp": "not separately recorded in the original command output",
+      "preservedFromTerminalTranscript": true,
+      "remediation": "Normalized only the new candidate shell files to UTF-8 LF after finding a lone trailing CR in an otherwise LF file; current bootstrap and wrapper are LF-only and pass bash -n."
+    }
+  ],
+  "finalLocalValidation": {
+    "terraformFmtCheckRecursive": {
+      "exitCode": 0,
+      "result": "PASS"
+    },
+    "terraformValidateNoColor": {
+      "exitCode": 0,
+      "result": "PASS"
+    },
+    "candidateShellSyntax": {
+      "commands": [
+        "bash -n scripts/phase6/emr/ohio-candidate-20261112/bootstrap.sh",
+        "bash -n scripts/phase6/emr/ohio-candidate-20261112/submit_yarn_smoke_with_evidence.sh"
+      ],
+      "exitCode": 0,
+      "result": "PASS"
+    },
+    "bootstrapPythonHeredocs": {
+      "count": 5,
+      "result": "PASS compile() on all extracted Python blocks"
+    },
+    "pythonCompile": {
+      "result": "PASS",
+      "files": [
+        "build_hdfs_stage_manifest.py",
+        "stage_hdfs_bundle.py",
+        "export_hdfs_evidence.py",
+        "verify_publication.py",
+        "test_hdfs_exporter_contract.py"
+      ]
+    },
+    "candidateOperationalContractTests": {
+      "command": "python -m unittest tests.phase6.test_ohio_operational_candidates -v",
+      "result": "PASS",
+      "passed": 7,
+      "skipped": 1,
+      "skipReason": "symlinks unavailable in this environment"
+    },
+    "candidateHdfsBoundTests": {
+      "command": "python -m unittest discover -s scripts/phase6/emr/ohio-candidate-20261112 -p test_hdfs_exporter_contract.py -v",
+      "result": "PASS",
+      "passed": 3
+    },
+    "terraformSavedPlan": {
+      "file": "infra/terraform/phase6-ohio-candidate-20261112/foundation-20261112-final.tfplan",
+      "sha256": "8e837fed5012832fda4969004dd0e6dfc19f745921bf0eb270d0ab48cfaf3f9c",
+      "actions": "22 create, 0 update, 0 delete",
+      "availabilityZone": "us-east-2a",
+      "enableCluster": false,
+      "plannedEmrClusterCount": 0,
+      "s3VersioningResource": "aws_s3_bucket_versioning.run Enabled"
+    }
+  },
+  "noApplyNoClusterNoUpload": true
+}

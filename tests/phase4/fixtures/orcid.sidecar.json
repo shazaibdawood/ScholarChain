@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "source_url": "https://fixture.invalid/orcid/synthetic-phase4-v1",
+  "snapshot": "synthetic-phase4-v1",
+  "runId": "run-12345678-1234-4234-8234-123456789abc",
+  "retrieved_at": "2026-01-01T00:00:00Z",
+  "output_sha256": "f0f94c1081e70614fd624a818b6de0bab3e08f4821ccf6c7b3c077902e5be576",
+  "output_bytes": 125,
+  "records": 1
+}

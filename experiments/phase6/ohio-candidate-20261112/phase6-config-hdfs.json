@@ -1,0 +1,86 @@
+{
+  "planningStatus": "OHIO_CANDIDATE_LOCAL_CONFIG_DERIVED_VERSIONED_SEALS_PENDING",
+  "runId": "p6s25-ohio-1112",
+  "deploymentId": "p6s25-ohio-1112",
+  "nativeGraphRoot": "hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/input/schema_version=1",
+  "resolutionPath": "source-decisions.json",
+  "policyPath": "phase5-policy.conf",
+  "codeRoot": "code",
+  "buildPath": "source-hash-inventory-after.json",
+  "outputRoot": "hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/output",
+  "checkpointDir": "hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/checkpoints",
+  "sourceManifestPath": "hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/input/source-manifest.json",
+  "inputManifestPath": "hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/input/input-bindings.json",
+  "observedHdfsRunManifestPath": "hdfs:///tmp/scholarchain-phase6/p6s25-ohio-1112/output/manifests/run.json",
+  "maxCommunityIterations": 10,
+  "maxComponentIterations": 20,
+  "maxFrontierRows": 10000,
+  "maxPathHops": 4,
+  "partitions": 2,
+  "startYear": 1900,
+  "endYear": 2024,
+  "missingYearPolicy": "exclude-temporal-retain-lineage",
+  "policyVersion": "phase5-provisional-v4",
+  "selectedQueries": [
+    {
+      "kind": "self",
+      "source": "researcher:scholarchain:phase6:9e5aee963177db90f61e1e50f0439724d09068109b8cd9f5c477d9a73783bf85",
+      "target": "researcher:scholarchain:phase6:9e5aee963177db90f61e1e50f0439724d09068109b8cd9f5c477d9a73783bf85"
+    },
+    {
+      "kind": "missing-target",
+      "source": "researcher:scholarchain:phase6:9e5aee963177db90f61e1e50f0439724d09068109b8cd9f5c477d9a73783bf85",
+      "target": "researcher:scholarchain:phase6:a88fa662d771fe2dbb8e3c8385cd3adfa6123b50cda727d5feab382e3ef0dc75"
+    },
+    {
+      "kind": "connected-acquired-pair",
+      "source": "researcher:scholarchain:phase6:64d55ed0b7a9d598d806c640940a630eb3cfe2a6f395642f476dba46759f03c5",
+      "target": "researcher:scholarchain:phase6:b96d29a3e2ffd85ee80f3e234c0119975eaed359d71b7f07d2c16db1983a1a40",
+      "work": "work:openalex:W1775749144",
+      "year": 1951
+    }
+  ],
+  "querySelectionStatus": "source25-acquired-connected; ordinary resolver accepted links 0; no gold merges or expected metrics",
+  "sourceSnapshot": "bounded-371e65562601f337",
+  "uriBindings": {
+    "region": "us-east-2",
+    "bucket": "scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001",
+    "accountId": "001531385091",
+    "runtimePrefix": "s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/runtime/",
+    "inputPrefix": "s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/input/",
+    "outputPrefix": "s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/output/",
+    "logPrefix": "s3://scholarchain-p6-ohio-p6s25-ohio-1112-20261113005802859200000001/runs/p6s25-ohio-1112/logs/"
+  },
+  "forbiddenSchemes": [
+    "s3a",
+    "s3n"
+  ],
+  "windows": [
+    {
+      "endYear": 2000,
+      "label": "inclusive1900-2000",
+      "startYear": 1900
+    },
+    {
+      "endYear": 2024,
+      "label": "inclusive2001-2024",
+      "startYear": 2001
+    }
+  ],
+  "maxKCoreIterations": 20,
+  "maxEvidencePerEdge": 32,
+  "sourceHash": "unavailable",
+  "resolutionHash": "e16c80963c11c7bbf5d350d383bc1bea08f7d8ee8aefda3499682e53caa851b0",
+  "policyHash": "5b8b0c9f2aae0dd7cdf915d7840eb20abc62cba9b845128aabe632862cbc3ed3",
+  "codeHash": "f8e3aed6c043878de5e5b4e2029c691c91b33ba2f785507e919362f11730eb6c",
+  "buildHash": "04109bdec5e5f50452a5771bc56458c83a89e0c3df45b163765d557ca7b03602",
+  "providedHashes": {
+    "bundleSha256": "05f683b7c60abb1d4a65355b659afd3a9a763186b53eb871fd7b7ba354562595",
+    "buildManifestSha256": "04109bdec5e5f50452a5771bc56458c83a89e0c3df45b163765d557ca7b03602",
+    "codeRootSha256": "f8e3aed6c043878de5e5b4e2029c691c91b33ba2f785507e919362f11730eb6c",
+    "inputManifestSha256": "d5d94f91a6ab6138a7eb3e4dfaa78118b45919f769075161c2f95a48e796a14f",
+    "sourceManifestSha256": "0e22419a61c66b4974bf6fdf6651dcef8a1fe05a048dba91b7ac6fa4f89e5a16",
+    "resolutionSha256": "e16c80963c11c7bbf5d350d383bc1bea08f7d8ee8aefda3499682e53caa851b0",
+    "policySha256": "5b8b0c9f2aae0dd7cdf915d7840eb20abc62cba9b845128aabe632862cbc3ed3"
+  }
+}

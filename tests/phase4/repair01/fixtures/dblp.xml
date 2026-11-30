@@ -1,0 +1,7 @@
+<dblp>
+<article key="repair/team12"><author>Author 00</author><author>Author 01</author><author>Author 02</author><author>Author 03</author><author>Author 04</author><author>Author 05</author><author>Author 06</author><author>Author 07</author><author>Author 08</author><author>Author 09</author><author>Author 10</author><author>Author 11</author><title>Twelve author retained work</title><year>2022</year></article>
+<article key="repair/team20"><author>Researcher 00</author><author>Researcher 01</author><author>Researcher 02</author><author>Researcher 03</author><author>Researcher 04</author><author>Researcher 05</author><author>Researcher 06</author><author>Researcher 07</author><author>Researcher 08</author><author>Researcher 09</author><author>Researcher 10</author><author>Researcher 11</author><author>Researcher 12</author><author>Researcher 13</author><author>Researcher 14</author><author>Researcher 15</author><author>Researcher 16</author><author>Researcher 17</author><author>Researcher 18</author><author>Researcher 19</author><title>Twenty author retained work</title><year>2023</year></article>
+<article key="repair/missing-title"><author>Missing Title</author></article>
+<article><title>Missing Key</title></article>
+<article key="repair/malformed"><title>Broken</article>
+</dblp>

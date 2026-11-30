@@ -1,0 +1,10 @@
+const {encodeCSV,parseCSV,validateImport,normalizeState}=require('./review_ui_helpers.js');
+const rows=[['pair_id','split','category','left_id','right_id','annotation_status','human_choice','human_rationale','reviewer_identity','reviewed_at'],['p1','final','work','a','b','reviewed','same entity','comma, quote " and\nnewline','é reviewer','2026-10-19']];
+const parsed=parseCSV(encodeCSV(rows));
+if(JSON.stringify(parsed)!==JSON.stringify(rows)) throw Error('RFC CSV roundtrip failed');
+const state=normalizeState({p1:['reviewed','same entity','ok','reviewer','2026-10-19'],p2:['reviewed','same entity','','','']});
+if(state.p1[0]!=='reviewed'||state.p2[0]!=='') throw Error('review gating failed');
+const imported=validateImport(parsed,'packet-hash',new Set(['p1']));
+if(imported.p1[2]!=='comma, quote " and\nnewline') throw Error('first row/import evidence failed');
+let rejected=false;try{validateImport([rows[0],['unknown','x']], 'packet-hash',new Set(['p1']))}catch(_){rejected=true}if(!rejected)throw Error('unknown pair accepted');
+console.log('PASS csv-rfc-roundtrip first-row import review-gate unknown-pair-rejection');
