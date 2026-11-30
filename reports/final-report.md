@@ -88,6 +88,8 @@ The design emphasizes least privilege, secret separation, bounded operations, an
 
 ## 17. Elasticity
 
+A separate real local Spark attempt over 676 DBLP records reached two active executors and 2,396 completed tasks with zero failed tasks in its intermediate UI snapshot. [The sanitized counters](../submission/evidence/spark-executor-intermediate.public-safe.json) include input and shuffle bytes. This establishes distributed execution activity only; it does not establish a completed pipeline or elastic scaling. Source-name identity remains heuristic.
+
 The project calls for synchronized scale-out and scale-in evidence, including latency, throughput, errors, recovery, and cost. No verified elasticity series is included here; Hadoop job success is not a scaling result.
 
 ## 18. Retrieval and answer evaluation

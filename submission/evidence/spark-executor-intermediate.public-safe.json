@@ -1,0 +1,58 @@
+{
+  "schema": "scholarchain.spark-executor-intermediate-proof.v1",
+  "status": "INTERMEDIATE_NOT_FINAL",
+  "scope": "Observed distributed Spark execution for the bounded 676-record DBLP exact-source-name cohort; not a completed Phase 6 pipeline result or a full DBLP/cloud metrics claim.",
+  "identityCaveat": "Repeated exact source display names are heuristic links, not globally resolved researcher identities.",
+  "observation": {
+    "observedUtc": "2026-11-30T22:55:13.7300219Z",
+    "evidenceType": "Spark UI REST executor snapshot",
+    "sourceArtifact": "spark-ui-executors-intermediate.json",
+    "sourceArtifactSha256": "97cd840290e8968295ba46dd9ae9d6f7867d36481e4dec878bc59d1d00b8198d",
+    "applicationId": "app-20261130224444-0000",
+    "executorsActiveAtObservation": true
+  },
+  "inputBinding": {
+    "sourceSha256": "4eb8567f72bff080b653d4820473aed5d5b2dfbdecada520a9db00429e47133d",
+    "sourceRecordCount": 676,
+    "sourceSnapshot": "DBLP 2026-11-01",
+    "identityPolicy": "exact-source-display-name-heuristic; not globally resolved identities"
+  },
+  "executorCount": 2,
+  "observedAggregateCounters": {
+    "completedTasks": 2396,
+    "failedTasks": 0,
+    "totalTasks": 2396,
+    "taskDurationMs": 332531,
+    "inputBytes": 15787598,
+    "shuffleReadBytes": 583839628,
+    "shuffleWriteBytes": 427095642
+  },
+  "executors": [
+    {
+      "id": "0",
+      "activeAtObservation": true,
+      "completedTasks": 1185,
+      "failedTasks": 0,
+      "totalTasks": 1185,
+      "taskDurationMs": 168828,
+      "inputBytes": 7289650,
+      "shuffleReadBytes": 288856092,
+      "shuffleWriteBytes": 211123476
+    },
+    {
+      "id": "1",
+      "activeAtObservation": true,
+      "completedTasks": 1211,
+      "failedTasks": 0,
+      "totalTasks": 1211,
+      "taskDurationMs": 163703,
+      "inputBytes": 8497948,
+      "shuffleReadBytes": 294983536,
+      "shuffleWriteBytes": 215972166
+    }
+  ],
+  "completionAssessment": {
+    "pipelineComplete": false,
+    "note": "This is an intermediate executor snapshot only. It does not establish terminal job status, final graph metrics, successful manifest publication, or a successful query."
+  }
+}
