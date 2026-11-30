@@ -1,10 +1,10 @@
 ## Submission video
 
-[**Watch/download the captioned project video**](demo/ScholarChain-demo-captioned.mp4) (5:16; silent audio, readable captions). [Video details and transcript](demo/README.md). This backup uses clearly labeled evidence-viewer recordings; human narration is pending. It does not claim a full pipeline or running AWS application.
+[**Watch/download the captioned project video**](demo/ScholarChain-demo-captioned.mp4) (6:30; silent audio, readable captions). [Video details and transcript](demo/README.md). This backup combines clearly labeled evidence-viewer recordings and an actual successful local query demonstration; human narration is pending. It does not claim a full pipeline or running AWS application.
 
 > **Report and evidence:** [Partial final report](reports/final-report.md) · [Evidence map](reports/FINAL-EVIDENCE-MAP.md) · Fresh public-clone compilation passed; full fresh test/replay and final Plan31/video results are not claimed.
 
-> **Current partial submission:** Read [SUBMISSION-STATUS.md](SUBMISSION-STATUS.md) and [source provenance](submission/SOURCE-PROVENANCE.json) first. Qualified local results, actual AWS results, and incomplete work are distinguished. The AWS synthetic health task is verified; the integrated query remains in progress. [10,000 actual local vectors and portable search](demo/vectors-10k/README.md) are available. The Teams repository link was submitted at the displayed 4:01 PM, before both the earlier 6 PM deadline and the 8 PM deadline subsequently confirmed by the student and assignment UI. Original assignment text follows unchanged.
+> **Current partial submission:** Read [SUBMISSION-STATUS.md](SUBMISSION-STATUS.md) and [source provenance](submission/SOURCE-PROVENANCE.json) first. Qualified local results, actual AWS results, and incomplete work are distinguished. The AWS synthetic health task and a real integrated local graph/vector/model query are verified. [10,000 actual local vectors and portable search](demo/vectors-10k/README.md) are available. The Teams repository link was submitted at the displayed 4:01 PM, before both the earlier 6 PM deadline and the 8 PM deadline subsequently confirmed by the student and assignment UI. Original assignment text follows unchanged.
 
 ---
 

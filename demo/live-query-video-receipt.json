@@ -1,0 +1,51 @@
+{
+  "schema": "scholarchain.public-safe.live-query-video-append.v1",
+  "result": "created",
+  "baseDurationSeconds": 315.5,
+  "appendedDurationSeconds": 74,
+  "finalDurationSeconds": 389.5,
+  "append": "first 16 seconds + seconds 92\u2013150 of a 150-second actual local UI recording",
+  "editDisclosure": "Actual local query; waiting interval omitted between shots. This is not a timing or latency claim.",
+  "captionClaims": {
+    "crossrefPaperCount": 24,
+    "c25MetricClaims": 3,
+    "semanticContext": "PRISMA 2020",
+    "responseClaimCount": 4,
+    "verifiedResponseClaims": 4,
+    "miniLmRetrieval": true,
+    "planner": "Ollama 1B",
+    "factRenderer": "deterministic",
+    "identityLimitation": "exact-name heuristic, not global researcher IDs",
+    "awsStoreIntegration": false
+  },
+  "runIdentityDisclosure": "The supplied first-call receipt and recorded UI repeat are different query runs; neither is substituted for the other.",
+  "firstCallReceipt": {
+    "queryIdPrefix": "query:local:fe428d2e9ff1871f",
+    "sha256": "35ca526f5110dffbc1678f3d16a6742459627fbb6a678e79a3c9f8ebaec0d0ec",
+    "disposition": "Answered",
+    "requiredStagesSucceeded": [
+      "QueryPlannerAgent",
+      "ResearcherResolverAgent",
+      "CollaborationMetricsAgent",
+      "SemanticContextAgent",
+      "EvidenceBuilderAgent",
+      "AnswerSynthesisAgent",
+      "ClaimVerificationAgent"
+    ]
+  },
+  "recordedRepeatQueryIdPrefix": "f9befc729",
+  "audio": "explicit silent AAC stereo track",
+  "final": {
+    "file": "ScholarChain-captioned-backup.with-live-query.mp4",
+    "bytes": 6489536,
+    "sha256": "2927e07a09595b6e2a417837ad46ee8aa9e1904a9da03ea3ef34c64399342e8d"
+  },
+  "basePreserved": {
+    "file": "ScholarChain-captioned-backup.updated.mp4",
+    "sha256": "fdd4c0a24d3c1dc268d1161eb3cb47bdeb3602247a064119fffa636b47c66c30"
+  },
+  "sourceRawPreserved": {
+    "file": "S11-live-query-raw.mp4",
+    "sha256": "98054e9904d7f865b09c1c99d36855221adc1fb1898f8e4835b1ed4f8fbb9b51"
+  }
+}

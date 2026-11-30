@@ -68,7 +68,7 @@ S3 Vectors is intended for semantic context with source pointers; OpenSearch is 
 
 ## 12. Runtime collaboration analysis
 
-The intended query flow resolves a researcher, retrieves graph and semantic evidence, fuses results, verifies claims, and prepares a cited answer. Local contracts and model-free probes do not demonstrate model-backed inference. Inference and generated-answer-quality evaluation remain pending.
+The bounded local query now runs this flow with actual model inference: planner, name-based resolution, graph metrics, semantic retrieval, evidence construction, synthesis and claim verification all succeeded. The first successful call took 67.174 seconds over 24 real Crossref papers and returned three verified distinct-coauthor-count claims plus real PRISMA 2020 paper context. Independent checks recomputed 25 coauthors for each returned researcher (Steve McDonald, Joanne E McKenzie and Asbjørn Hróbjartsson), validated the text/hash and exact evidence readback, and bound both actual Ollama model traces and their token usage. MiniLM performs real vector retrieval; llama3.2:1b plans the request and selects evidence through short aliases mapped back to full evidence IDs. The application renders deterministic fact text. This is a bounded local demonstration, not AWS graph/vector-store integration or a human-rated answer-quality evaluation. The successful repeat is shown in the [actual query video segment](../demo/live-query-video-receipt.json).
 
 ## 13. Service and API
 
@@ -108,15 +108,15 @@ The gross-before-credit cap is $25; actual cumulative gross billing and final in
 
 ## 21. Execution boundary
 
-Plan30 produced Hadoop outputs, but Spark was not submitted. The data-fit limits prevented claiming completion of the integrated graph pipeline. Plan31 ECR publication and Terraform apply are verified. One bounded runtime smoke-test task completed with the recorded health/auth statuses and then stopped; no persistent service or integrated query is established.
+Plan30 produced Hadoop outputs, but Spark was not submitted. The data-fit limits prevented claiming completion of the integrated graph pipeline. Plan31 ECR publication and Terraform apply are verified. One bounded AWS runtime smoke-test task completed with the recorded health/auth statuses and then stopped. A separate integrated local graph/vector/model query and browser repeat succeeded; a persistent AWS query service is not established.
 
 ## 22. Validity
 
-This report combines a bounded AWS Hadoop run, historical local cohorts, local qualification, fresh-clone compilation, and user-reported relevance provenance. Their denominators and scopes differ. Gross billing and generated-answer ratings remain unknown/pending. Infrastructure apply and a bounded runtime health/auth smoke test are verified; persistent service and integrated-query evidence are absent.
+This report combines a bounded AWS Hadoop run, historical local cohorts, local qualification, fresh-clone compilation, a genuine bounded local graph/vector/model query, and user-reported relevance provenance. Their denominators and scopes differ. Gross billing and generated-answer ratings remain unknown/pending. Infrastructure apply and a bounded AWS runtime health/auth smoke test are verified; persistent AWS query service evidence remains absent.
 
 ## 23. Limitations
 
-There is no Plan30 Spark result, full-scale integrated pipeline, persistent running application service, integrated model inference, measured elasticity, generated-answer-quality rating, or reconciled invoice. Plan31 ECR publication and infrastructure apply succeeded; one bounded AWS synthetic health/auth smoke test passed before the task stopped.
+There is no Plan30 Spark result, full-scale integrated pipeline, persistent AWS application service, measured successful elasticity, generated-answer-quality rating, or reconciled invoice. Integrated model inference is now demonstrated locally over 24 real papers, with deterministic metric and source checks; it is not a full-scale cloud result. Plan31 ECR publication and infrastructure apply succeeded; one bounded AWS synthetic health/auth smoke test passed before the task stopped.
 
 ## 24. Lessons
 
