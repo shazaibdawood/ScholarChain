@@ -1,0 +1,28 @@
+{
+  "schema": "scholarchain.public-safe.cost-observation.v1",
+  "sourceEvidenceSha256": "6b8ced7c25b32c611a7e1b83b8b677997f5a2d562d1d1443b9011769f5c4fe67",
+  "requestStartedUtc": "2026-11-30T22:46:14.703029Z",
+  "requestFinishedUtc": "2026-11-30T22:46:18.294624Z",
+  "logicalRequests": 1,
+  "retries": 0,
+  "periodStart": "2026-11-01",
+  "periodEndExclusive": "2026-12-01",
+  "granularity": "MONTHLY",
+  "metric": "UnblendedCost",
+  "estimated": true,
+  "usageBeforeCreditsUsd": "4.7682166880",
+  "creditsUsd": "-4.7682168482",
+  "signedSubtotalUsd": "-1.602E-7",
+  "conditionalModelCentsBefore": 2336,
+  "conditionalModelCentsAfter": 2337,
+  "knownRequestCostCents": 1,
+  "grossCeilingCents": 2500,
+  "actualGrossInvoice": "UNKNOWN",
+  "caveats": [
+    "Estimated partial-month Cost Explorer response; no authoritative ingestion cutoff.",
+    "Usage-before-credits subtotal is not a final invoice or guaranteed gross total.",
+    "Recent charges may lag; the one-cent request charge may not appear in this response.",
+    "No headroom or remaining balance is inferred."
+  ],
+  "pricingReference": "https://aws.amazon.com/aws-cost-management/aws-cost-explorer/pricing/"
+}

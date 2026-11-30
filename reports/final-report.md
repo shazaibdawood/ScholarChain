@@ -20,7 +20,7 @@ The student is the sole student contributor and remains responsible for the proj
 
 **Manual-versus-agent disclosure.** The student manually supplied scope, priorities, constraints, risk decisions, human review, and release accountability. AI assistants contributed implementation, analysis, checks, evidence aggregation, and documentation support under that direction. Available records do not provide a complete task-by-task authorship or time ledger, so no human/AI work-share percentage is asserted. AI tools are not listed as team members.
 
-**Deadline:** November 30, 2026, 6:00 PM CST. The designated Microsoft Teams Course project assignment shows Turned in with the public repository URL attached. The receipt displays November 30, 2026, at 4:01 PM; the timezone is not labeled. The URL submission is verified; a grade or professor acceptance is not. See the [public-safe receipt summary](../submission/evidence/teams-submission-summary.public-safe.v01.json).
+**Submission deadline:** November 30, 2026, 8:00 PM CST, as subsequently confirmed by the student and displayed in the assignment UI. An earlier instructor post stated 6 PM; the repository URL was submitted before both times. The designated Microsoft Teams Course project assignment shows Turned in with the public repository URL attached. The receipt displays November 30, 2026, at 4:01 PM; the timezone is not labeled. The URL submission is verified; a grade or professor acceptance is not. See the [public-safe receipt summary](../submission/evidence/teams-submission-summary.public-safe.v01.json).
 
 ## 1. Problem and motivation
 
@@ -44,7 +44,7 @@ Roles divide implementation, testing, infrastructure, deployment, evaluation, an
 
 ## 6. Human review and repair gates
 
-The student directed and reviewed the work. Plan31 is the designated final execution attempt. Verified records show all seven application-image ECR publications/readbacks passed, Terraform apply succeeded, and post-state inventory verified 204 resources at state serial 349. The runner stopped at output discovery with `output_missing_verification_smoke_cluster_arn` because the required Terraform output was unavailable. One STS identity read occurred; zero ECS API calls and zero RunTask calls followed, no task ARN was created, and no task compute launched. There was no retry or further AWS effect. No ECS health, running-service, API, or model result is claimed.
+The student directed and reviewed the work. Plan31 is the designated final execution attempt. Verified records show all seven application-image ECR publications/readbacks passed, Terraform apply succeeded, and post-state inventory verified 204 resources at state serial 349. The first runtime attempt stopped during output discovery because a required Terraform output was unavailable; it made no ECS or RunTask call. After correcting the output-read working directory only, one RunTask used the same approved task definition and verification image. The container exited 0 and emitted health 200, readiness 200, unauthenticated metrics 401, and authenticated metrics 200 before defensive stop; the task reached STOPPED. The first-attempt refusal remains preserved. The controller result remains REFUSED_OR_INCOMPLETE because its status parser omitted AWS DEPROVISIONING, despite the direct task and log evidence. This is a bounded synthetic health/auth smoke test, not an integrated query or continuously running service.
 
 ## 7. Hadoop pipeline
 
@@ -76,7 +76,7 @@ A saved local Docker probe ran with networking disabled: health and readiness re
 
 ## 14. Infrastructure and Plan31
 
-Plan31 produced seven application-image publications/readbacks across seven ECR repositories, with no operator image. Terraform apply succeeded: 3 resources added, 1 changed, and 3 destroyed. The post-state inventory verified 204 resources at serial 349. See the [public-safe Plan31 progress summary](../submission/evidence/plan31-progress.public-safe.v01.json). The runner could not read explicit Terraform state outputs; runtime-stage verification submitted zero tasks and records NOT SUBMITTED. No retry or further AWS effect occurred. This report claims no ECS health, running application service, API response, or model inference. This is an infrastructure and registry milestone, not a running-service result.
+Plan31 produced seven application-image publications/readbacks across seven ECR repositories, with no operator image. Terraform apply succeeded: 3 resources added, 1 changed, and 3 destroyed. The post-state inventory verified 204 resources at serial 349. See the [public-safe Plan31 progress summary](../submission/evidence/plan31-progress.public-safe.v01.json). After the initial output-discovery refusal, one RunTask was submitted using the same approved task and image after correcting only the output-read working directory. Direct task/log evidence records exit 0 and HTTP health/readiness 200, unauthorized metrics 401, and authorized metrics 200 before defensive stop; final task status was STOPPED. The controller reports REFUSED_OR_INCOMPLETE because its status whitelist omitted DEPROVISIONING; that incident is preserved and not treated as application failure. This supports a bounded AWS synthetic health/auth smoke test only. It is not an integrated query, a continuously running service, or model inference. See [public-safe AWS smoke-test projection](../submission/evidence/aws-synthetic-health.public-safe.v01.json).
 
 ## 15. Build, deployment, and reproduction
 
@@ -100,19 +100,19 @@ Local qualification verifies bounded checks, not population rates of agent accep
 
 ## 20. Cost
 
-The gross-before-credit cap is $25. Actual cumulative gross billing is unknown. The Plan30 66-cent figure is a bounded resource-lifecycle proxy, not the project invoice. The conditional campaign cost model's $23.36 is conditional context, not incurred cost or authorization. No total spend is asserted.
+The gross-before-credit cap is $25; actual cumulative gross billing and final invoice remain unknown. A single estimated Cost Explorer response for November reports $4.768216688 usage before credits and -$4.7682168482 credits. The response has no authoritative ingestion cutoff and recent charges may lag; it is not a final invoice or reliable gross total. The $0.01 request charge is known; the conditional model context is now $23.37 after that request, not incurred project cost or authorization. The earlier $23.36 figure predates it. Plan30 66-cent lifecycle proxy remains bounded. No remaining balance is inferred. See [public-safe cost observation](../submission/evidence/cost-observation.public-safe.v01.json) and [Cost Explorer pricing](https://aws.amazon.com/aws-cost-management/aws-cost-explorer/pricing/).
 
 ## 21. Execution boundary
 
-Plan30 produced Hadoop outputs, but Spark was not submitted. The data-fit limits prevented claiming completion of the integrated graph pipeline. Plan31 ECR publication and Terraform apply are verified; the separate runtime task remains not submitted, so service health remains unknown.
+Plan30 produced Hadoop outputs, but Spark was not submitted. The data-fit limits prevented claiming completion of the integrated graph pipeline. Plan31 ECR publication and Terraform apply are verified. One bounded runtime smoke-test task completed with the recorded health/auth statuses and then stopped; no persistent service or integrated query is established.
 
 ## 22. Validity
 
-This report combines a bounded AWS Hadoop run, historical local cohorts, local qualification, fresh-clone compilation, and user-reported relevance provenance. Their denominators and scopes differ. Gross billing and generated-answer ratings remain unknown/pending. Infrastructure apply is verified, while runtime task/service evidence remains absent.
+This report combines a bounded AWS Hadoop run, historical local cohorts, local qualification, fresh-clone compilation, and user-reported relevance provenance. Their denominators and scopes differ. Gross billing and generated-answer ratings remain unknown/pending. Infrastructure apply and a bounded runtime health/auth smoke test are verified; persistent service and integrated-query evidence are absent.
 
 ## 23. Limitations
 
-There is no Plan30 Spark result, full-scale integrated pipeline, verified running application, model inference, measured elasticity, generated-answer-quality rating, or reconciled invoice. Plan31 ECR publication and infrastructure apply succeeded; runtime task/service evidence remains unverified.
+There is no Plan30 Spark result, full-scale integrated pipeline, persistent running application service, integrated model inference, measured elasticity, generated-answer-quality rating, or reconciled invoice. Plan31 ECR publication and infrastructure apply succeeded; one bounded AWS synthetic health/auth smoke test passed before the task stopped.
 
 ## 24. Lessons
 

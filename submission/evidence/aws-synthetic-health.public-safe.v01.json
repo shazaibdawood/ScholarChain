@@ -1,0 +1,86 @@
+{
+  "schema": "scholarchain.public-safe.aws-synthetic-health-summary.v1",
+  "evidenceStatus": "ACTUAL_AWS_SYNTHETIC_HEALTH_AUTH_SUCCESS",
+  "sourceEvidenceSha256": "7d781e804d6500919390eb48e8dfacc040e0997dbce707369b9025cecd995ed2",
+  "originalControllerResultSha256": "3d4ccd8196d87a765a781ee7e3afb5501ddbe3bf1c4c5a147e6172a6d96ef863",
+  "providerLogProjectionSha256": "eed451a6a6ba990a1ad1416e7a6885082eeaefec26ae5a932b08e218cc947310",
+  "runTaskCalls": 1,
+  "noRelaunch": true,
+  "imageDigest": "sha256:241dd6a18e90ca516de48c209bc40ad31838c264c81ab763480b676be4af580e",
+  "containerExitCode": 0,
+  "finalTaskStatus": "STOPPED",
+  "taskStartedUtc": "2026-11-30T22:39:54.109000Z",
+  "healthEventUtc": "2026-11-30T22:39:58.634000Z",
+  "defensiveStopRequestedUtc": "2026-11-30T22:40:22.421169Z",
+  "taskStoppedUtc": "2026-11-30T22:40:23.247000Z",
+  "terminalConfirmedUtc": "2026-11-30T22:40:32.661128Z",
+  "healthAndExitObservedBeforeDefensiveStop": true,
+  "httpStatuses": {
+    "health": 200,
+    "metricsAuthorized": 200,
+    "metricsUnauthorized": 401,
+    "ready": 200
+  },
+  "statusSequence": [
+    {
+      "observedByUtc": "2026-11-30T22:39:26.203089Z",
+      "taskStatus": "PROVISIONING",
+      "containerStatus": "PENDING",
+      "containerExit": null
+    },
+    {
+      "observedByUtc": "2026-11-30T22:39:31.185954Z",
+      "taskStatus": "PROVISIONING",
+      "containerStatus": "PENDING",
+      "containerExit": null
+    },
+    {
+      "observedByUtc": "2026-11-30T22:39:46.142553Z",
+      "taskStatus": "PENDING",
+      "containerStatus": "PENDING",
+      "containerExit": null
+    },
+    {
+      "observedByUtc": "2026-11-30T22:40:00.726741Z",
+      "taskStatus": "RUNNING",
+      "containerStatus": "RUNNING",
+      "containerExit": null
+    },
+    {
+      "observedByUtc": "2026-11-30T22:40:17.575898Z",
+      "taskStatus": "DEPROVISIONING",
+      "containerStatus": "STOPPED",
+      "containerExit": 0
+    },
+    {
+      "observedByUtc": "2026-11-30T22:40:22.415660Z",
+      "taskStatus": "DEPROVISIONING",
+      "containerStatus": "STOPPED",
+      "containerExit": 0
+    },
+    {
+      "observedByUtc": "2026-11-30T22:40:32.661128Z",
+      "taskStatus": "STOPPED",
+      "containerStatus": "STOPPED",
+      "containerExit": 0
+    }
+  ],
+  "controller": {
+    "processExitCode": 2,
+    "reason": "task_status_unknown",
+    "omittedAwsStatus": "DEPROVISIONING",
+    "interpretation": "Application exited0 and emitted all four success statuses before identity-owned defensive Stop; controller refusal is not application failure."
+  },
+  "costScope": {
+    "taskReservedCents": 1,
+    "newAllocation": 0,
+    "conditionalModelCents": 2336,
+    "actualGross": "UNKNOWN",
+    "reservesRetentionUnchanged": true
+  },
+  "scopeLimit": [
+    "Synthetic verification only; not integrated ScholarChain query/RAG/data/model or seven continuously running services.",
+    "No credentials, account IDs, task ARNs, or private filesystem paths included.",
+    "No additional AWS actions authorized or implied."
+  ]
+}
