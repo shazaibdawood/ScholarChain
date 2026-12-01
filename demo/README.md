@@ -2,6 +2,8 @@
 
 ## Final narrated master
 
+[**Watch the Google Drive copy**](https://drive.google.com/file/d/1PJkL6yrJaeJwbA6sQLPQJ83MyyGlawU-/view) — verified Anyone with the link, Viewer. The repository and Drive links are attached to the updated Teams Course project submission; its displayed turn-in receipt is November 30, 2026 at 6:40 PM.
+
 [**Watch or download the final narrated video**](ScholarChain-final-narrated.mp4) — approximately **6:57**, H.264/AAC stereo, 1920×1080 at 20 fps. [Spoken script](final-spoken-script.md) · [integrity and audio manifest](final-narrated-video-manifest.json).
 
 All eleven supplied human narration recordings are included without trimming or time-stretching. Originals were preserved; no artificial voice or music was added. The final twelve-second archived AWS result card is silent. The video contains labeled evidence cards and actual local application footage, not live AWS console footage; the local query's waiting interval is explicitly omitted between shots.

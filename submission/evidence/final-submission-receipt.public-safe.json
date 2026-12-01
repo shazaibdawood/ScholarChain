@@ -1,0 +1,40 @@
+{
+  "schema": "scholarchain.final-submission-receipt.v1",
+  "observedUtc": "2026-12-01T00:41:03Z",
+  "assignment": "Course project",
+  "displayedPointsPossible": 20,
+  "displayedStatus": "Turned in",
+  "displayedReceiptTime": "Mon, Nov 30, 2026 at 6:40 PM",
+  "timeZoneNote": "Teams did not label the receipt timezone; the client is America/Chicago.",
+  "displayedDue": "Today at 8:00 PM",
+  "attachments": [
+    {
+      "label": "ScholarChain project repository",
+      "url": "https://github.com/shazaibdawood/ScholarChain"
+    },
+    {
+      "label": "ScholarChain final narrated demonstration",
+      "url": "https://drive.google.com/file/d/1PJkL6yrJaeJwbA6sQLPQJ83MyyGlawU-/view"
+    }
+  ],
+  "video": {
+    "bytes": 15138618,
+    "sourceSha256": "b65738a3dbe15adee5270c84dad916a2021d2a920768764d7ef4896e06116086",
+    "drivePermissions": {
+      "type": "anyone",
+      "role": "reader",
+      "allowFileDiscovery": false
+    }
+  },
+  "repository": {
+    "visibility": "PUBLIC",
+    "anonymousGitReadVerified": true,
+    "writeInvitationsCreated": false,
+    "professorLogin": "0x1DOCD00D",
+    "taLogin": "rvarde2",
+    "permissionChoice": "Human explicitly chose public read access, without write invitations."
+  },
+  "actions": "Preserved the existing repository attachment; temporarily undid turn-in, added the approved Drive video link, then turned in again and observed the fresh receipt.",
+  "priorReceipt": "Original 4:01 PM receipt remains preserved separately; this record describes the later updated submission.",
+  "evidenceLimit": "Observed Teams UI and Drive permission metadata. No persisted screenshot, grade, instructor acceptance, or full-project completion is claimed."
+}

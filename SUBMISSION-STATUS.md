@@ -4,6 +4,8 @@
 
 ## Final verified update
 
+The updated Teams submission is verified **Turned in**, displayed November 30, 2026 at **6:40 PM**, with both the public repository URL and [Google Drive narrated video](https://drive.google.com/file/d/1PJkL6yrJaeJwbA6sQLPQJ83MyyGlawU-/view) attached. The video has link-only Viewer access for anyone. [Final receipt](submission/evidence/final-submission-receipt.public-safe.json). Earlier 4:01 PM records describe the original submission and remain preserved.
+
 - [Final narrated video](demo/ScholarChain-final-narrated.mp4): 6:57, using all eleven supplied human voice recordings, actual local query footage, and an archived AWS proof card. Original recordings are preserved.
 - One actual AWS Fargate query returned Answered, four internally verified claims, PRISMA semantic context and byte-equal evidence readback in a 75.744-second application self-test. Both pinned containers exited zero and the task reached STOPPED. [Proof](submission/evidence/aws-real-query.public-safe.json).
 - This is a self-contained 24-paper application in AWS containers, not Neptune/S3 Vectors integration or full distributed Spark completion. Conditional cumulative cost model: $24.52 with prior reserves retained; actual gross billing remains unknown. No further AWS workload is planned.

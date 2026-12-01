@@ -2,6 +2,8 @@
 
 ## Final narrated master
 
+[**Watch on Google Drive — anyone with the link can view**](https://drive.google.com/file/d/1PJkL6yrJaeJwbA6sQLPQJ83MyyGlawU-/view). The Teams Course project submission was updated and verified **Turned in at the displayed 6:40 PM on November 30**, with both repository and video links attached. [Final submission receipt](submission/evidence/final-submission-receipt.public-safe.json). The repository remains public for anonymous grading access.
+
 [**Watch the final narrated video**](demo/ScholarChain-final-narrated.mp4) — 6:57, using all eleven supplied voice recordings. Includes the actual successful local query and an archived proof card for the later successful AWS query. [Actual AWS query proof](submission/evidence/aws-real-query.public-safe.json) · [Runnable application](demo/standalone-query/README.md). Earlier captioned backup details follow below and are superseded by this narrated master.
 
 **Run the demonstrated application:** [portable Docker image and exact question](demo/standalone-query/README.md) · [actual request, response and evidence checks](demo/query-positive-08/README.md) · [10,000-vector search bundle](demo/vectors-10k/README.md). The working source at `79856ba` passed a [fresh-clone compile](submission/evidence/working-source-compile.public-safe.json) across seven modules (106 Scala and four Java sources, zero errors or warnings). This is compilation plus a separately verified local query, not full cloud-project completion.
