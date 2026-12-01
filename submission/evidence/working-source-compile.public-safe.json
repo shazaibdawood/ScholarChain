@@ -1,0 +1,54 @@
+{
+  "schema": "scholarchain.public-safe.compile-summary.v1",
+  "status": "PASS",
+  "sourceCommit": "79856ba14ba42811c742aad317b228a5a3b1dd34",
+  "sourceDeltaManifest": "submission/WORKING-QUERY-SOURCE-DELTA.json",
+  "sourceDeltaFiles": 18,
+  "sourceDeltaManifestSha256": "67279c7258d71541805b717231e3101a5d41a3a134cbc2ac97d79f2321e6944a",
+  "workingTreeClean": true,
+  "command": "sbt compile",
+  "execution": "Java 17.0.20.1+1 with sbt 1.11.7 launcher 1.11.7; Scala 3.7.4",
+  "containerImage": "scholarchain-phase6-normal-check@sha256:0a591018858131241bf9d979d82b89f166aa041f02f6525131613db6d6a043bf",
+  "network": "disabled",
+  "limits": {
+    "timeoutSeconds": 600,
+    "containerWallSeconds": 458.411,
+    "sbtReportedSeconds": 249,
+    "cpus": 2,
+    "memoryGiB": 5,
+    "pids": 512
+  },
+  "cache": "accepted pinned cache volume mounted read-only and copied to ephemeral writable 2 GiB tmpfs; source mounted read-only; target output mounted writable",
+  "result": {
+    "containerExitCode": 0,
+    "modulesCompiled": [
+      "core",
+      "entity-resolution",
+      "spark",
+      "hadoop",
+      "storage",
+      "rag",
+      "services"
+    ],
+    "scalaSources": 106,
+    "javaSources": 4,
+    "compilerErrors": 0,
+    "compilerWarnings": 0,
+    "testsRun": false,
+    "fullCheckRun": false,
+    "dockerBuildRun": false,
+    "serviceRun": false,
+    "awsRun": false
+  },
+  "executionUtc": {
+    "started": "2026-12-01T00:03:19.6566217Z",
+    "completed": "2026-12-01T00:10:58.0813734Z"
+  },
+  "compileLog": {
+    "path": "compile.log",
+    "bytes": 2002,
+    "sha256": "39f04071d5a81480d3fd68ed96b4d466c775aec0be765ecbd2147afe22cb3d55"
+  },
+  "invocation": "Docker run with --pull=never --network=none --cpus=2 --memory=5g --pids-limit=512 --read-only; sbt command executed: java -Dsbt.global.base=/cache/global -Dsbt.boot.directory=/cache/boot -Dsbt.ivy.home=/cache/ivy -Dsbt.override.build.repos=true -Dsbt.repository.config=/cache/repositories -Dsbt.supershell=false -Dsbt.log.noformat=true -Xmx1g -XX:ActiveProcessorCount=2 -jar /cache/sbt-launch-1.11.7.jar compile",
+  "limitations": "Compilation evidence only. No tests, full check, package build, model/service run, or AWS activity."
+}

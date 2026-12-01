@@ -1,5 +1,7 @@
 ## Submission video
 
+**Run the demonstrated application:** [portable Docker image and exact question](demo/standalone-query/README.md) · [actual request, response and evidence checks](demo/query-positive-08/README.md) · [10,000-vector search bundle](demo/vectors-10k/README.md). The working source at `79856ba` passed a [fresh-clone compile](submission/evidence/working-source-compile.public-safe.json) across seven modules (106 Scala and four Java sources, zero errors or warnings). This is compilation plus a separately verified local query, not full cloud-project completion.
+
 [**Watch/download the captioned project video**](demo/ScholarChain-demo-captioned.mp4) (6:30; silent audio, readable captions). [Video details and transcript](demo/README.md). This backup combines clearly labeled evidence-viewer recordings and an actual successful local query demonstration; human narration is pending. It does not claim a full pipeline or running AWS application.
 
 > **Report and evidence:** [Partial final report](reports/final-report.md) · [Evidence map](reports/FINAL-EVIDENCE-MAP.md) · Fresh public-clone compilation passed; full fresh test/replay and final Plan31/video results are not claimed.
