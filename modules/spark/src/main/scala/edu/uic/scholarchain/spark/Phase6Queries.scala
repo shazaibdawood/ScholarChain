@@ -286,6 +286,10 @@ object Phase6Queries {
       .union(edges.select(col("researcher_b").alias("a"), col("researcher_a").alias("b")))
       .filter(col("a") =!= col("b"))
       .dropDuplicates("a", "b")
+      // MIS repeatedly joins this relation to changing checkpointed vertex sets. Truncate its
+      // logical lineage once as well; otherwise Catalyst's join-size estimation can recursively
+      // expand the same upstream graph plan at every bounded MIS pass.
+      .transform(df => checkpointIteration(df, cfg))
     var i = 0; var converged = false
     var valid = true
     var totalSchedulePasses = 0L

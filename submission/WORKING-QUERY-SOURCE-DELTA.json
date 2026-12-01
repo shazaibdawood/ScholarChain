@@ -1,0 +1,153 @@
+{
+  "schema": "scholarchain.working-local-query-source-delta.v1",
+  "files": [
+    {
+      "path": "modules/rag/src/main/scala/edu/uic/scholarchain/rag/LocalOllamaModelProvider.scala",
+      "sha256": "c53a27576503d384a242fb590213daf7b4600c91af35e06b10eeff5934dcab9f",
+      "bytes": 16675,
+      "publicGitBlobId": "f5f2ea77380f558a70b162afd8e454445089c37b",
+      "publicCanonicalSha256": "c53a27576503d384a242fb590213daf7b4600c91af35e06b10eeff5934dcab9f",
+      "publicCanonicalBytes": 16675
+    },
+    {
+      "path": "modules/rag/src/main/scala/edu/uic/scholarchain/rag/ProductionRagComposition.scala",
+      "sha256": "560b55906ec3f48042f937cc7314997d8d3054ba82efde0114d3a0a354096ee6",
+      "bytes": 3526,
+      "publicGitBlobId": "c7806536ef4135d4c6cc1087342c00866fd3f09e",
+      "publicCanonicalSha256": "560b55906ec3f48042f937cc7314997d8d3054ba82efde0114d3a0a354096ee6",
+      "publicCanonicalBytes": 3526
+    },
+    {
+      "path": "modules/rag/src/main/scala/edu/uic/scholarchain/rag/QueryPlannerAgent.scala",
+      "sha256": "fc695c15a1445a2c475d32e898726b78aff777ed11ff9e899f93c26db8d59d98",
+      "bytes": 5936,
+      "publicGitBlobId": "15201bd2dacd7c7e80a154921b737549637d45b4",
+      "publicCanonicalSha256": "fc695c15a1445a2c475d32e898726b78aff777ed11ff9e899f93c26db8d59d98",
+      "publicCanonicalBytes": 5936
+    },
+    {
+      "path": "modules/rag/src/main/scala/edu/uic/scholarchain/rag/RuntimePromptCatalog.scala",
+      "sha256": "152ba8d2548351f4f1bb48411fa3bc4f9ef9483167998f9e72f9887795a63d73",
+      "bytes": 3366,
+      "publicGitBlobId": "f7ce4484dd26321465d39ae0de5812750b41292e",
+      "publicCanonicalSha256": "152ba8d2548351f4f1bb48411fa3bc4f9ef9483167998f9e72f9887795a63d73",
+      "publicCanonicalBytes": 3366
+    },
+    {
+      "path": "modules/rag/src/test/scala/edu/uic/scholarchain/rag/LocalOllamaModelProviderSuite.scala",
+      "sha256": "564ab15ff59ae989361f1b8594e17c54e10fb4bc3fedf837c78cf599652e3e68",
+      "bytes": 7943,
+      "publicGitBlobId": "cdbb113dfa46a2e8cf8c912d5f8bd0385984ca35",
+      "publicCanonicalSha256": "564ab15ff59ae989361f1b8594e17c54e10fb4bc3fedf837c78cf599652e3e68",
+      "publicCanonicalBytes": 7943
+    },
+    {
+      "path": "modules/rag/src/test/scala/edu/uic/scholarchain/rag/RuntimeModelSuite.scala",
+      "sha256": "86d9c8d893fa721839d0f2914720b3a1c32a4fdb6b7d14a2e8e1e4ea4e922301",
+      "bytes": 20765,
+      "publicGitBlobId": "d0b1f93e89c8030db90774dcf924a4d568991680",
+      "publicCanonicalSha256": "86d9c8d893fa721839d0f2914720b3a1c32a4fdb6b7d14a2e8e1e4ea4e922301",
+      "publicCanonicalBytes": 20765
+    },
+    {
+      "path": "modules/services/src/main/scala/edu/uic/scholarchain/services/LocalEvidenceQueryMain.scala",
+      "sha256": "b1bbea2af3b88878fea9529836e142d1cd68223ce7efc2b02a7f5cfc74fac04f",
+      "bytes": 29854,
+      "publicGitBlobId": "8d526083eec1370fe5213afadb5402bba275bafa",
+      "publicCanonicalSha256": "b1bbea2af3b88878fea9529836e142d1cd68223ce7efc2b02a7f5cfc74fac04f",
+      "publicCanonicalBytes": 29854
+    },
+    {
+      "path": "modules/spark/src/main/scala/edu/uic/scholarchain/spark/Phase6Queries.scala",
+      "sha256": "dd4bbfe0c1e171849921550fc1f02fdea1e7aa3f728bececbfd1241a03f1744c",
+      "bytes": 24439,
+      "publicGitBlobId": "e927b947fa2baec1a0fce4e118aa322bdd3300f0",
+      "publicCanonicalSha256": "dd4bbfe0c1e171849921550fc1f02fdea1e7aa3f728bececbfd1241a03f1744c",
+      "publicCanonicalBytes": 24439
+    },
+    {
+      "path": "modules/spark/src/test/scala/edu/uic/scholarchain/spark/Phase6AlgorithmsSuite.scala",
+      "sha256": "af839656a1efb6464baeb43cb7c9570d4482bf6b8b3a89c7a575af4cb6ae5aa9",
+      "bytes": 31165,
+      "publicGitBlobId": "7dca14d3ff2cce6ce66be3afc642ded0e6cf44d7",
+      "publicCanonicalSha256": "af839656a1efb6464baeb43cb7c9570d4482bf6b8b3a89c7a575af4cb6ae5aa9",
+      "publicCanonicalBytes": 31165
+    },
+    {
+      "path": "modules/storage/src/main/scala/edu/uic/scholarchain/storage/Contracts.scala",
+      "sha256": "5f7e0f91153e9f60482a6deddfaf4ecbde387ce80ccfc6f205bf6c3d721d6cbe",
+      "bytes": 8281,
+      "publicGitBlobId": "99fe3779afa6a3d22e4bbcd82362afef8933d0b5",
+      "publicCanonicalSha256": "5f7e0f91153e9f60482a6deddfaf4ecbde387ce80ccfc6f205bf6c3d721d6cbe",
+      "publicCanonicalBytes": 8281
+    },
+    {
+      "path": "modules/storage/src/main/scala/edu/uic/scholarchain/storage/DynamoStore.scala",
+      "sha256": "5dd5ac4d9f0c80245730f0182416d9a58b3ee91ffec458f817f4d68629ecb353",
+      "bytes": 35768,
+      "publicGitBlobId": "9ff6fac744e13108e7ac6ef62aeb4fe144668c11",
+      "publicCanonicalSha256": "5dd5ac4d9f0c80245730f0182416d9a58b3ee91ffec458f817f4d68629ecb353",
+      "publicCanonicalBytes": 35768
+    },
+    {
+      "path": "modules/storage/src/main/scala/edu/uic/scholarchain/storage/LocalCohortReadAdapter.scala",
+      "sha256": "f4a3816832e2613e8a108d9c1f0bd6d0c83a66a9fb3f84e7303d3863d324f1f4",
+      "bytes": 21736,
+      "publicGitBlobId": "d4b4636570c22065db5827ca3b611dd9f040e1d7",
+      "publicCanonicalSha256": "f4a3816832e2613e8a108d9c1f0bd6d0c83a66a9fb3f84e7303d3863d324f1f4",
+      "publicCanonicalBytes": 21736
+    },
+    {
+      "path": "modules/storage/src/main/scala/edu/uic/scholarchain/storage/LocalCosineSemanticRetriever.scala",
+      "sha256": "809a63117023560e3df34867c4a180dc486b69c37b1c3d624cc496220c91bed9",
+      "bytes": 10743,
+      "publicGitBlobId": "11df5a04ef85b8cd355bb93b3acc5a7df9529fb9",
+      "publicCanonicalSha256": "809a63117023560e3df34867c4a180dc486b69c37b1c3d624cc496220c91bed9",
+      "publicCanonicalBytes": 10743
+    },
+    {
+      "path": "modules/storage/src/main/scala/edu/uic/scholarchain/storage/Neptune.scala",
+      "sha256": "eb5abb08c1e47c8d86fec35cee8331ff78acd4ed231f1e3499cf1c84ea3fed3a",
+      "bytes": 36766,
+      "publicGitBlobId": "a416b3773515ff1913b0037c6f87be4c03c1059d",
+      "publicCanonicalSha256": "eb5abb08c1e47c8d86fec35cee8331ff78acd4ed231f1e3499cf1c84ea3fed3a",
+      "publicCanonicalBytes": 36766
+    },
+    {
+      "path": "modules/storage/src/main/scala/edu/uic/scholarchain/storage/ObjectStore.scala",
+      "sha256": "94b1751381f8599ddf8d22a93ea2fb4895c597943a2142d949c2d97f3b384670",
+      "bytes": 9167,
+      "publicGitBlobId": "d8bdb0e5b20cafe211c97d52d2e630662dda6992",
+      "publicCanonicalSha256": "94b1751381f8599ddf8d22a93ea2fb4895c597943a2142d949c2d97f3b384670",
+      "publicCanonicalBytes": 9167
+    },
+    {
+      "path": "modules/storage/src/test/scala/edu/uic/scholarchain/storage/LocalCohortReadAdapterSuite.scala",
+      "sha256": "c4c190c14d6cf6176b50479aed1c7eafbf4361411eff2ce76305c8b228c0afbf",
+      "bytes": 3234,
+      "publicGitBlobId": "f65fd3e438a8024e845e76b4c07cf655c625073e",
+      "publicCanonicalSha256": "c4c190c14d6cf6176b50479aed1c7eafbf4361411eff2ce76305c8b228c0afbf",
+      "publicCanonicalBytes": 3234
+    },
+    {
+      "path": "modules/storage/src/test/scala/edu/uic/scholarchain/storage/LocalCosineSemanticRetrieverSuite.scala",
+      "sha256": "65e124bdce8cfb66e00025d8b78b2cfdee7afc904217d75048ab120aa0f234ff",
+      "bytes": 5323,
+      "publicGitBlobId": "bba2dd6c87e4ebc12d59aaaaf8130f4db7902646",
+      "publicCanonicalSha256": "65e124bdce8cfb66e00025d8b78b2cfdee7afc904217d75048ab120aa0f234ff",
+      "publicCanonicalBytes": 5323
+    },
+    {
+      "path": "prompts/runtime/query-planner-v2.md",
+      "sha256": "7496e41d3a7d966ff92f9191a16d4df5876fd97fb550f436d3b166ffb579e5bb",
+      "bytes": 1317,
+      "publicGitBlobId": "f6df5ddc13e658a1dbbcf50b97fe980652baf6d3",
+      "publicCanonicalSha256": "7496e41d3a7d966ff92f9191a16d4df5876fd97fb550f436d3b166ffb579e5bb",
+      "publicCanonicalBytes": 1317
+    }
+  ],
+  "workingQuerySha256": "35ca526f5110dffbc1678f3d16a6742459627fbb6a678e79a3c9f8ebaec0d0ec",
+  "validation": "Direct runtime compilation plus actual model-backed query and standalone image selftest; full historical check results are not relabeled for these changed inputs.",
+  "scope": "18 source/test/prompt files; build.sbt unchanged; full distributed Spark completion remains unverified.",
+  "hashSemantics": "sha256/bytes bind authoritative raw implementation files; publicCanonicalSha256/publicCanonicalBytes and publicGitBlobId bind staged Git content after configured line-ending normalization."
+}

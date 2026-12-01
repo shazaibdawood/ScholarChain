@@ -239,6 +239,24 @@ class Phase6AlgorithmsSuite extends FunSuite {
     assertEquals(out.select("community_id").distinct().count(), 1L)
   }
 
+  test("label propagation checkpoints adjacency before iterative MIS joins") {
+    val checkpointDir = Files.createTempDirectory("phase6-community-adjacency-checkpoint")
+    spark.sparkContext.setCheckpointDir(checkpointDir.toString)
+    val (out, converged, _) = Phase6Queries.labelPropagation(
+      nodes(Seq("A", "B", "C", "D")),
+      edges(Seq(("A", "B"), ("B", "C"), ("C", "D"), ("D", "A"))),
+      Phase6Config(
+        2020,
+        2024,
+        maxCommunityIterations = 20,
+        checkpointDir = Some(checkpointDir.toString)
+      )
+    )
+    assert(converged)
+    assertEquals(out.select("validity_status").distinct().first().getString(0), "valid")
+    assertEquals(out.select("community_id").distinct().count(), 1L)
+  }
+
   test("label propagation preserves two dense groups across a weak bridge") {
     val (out, converged, _) = Phase6Queries.labelPropagation(
       nodes(Seq("A", "B", "C", "D", "E", "F")),

@@ -1,0 +1,55 @@
+{
+  "schema": "scholarchain.local-real-query.v1",
+  "data": {
+    "runId": "run-5ab9ef83-ac96-4527-9913-9860ebd909b2",
+    "sourceSnapshot": "crossref-acquired-24-20261130",
+    "policyVersion": "local-exact-name-cohort-v1",
+    "identityResolutionHash": "ad84051f73c379eebd9df452133b5c89c3c98cb1d513a227cdc3ea0562b00e01",
+    "policyHash": "ad84051f73c379eebd9df452133b5c89c3c98cb1d513a227cdc3ea0562b00e01",
+    "codeHash": "f4a3816832e2613e8a108d9c1f0bd6d0c83a66a9fb3f84e7303d3863d324f1f4",
+    "buildHash": "9c28a7a2989cf5eb9b33936319fb363c44be0907c5731268a2139e661b61e530",
+    "windowStart": 1951,
+    "windowEnd": 2021,
+    "papersPath": "/demo/data/papers.json",
+    "papersSha256": "2d5b8f9488d57c67ae3d5bbe72777ccc9c30cdbc4e5aea16f3bf6b8befcb39bc",
+    "worksPath": "/demo/data/works.jsonl",
+    "worksSha256": "e5ecf66aa47d9e129eaed938bf25fe35da6d79b66c1dd47bc19d9c358a0d86bc",
+    "sourceHash": "2d5b8f9488d57c67ae3d5bbe72777ccc9c30cdbc4e5aea16f3bf6b8befcb39bc"
+  },
+  "semantic": {
+    "indexPath": "/demo/index/index.author-aliased.jsonl",
+    "indexSha256": "e6e9240aac76affb7b41bb559c7b6819a2f29a0907cb07e75d58fcb79ee19f16",
+    "textRoot": "/demo/index",
+    "maxEntries": 1000,
+    "maxTotalTextBytes": 16777216
+  },
+  "model": {
+    "endpoint": "http://127.0.0.1:11434",
+    "modelId": "llama3.2:1b"
+  },
+  "minilm": {
+    "prlimitExecutable": "/usr/bin/prlimit",
+    "prlimitSha256": "17064f67e650d6152a6902b013aab496b54c87587c8eea6f5023aafee6154069",
+    "pythonExecutable": "/usr/bin/python3.12",
+    "workerScript": "/opt/scholarchain/production/bin/local_minilm_worker.py",
+    "workerScriptSha256": "2c4bb8a4d32e8195f3d7d4cb023724ded34fc676cd6f334bc7a5250b53849007",
+    "assetRoot": "/opt/scholarchain/production/model",
+    "workingDirectory": "/tmp",
+    "processTimeoutMillis": 60000,
+    "maxRequestBytes": 16384,
+    "maxResponseBytes": 16384,
+    "maxStderrBytes": 256,
+    "maximumMemoryBytes": 2147483648,
+    "maximumWorkerCpuSeconds": 60,
+    "maximumWorkerProcesses": 512
+  },
+  "service": {
+    "bindHost": "0.0.0.0",
+    "port": 8088,
+    "outputDirectory": "/tmp/scholarchain-query",
+    "stageDeadlineSeconds": 90,
+    "maxResults": 6,
+    "maxEvidenceItems": 30,
+    "maxEvidenceBytes": 262144
+  }
+}

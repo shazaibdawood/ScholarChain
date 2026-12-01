@@ -694,12 +694,15 @@ trait NeptuneQueryTransport {
 }
 
 object NeptuneManifestJson {
-  def source(ref: SourceReference): Value = Obj(
-    "uri" -> ref.uri,
-    "versionId" -> ref.versionId,
-    "sha256" -> ref.sha256,
-    "bytes" -> JsonNumbers.exactLong(ref.bytes)
-  )
+  def source(ref: SourceReference): Value = {
+    require(SourceReference.validS3Uri(ref.uri), "Neptune source references must point to S3")
+    Obj(
+      "uri" -> ref.uri,
+      "versionId" -> ref.versionId,
+      "sha256" -> ref.sha256,
+      "bytes" -> JsonNumbers.exactLong(ref.bytes)
+    )
+  }
 
   private[storage] def bindingHash(
       manifest: NeptuneBulkManifest,

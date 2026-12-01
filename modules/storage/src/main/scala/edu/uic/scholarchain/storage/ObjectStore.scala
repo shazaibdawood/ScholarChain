@@ -98,6 +98,8 @@ final class VersionedObjectStore(transport: S3Transport, maxObjectBytes: Long) {
       run: RunProvenance,
       sources: Vector[SourceReference]
   ): S3ObjectManifest = {
+    require(sources.forall(ref => SourceReference.validS3Uri(ref.uri)),
+      "S3 object provenance accepts only S3 source references")
     if (bytes.length > maxObjectBytes)
       throw StorageFailure("ObjectTooLarge", s"${bytes.length} exceeds $maxObjectBytes", false)
     val digest = Hashing.sha256(bytes)
@@ -238,6 +240,7 @@ final class VersionedObjectStore(transport: S3Transport, maxObjectBytes: Long) {
   }
 
   def get(reference: SourceReference): Array[Byte] = {
+    require(SourceReference.validS3Uri(reference.uri), "S3 object reads accept only S3 source references")
     val bytes = transport.get(reference.uri, reference.versionId)
     if (bytes.length != reference.bytes || Hashing.sha256(bytes) != reference.sha256)
       throw StorageFailure("IntegrityMismatch", s"${reference.uri}@${reference.versionId}", false)

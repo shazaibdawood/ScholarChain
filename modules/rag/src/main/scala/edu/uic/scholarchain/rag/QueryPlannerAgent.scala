@@ -33,12 +33,15 @@ final class QueryPlannerAgent(
     limits: QueryPlanLimits,
     contract: RuntimeContractVersion = RuntimeContractVersion(
       "query-planner",
-      "v1",
+      "v2",
       "query-plan-json",
       "v1"
     )
 ) {
-  private val prompt = RuntimePromptCatalog.queryPlannerV1
+  private val prompt = RuntimePromptCatalog.queryPlannerV2.replace(
+    "{maxPathDepth}",
+    limits.maxPathDepth.toString
+  )
 
   def plan(question: String): Either[QueryPlanningFailure, QueryPlan] =
     planDetailed(question).map(_.plan)

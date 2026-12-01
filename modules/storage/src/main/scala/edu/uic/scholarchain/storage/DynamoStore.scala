@@ -101,7 +101,8 @@ object DdbPayloadSchema {
           )
       }
       val ref = SourceReference(string("uri"), string("versionId"), string("sha256"), size)
-      require(ref.versionId != "null", s"$field[$index] must use an immutable S3 version")
+      require(SourceReference.validS3Uri(ref.uri) && ref.versionId != "null",
+        s"$field[$index] must use an immutable S3 source version")
       ref
     }.toVector
   }
@@ -112,14 +113,18 @@ object DdbPayloadSchema {
       run: RunProvenance,
       record: Value,
       sourceReferences: Vector[SourceReference] = Vector.empty
-  ): Value = Obj(
-    "schemaVersion" -> currentVersion,
-    "table" -> table.name,
-    "recordType" -> recordType,
-    "provenance" -> ContractJson.provenance(run),
-    "sourceReferences" -> Arr.from(sourceReferences.map(ref => NeptuneManifestJson.source(ref))),
-    "record" -> record
-  )
+  ): Value = {
+    require(sourceReferences.forall(ref => SourceReference.validS3Uri(ref.uri)),
+      "DynamoDB source references must point to versioned S3 objects")
+    Obj(
+      "schemaVersion" -> currentVersion,
+      "table" -> table.name,
+      "recordType" -> recordType,
+      "provenance" -> ContractJson.provenance(run),
+      "sourceReferences" -> Arr.from(sourceReferences.map(ref => NeptuneManifestJson.source(ref))),
+      "record" -> record
+    )
+  }
 
   def entityLinkCache(
       run: RunProvenance,

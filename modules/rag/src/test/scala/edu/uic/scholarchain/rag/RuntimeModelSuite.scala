@@ -372,10 +372,14 @@ final class RuntimeModelSuite extends FunSuite {
     val planner = java.nio.file.Files
       .readString(prompts.resolve("query-planner-v1.md"))
       .trim
+    val plannerV2 = java.nio.file.Files
+      .readString(prompts.resolve("query-planner-v2.md"))
+      .trim
     val synthesis = java.nio.file.Files
       .readString(prompts.resolve("answer-synthesis-v1.md"))
       .trim
     assertEquals(planner, RuntimePromptCatalog.queryPlannerV1)
+    assertEquals(plannerV2, RuntimePromptCatalog.queryPlannerV2)
     assertEquals(synthesis, RuntimePromptCatalog.answerSynthesisV1)
   }
 
@@ -475,6 +479,8 @@ final class RuntimeModelSuite extends FunSuite {
     )
     val planner = new QueryPlannerAgent(stage(provider), provenance, QueryPlanLimits(50, 20, 6))
     val plan = planner.plan("Rank researchers by distinct coauthors in graph learning").toOption.get
+    assertEquals(provider.calls.head.contract.promptVersion, "v2")
+    assert(provider.calls.head.systemPrompt.contains("configured maximum of 6"))
     assertEquals(plan.operations, Vector(QueryOperation.RankResearchers))
     assertEquals(plan.graphLimit, 50)
     assertEquals(plan.vectorLimit, 20)

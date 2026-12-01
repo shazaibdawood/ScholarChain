@@ -1,6 +1,7 @@
 package edu.uic.scholarchain.storage
 
 import java.nio.charset.StandardCharsets
+import java.net.URI
 import java.security.MessageDigest
 import ujson.*
 
@@ -30,11 +31,27 @@ final case class RunProvenance(
 
 final case class SourceReference(uri: String, versionId: String, sha256: String, bytes: Long) {
   require(
-    uri.matches("s3://[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]/[^\u0000-\u001f]+") &&
-      versionId.nonEmpty && sha256.matches("[0-9a-f]{64}") && bytes >= 0 &&
+    SourceReference.validS3Uri(uri) ||
+      (SourceReference.validLocalFileUri(uri) && versionId == s"sha256:$sha256"),
+    "source reference must be an S3 object or a content-versioned local file"
+  )
+  require(
+    versionId.nonEmpty && sha256.matches("[0-9a-f]{64}") && bytes >= 0 &&
       bytes <= JsonNumbers.maxExactInteger,
     "source object size must fit exact JSON integer range"
   )
+}
+object SourceReference {
+  private[storage] def validS3Uri(value: String): Boolean =
+    value.matches("s3://[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]/[^\u0000-\u001f]+")
+
+  private[storage] def validLocalFileUri(value: String): Boolean =
+    try {
+      val parsed = URI.create(value)
+      parsed.getScheme == "file" && parsed.getAuthority == null && parsed.getQuery == null &&
+      parsed.getFragment == null && java.nio.file.Path.of(parsed).isAbsolute &&
+      !value.exists(c => Character.isISOControl(c))
+    } catch { case _: Exception => false }
 }
 
 final case class StorageFailure(

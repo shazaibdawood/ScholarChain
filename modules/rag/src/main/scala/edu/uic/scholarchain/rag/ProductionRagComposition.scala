@@ -44,11 +44,23 @@ final case class ProductionRagDependencies(
 object ProductionRagFactory {
 
   /** Construct the role pipeline with injected model and storage boundaries. */
-  def create(d: ProductionRagDependencies): RuntimeCollaborationWorkflow = {
+  def create(d: ProductionRagDependencies): RuntimeCollaborationWorkflow =
+    createWithModelDeadline(d, Duration.ofSeconds(45))
+
+  /** Construct the role pipeline with an explicit, bounded model-stage deadline. */
+  def createWithModelDeadline(
+      d: ProductionRagDependencies,
+      modelDeadline: Duration
+  ): RuntimeCollaborationWorkflow = {
+    require(
+      !modelDeadline.isNegative && !modelDeadline.isZero &&
+        modelDeadline.compareTo(Duration.ofSeconds(120)) <= 0,
+      "model-stage deadline must be between 1 and 120 seconds"
+    )
     val plannerStage = new BoundedJsonModelStage(
       d.plannerProvider,
       d.plannerModelId,
-      RuntimeCallBudget(1, Duration.ofSeconds(45), 128 * 1024, 32 * 1024, 4096, 65536),
+      RuntimeCallBudget(1, modelDeadline, 128 * 1024, 32 * 1024, 4096, 65536),
       d.clock,
       d.attemptObserver,
       RuntimeModelStageKind.Planner
@@ -56,7 +68,7 @@ object ProductionRagFactory {
     val synthesisStage = new BoundedJsonModelStage(
       d.synthesisProvider,
       d.synthesisModelId,
-      RuntimeCallBudget(1, Duration.ofSeconds(45), 128 * 1024, 32 * 1024, 4096, 65536),
+      RuntimeCallBudget(1, modelDeadline, 128 * 1024, 32 * 1024, 4096, 65536),
       d.clock,
       d.attemptObserver,
       RuntimeModelStageKind.Synthesis
