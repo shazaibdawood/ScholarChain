@@ -1,0 +1,169 @@
+{
+  "schema": "scholarchain.actual-aws-selfcontained-query-proof.v1",
+  "status": "ACTUAL_AWS_QUERY_SELFTEST_PASSED",
+  "recordedUtc": "2026-12-01T00:21:39.351963+00:00",
+  "taskTerminalStatus": "STOPPED",
+  "containerExitCodes": {
+    "ollama": 0,
+    "query-app": 0
+  },
+  "imageLeafMatches": {
+    "ollama": true,
+    "query-app": true
+  },
+  "observedImageDigests": {
+    "ollama": "sha256:f800ced9cd0fede01218107182132a71a86bfb8773f80826163a28b39ed76e40",
+    "query-app": "sha256:a9c4f6a2e479ec2a5e035e0579aac754d0906c9b8a3cf26f0a8a8e9753ba329f"
+  },
+  "runTaskCallCount": 1,
+  "statusTimelineObservedUtc": [
+    {
+      "status": "PROVISIONING",
+      "utc": "2026-12-01T00:18:17.188016+00:00"
+    },
+    {
+      "status": "PENDING",
+      "utc": "2026-12-01T00:18:30.780642+00:00"
+    },
+    {
+      "status": "PENDING",
+      "utc": "2026-12-01T00:18:43.285936+00:00"
+    },
+    {
+      "status": "PENDING",
+      "utc": "2026-12-01T00:18:55.940548+00:00"
+    },
+    {
+      "status": "PENDING",
+      "utc": "2026-12-01T00:19:09.127785+00:00"
+    },
+    {
+      "status": "RUNNING",
+      "utc": "2026-12-01T00:19:21.917509+00:00"
+    },
+    {
+      "status": "RUNNING",
+      "utc": "2026-12-01T00:19:35.244450+00:00"
+    },
+    {
+      "status": "RUNNING",
+      "utc": "2026-12-01T00:19:49.008256+00:00"
+    },
+    {
+      "status": "RUNNING",
+      "utc": "2026-12-01T00:20:01.879592+00:00"
+    },
+    {
+      "status": "RUNNING",
+      "utc": "2026-12-01T00:20:15.294346+00:00"
+    },
+    {
+      "status": "RUNNING",
+      "utc": "2026-12-01T00:20:28.024869+00:00"
+    },
+    {
+      "status": "RUNNING",
+      "utc": "2026-12-01T00:20:41.589524+00:00"
+    },
+    {
+      "status": "RUNNING",
+      "utc": "2026-12-01T00:20:53.967975+00:00"
+    },
+    {
+      "status": "DEPROVISIONING",
+      "utc": "2026-12-01T00:21:07.065464+00:00"
+    },
+    {
+      "status": "STOPPED",
+      "utc": "2026-12-01T00:21:18.886258+00:00"
+    }
+  ],
+  "ownedStopTaskAttempted": false,
+  "actualSelfTestSummaryFromOwnedCloudWatchStream": {
+    "claims": 4,
+    "disposition": "Answered",
+    "elapsedSeconds": 75.744,
+    "evidenceBytesEqual": true,
+    "evidenceReadbackSha256": "2fad9ea60e6252669e247b81988aec49c45eb710a444bd10c743b3c90a8c5056",
+    "evidenceStatus": 200,
+    "evidenceTitles": [
+      "UNTRUSTED DESCRIPTIVE TEXT: The PRISMA 2020 statement: an updated guideline for reporting systematic reviews"
+    ],
+    "healthStatus": 200,
+    "modelTraceReferences": 2,
+    "queryId": "query:local:c5a0e1df8fffd2ea36d23ffed6c2e70580454192018e8e45175c0c2beba359a4",
+    "queryStatus": 200,
+    "requestSha256": "6abcff680fa505278d43122f9e69df9c7ac54498cc132120c1a2daeda9b7a0c9",
+    "responseSha256": "2fad9ea60e6252669e247b81988aec49c45eb710a444bd10c743b3c90a8c5056",
+    "semanticStage": "Succeeded",
+    "semanticTextCitations": 1,
+    "startedUtc": "2026-12-01T00:19:17Z",
+    "status": "PASS",
+    "verifiedClaims": 4,
+    "verifiedMetric": {
+      "name": "DistinctCoauthorCount",
+      "value": 25
+    }
+  },
+  "providerLogEventMetadata": [
+    {
+      "timestamp": 1796084433992,
+      "ingestionTime": 1796084437770
+    }
+  ],
+  "awsLogicalCalls": 21,
+  "conditionalCostCents": 2452,
+  "grossCeilingCents": 2500,
+  "actualGross": "UNKNOWN",
+  "allPriorReservesRetained": true,
+  "personalPlanReviewed": false,
+  "standingDelegation": true,
+  "limitations": [
+    "Crossref24 bounded real-data query with local model in AWS task; not full676/10K backend integration or scientific correctness evaluation.",
+    "Verified claims means application internal verification, not independent human grading.",
+    "Provider log timestamps and local status observations are reported separately.",
+    "Cloud evidence is the owned application self-test summary and task observations; full cloud response bytes were not exported before ephemeral task termination.",
+    "The model-container log readback was reported unavailable; its exact image and zero exit were observed."
+  ],
+  "references": [
+    {
+      "sha256": "524da081a97874236f9c6cc204dcf8ef2935c702ddeb593e64cb37cbb9fc51e8",
+      "bytes": 2812,
+      "artifactName": "result.json"
+    },
+    {
+      "sha256": "67cb5d4f7dcf0beeb0696198c2fda82c56b18af8b9143756c915a2de305a6a81",
+      "bytes": 3084,
+      "artifactName": "actual-task-config.B.json"
+    },
+    {
+      "sha256": "02ce675cb00e315ae0a677405feb8942fad8b81c4dc2bd9e9d0bc3602f130b25",
+      "bytes": 22811,
+      "artifactName": "query_task_once.v03.py"
+    },
+    {
+      "sha256": "3c75457471d0577da8ec7727b628d50f75c79f1847f8fb48e43a0bdeca668bcb",
+      "bytes": 1103,
+      "artifactName": "APPLY-RESULT.actual.json"
+    },
+    {
+      "sha256": "c8e01a9d41131b26d49e6cbe8c69a043d3b29ad3e25d59aeb5fe95d1a1040b9a",
+      "bytes": 5370,
+      "artifactName": "ACTUAL-TASK-ONLY-PLAN-SAFE-PROJECTION.json"
+    },
+    {
+      "sha256": "e4d44aaa36b90234fd1732cbca225a196ca5bfc8c10559293dd4b294ed5dbbbe",
+      "bytes": 1280,
+      "artifactName": "query-log-query-app.json"
+    },
+    {
+      "sha256": "ff79e180d9cc5ea7875a9b899e9db2a237300bacaaed1691737a0de1cb0e96f4",
+      "bytes": 181,
+      "artifactName": "call-004.intent.json"
+    }
+  ],
+  "taskId": "4c0a60e64c4645ca86a19296dbc7ce47",
+  "region": "us-east-2",
+  "service": "AWS ECS Fargate",
+  "sourceProofSha256": "91a2866a3c645274fc11b3796238b01341cd9d12b5cabbb477a48124e25d9e6e"
+}

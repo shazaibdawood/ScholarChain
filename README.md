@@ -1,5 +1,9 @@
 ## Submission video
 
+## Final narrated master
+
+[**Watch the final narrated video**](demo/ScholarChain-final-narrated.mp4) — 6:57, using all eleven supplied voice recordings. Includes the actual successful local query and an archived proof card for the later successful AWS query. [Actual AWS query proof](submission/evidence/aws-real-query.public-safe.json) · [Runnable application](demo/standalone-query/README.md). Earlier captioned backup details follow below and are superseded by this narrated master.
+
 **Run the demonstrated application:** [portable Docker image and exact question](demo/standalone-query/README.md) · [actual request, response and evidence checks](demo/query-positive-08/README.md) · [10,000-vector search bundle](demo/vectors-10k/README.md). The working source at `79856ba` passed a [fresh-clone compile](submission/evidence/working-source-compile.public-safe.json) across seven modules (106 Scala and four Java sources, zero errors or warnings). This is compilation plus a separately verified local query, not full cloud-project completion.
 
 [**Watch/download the captioned project video**](demo/ScholarChain-demo-captioned.mp4) (6:30; silent audio, readable captions). [Video details and transcript](demo/README.md). This backup combines clearly labeled evidence-viewer recordings and an actual successful local query demonstration; human narration is pending. It does not claim a full pipeline or running AWS application.

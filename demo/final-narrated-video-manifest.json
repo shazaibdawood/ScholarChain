@@ -1,0 +1,69 @@
+{
+  "schema": "scholarchain.final-human-narrated-video.v1",
+  "file": "demo/ScholarChain-final-narrated.mp4",
+  "sha256": "b65738a3dbe15adee5270c84dad916a2021d2a920768764d7ef4896e06116086",
+  "bytes": 15138618,
+  "durationSeconds": 417.294,
+  "audio": "Eleven user-supplied human narration recordings, normalized without trimming or time stretching; final 12-second AWS evidence card has silence. No synthetic voice or music.",
+  "sourceAudio": [
+    {
+      "scene": "S01",
+      "sha256": "ee45f0bff609538ef2cb208aa67f632c37f8fbefa9bd5a377e54d4c7fa8b6524",
+      "durationSeconds": 24.171
+    },
+    {
+      "scene": "S02",
+      "sha256": "d030acb932777b87eeb2ac7494661f3cae193ef4a54cacf555450d2056bec57c",
+      "durationSeconds": 20.096
+    },
+    {
+      "scene": "S03",
+      "sha256": "5b4cb558762feb22a03bb3a2f3d9ddd064e71d14f8ad1c4e2f8bbfd735d9d270",
+      "durationSeconds": 36.693
+    },
+    {
+      "scene": "S04",
+      "sha256": "19041d85b3005c5dd99143e15907fa0908fad509a1d2b7bcc6952a5e0e57d4b7",
+      "durationSeconds": 40.875
+    },
+    {
+      "scene": "S05",
+      "sha256": "0debd7c96a705009b1df807f9b820e905c9ea49a6cf7d6b9a9938997bef10450",
+      "durationSeconds": 29.013
+    },
+    {
+      "scene": "S06",
+      "sha256": "a622e252afba68c659628edb158af26486e99783c650db95bca48ea790ecc5e7",
+      "durationSeconds": 36.16
+    },
+    {
+      "scene": "S07",
+      "sha256": "482d2a413f3d36b6d6adf56d9861e4a99a4a79bb92f7e5addf73c93425ed89fc",
+      "durationSeconds": 31.488
+    },
+    {
+      "scene": "S08",
+      "sha256": "41b7b9f3bcfe298c269efce917c9b70119f3bd29035eb297a286b9d725f8046c",
+      "durationSeconds": 33.472
+    },
+    {
+      "scene": "S09",
+      "sha256": "8e6db4aeb4c720cc9dc764846359acb8020dd5e385090e58eb6f29772b23b3b8",
+      "durationSeconds": 52.16
+    },
+    {
+      "scene": "S10",
+      "sha256": "1039f4aced0a08bf3feb2f9ed4dd1e81b0128c10eabe7a9a23c60c12f30bd918",
+      "durationSeconds": 22.166
+    },
+    {
+      "scene": "S11",
+      "sha256": "5adfba15b9be960c3200af0a16d2a439bfbee7d77238cc66cfae6abab0477dcd",
+      "durationSeconds": 70.699
+    }
+  ],
+  "visuals": "Labeled local evidence cards; actual successful local query UI recording with disclosed waiting-interval cut; final archived AWS query proof card, not live console footage.",
+  "fullDecode": "PASS: complete final video and audio decoded without errors",
+  "awsProof": "submission/evidence/aws-real-query.public-safe.json",
+  "originalRecordingsPreserved": true
+}

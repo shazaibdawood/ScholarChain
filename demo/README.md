@@ -1,5 +1,17 @@
 # ScholarChain video
 
+## Final narrated master
+
+[**Watch or download the final narrated video**](ScholarChain-final-narrated.mp4) — approximately **6:57**, H.264/AAC stereo, 1920×1080 at 20 fps. [Spoken script](final-spoken-script.md) · [integrity and audio manifest](final-narrated-video-manifest.json).
+
+All eleven supplied human narration recordings are included without trimming or time-stretching. Originals were preserved; no artificial voice or music was added. The final twelve-second archived AWS result card is silent. The video contains labeled evidence cards and actual local application footage, not live AWS console footage; the local query's waiting interval is explicitly omitted between shots.
+
+[The actual AWS query](../submission/evidence/aws-real-query.public-safe.json) returned four internally verified claims and exact evidence readback, then stopped with both containers at exit zero. This is a bounded self-contained demonstration; full distributed Spark, Neptune/S3 Vectors integration and complete evaluation remain incomplete.
+
+## Archived captioned backup
+
+The older silent-video description below applies only to the preserved backup and is superseded by the narrated master above.
+
 [Watch or download the captioned video](ScholarChain-demo-captioned.mp4) · [captions/transcript](ScholarChain-demo-captioned.vtt) · [narration script](narration-script.md)
 
 Duration: approximately 6 minutes 30 seconds. H.264/AAC MP4, 1920×1080.

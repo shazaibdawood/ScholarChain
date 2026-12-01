@@ -2,6 +2,12 @@
 
 **Partial project submission; full professor requirements remain incomplete.**
 
+## Final verified update
+
+- [Final narrated video](demo/ScholarChain-final-narrated.mp4): 6:57, using all eleven supplied human voice recordings, actual local query footage, and an archived AWS proof card. Original recordings are preserved.
+- One actual AWS Fargate query returned Answered, four internally verified claims, PRISMA semantic context and byte-equal evidence readback in a 75.744-second application self-test. Both pinned containers exited zero and the task reached STOPPED. [Proof](submission/evidence/aws-real-query.public-safe.json).
+- This is a self-contained 24-paper application in AWS containers, not Neptune/S3 Vectors integration or full distributed Spark completion. Conditional cumulative cost model: $24.52 with prior reserves retained; actual gross billing remains unknown. No further AWS workload is planned.
+
 - Teams Course project: repository URL turned in; UI displayed November 30 at 4:01 PM (timezone not labeled). No grade or instructor acceptance is inferred.
 - Actual AWS Plan30: nine Hadoop jobs succeeded; Spark was not submitted.
 - Actual AWS Plan31: all seven app images published and read back; Terraform apply succeeded (3 added, 1 changed, 3 destroyed); 204 post-state resources verified. The first runtime attempt refused before ECS calls. The corrected unused task subsequently ran once: health/readiness200, unauthorized metrics401/authorized200, exit0, and terminalSTOPPED. The controller rejected valid DEPROVISIONING after app completion; its failure remains preserved. This is a synthetic health/auth smoke test, not the integrated application.
